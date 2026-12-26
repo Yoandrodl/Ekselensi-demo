@@ -610,7 +610,7 @@
 
     /* ================= SHARED EDITORIAL SECTION HEADINGS ================= */
     .section {
-      padding: clamp(72px, 8vw, 112px) 0;
+      padding: clamp(56px, 6.2vw, 84px) 0;
     }
 
     .section-surface { background: var(--surface); }
@@ -1757,9 +1757,6 @@
           <li><a href="#solutions" data-i18n="navSol">Solutions</a></li>
           <li><a href="#approach" data-i18n="navApp">Approach</a></li>
           <li><a href="#experience" data-i18n="navExp">Experience</a></li>
-          <li><a href="#services" data-i18n="navSvc">Services</a></li>
-          <li><a href="#about" data-i18n="navAbout">About</a></li>
-          <li><a href="#insights" data-i18n="navIns">Insights</a></li>
         </ul>
       </nav>
 
@@ -1794,9 +1791,6 @@
         <li><a href="#solutions" class="drawer-link"><span data-i18n="navSol">Solutions</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="#approach" class="drawer-link"><span data-i18n="navApp">Approach</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="#experience" class="drawer-link"><span data-i18n="navExp">Experience</span><span aria-hidden="true">&#8594;</span></a></li>
-        <li><a href="#services" class="drawer-link"><span data-i18n="navSvc">Services</span><span aria-hidden="true">&#8594;</span></a></li>
-        <li><a href="#about" class="drawer-link"><span data-i18n="navAbout">About</span><span aria-hidden="true">&#8594;</span></a></li>
-        <li><a href="#insights" class="drawer-link"><span data-i18n="navIns">Insights</span><span aria-hidden="true">&#8594;</span></a></li>
       </ul>
     </div>
     <a href="#contact" class="btn btn-primary drawer-link" style="width:100%;" data-i18n="navContact">Contact Us</a>
@@ -2015,158 +2009,6 @@
       </div>
     </section>
 
-    <!-- ================= DARK NAVY SERVICES & BALLROOM SHOWCASE ================= -->
-    <section class="section section-dark" id="services">
-      <div class="container">
-        <div class="services-hero">
-          <div class="ballroom-frame reveal">
-            <img src="./assets/hero-keynote.jpg" alt="Putera Lengkong facilitating a large corporate leadership convention" loading="eager" />
-          </div>
-          <div class="reveal reveal-delay-1">
-            <div class="eyebrow" data-i18n="svcEyebrow">EKSELENSI Services</div>
-            <h2 class="section-title" data-i18n="svcTitle">Workshop, coaching, or academy?</h2>
-            <p class="section-lead" data-i18n="svcLead">
-              One difficult conversation can be sharpened in a focused workshop. Shifting how an entire division leads, sells, and executes takes a multi-month capability academy backed by coaching.
-            </p>
-            <div style="margin-top:28px;">
-              <a href="#service-formats" class="btn btn-white" data-i18n="svcBtn">Compare six services</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="services-cards" id="service-formats">
-          <article class="svc-card reveal">
-            <div class="svc-num">01</div>
-            <h3 data-i18n="s1Title">Capability Academies</h3>
-            <p data-i18n="s1Desc">Multi-month leadership and sales programmes aligned to business KPIs, workplace projects, and sponsor reviews.</p>
-          </article>
-          <article class="svc-card reveal reveal-delay-1">
-            <div class="svc-num">02</div>
-            <h3 data-i18n="s2Title">Applied Training &amp; Workshops</h3>
-            <p data-i18n="s2Desc">Targeted skill sprints built around your industry cases, live simulations, and Monday-ready job aids.</p>
-          </article>
-          <article class="svc-card reveal reveal-delay-2">
-            <div class="svc-num">03</div>
-            <h3 data-i18n="s3Title">Executive Coaching &amp; Mentoring</h3>
-            <p data-i18n="s3Desc">1-on-1 and group coaching for directors, high-potentials, and sales heads with measurable accountability logs.</p>
-          </article>
-          <article class="svc-card reveal">
-            <div class="svc-num">04</div>
-            <h3 data-i18n="s4Title">Team Alignment &amp; Development</h3>
-            <p data-i18n="s4Desc">Experiential alignment sessions resolving handoff bottlenecks and clarifying cross-functional ownership.</p>
-          </article>
-          <article class="svc-card reveal reveal-delay-1">
-            <div class="svc-num">05</div>
-            <h3 data-i18n="s5Title">Learning &amp; Organisation Advisory</h3>
-            <p data-i18n="s5Desc">Partnering with HR &amp; L&amp;D to diagnose capability gaps and architect annual curriculum before budgets lock.</p>
-          </article>
-          <article class="svc-card reveal reveal-delay-2">
-            <div class="svc-num">06</div>
-            <h3 data-i18n="s6Title">Keynotes &amp; Strategic Facilitation</h3>
-            <p data-i18n="s6Desc">High-energy kickoffs, townhalls, and executive retreats uniting teams around crisp strategic execution.</p>
-          </article>
-        </div>
-
-        <!-- 2026-2027 Interactive 18-Topic Matrix -->
-        <div class="topics-panel reveal">
-          <div class="topics-top">
-            <h3 data-i18n="topicTitle">2026–2027 Capability Priorities (18 Core Modules)</h3>
-            <div class="topic-pills" role="tablist" aria-label="Capability categories">
-              <button type="button" class="t-pill active" data-cat="lead" data-i18n="catLead">Leadership</button>
-              <button type="button" class="t-pill" data-cat="sales" data-i18n="catSales">Sales</button>
-              <button type="button" class="t-pill" data-cat="think" data-i18n="catThink">Productivity</button>
-              <button type="button" class="t-pill" data-cat="cx" data-i18n="catCx">Service &amp; CX</button>
-              <button type="button" class="t-pill" data-cat="comm" data-i18n="catComm">Communication</button>
-              <button type="button" class="t-pill" data-cat="ai" data-i18n="catAi">AI &amp; Learning</button>
-            </div>
-          </div>
-          <div class="topic-list" id="topic-items"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= PRINCIPAL & OLYMPIC MENTAL DISCIPLINE ================= -->
-    <section class="section section-surface" id="about">
-      <div class="container">
-        <div class="reveal">
-          <div class="eyebrow" data-i18n="aboutEyebrow">Principal &amp; Track Record</div>
-          <h2 class="section-title" data-i18n="aboutTitle">Executive experience meets Olympic mental discipline.</h2>
-        </div>
-
-        <div class="founder-grid">
-          <div class="founder-card reveal">
-            <div class="founder-photo">
-              <img src="./assets/putera-portrait.jpg" alt="Putera Lengkong, MBA — Managing Partner of EKSELENSI" loading="eager" />
-            </div>
-            <div>
-              <div class="founder-name">Putera Lengkong, MBA</div>
-              <div class="founder-role" data-i18n="founderRole">Managing Partner &middot; Master Trainer &amp; Executive Coach</div>
-              <p class="founder-bio" data-i18n="founderBio">
-                Former director in banking and automotive sectors who led teams of up to 500 people. Facilitates corporate leadership and sales transformation in English and Bahasa Indonesia across Indonesia, Malaysia, Singapore, Thailand, and Vietnam.
-              </p>
-              <div class="cred-row">
-                <span class="cred-tag">BNSP Certified</span>
-                <span class="cred-tag">HRD Corp Accredited</span>
-                <span class="cred-tag" data-i18n="credBooks">4 Best-Selling Books</span>
-                <span class="cred-tag" data-i18n="credSince">Since 2010</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="olympic-card reveal reveal-delay-1">
-            <img src="./assets/rio-2016.jpg" alt="Tontowi Ahmad and Liliyana Natsir celebrating Rio 2016 Olympic Gold Medal" loading="eager" />
-            <div class="olympic-body">
-              <span class="olympic-pill" data-i18n="olyBadge">High-Pressure Mental Preparation</span>
-              <h3 data-i18n="olyTitle">Trusted by Indonesia's Rio 2016 Olympic Champions</h3>
-              <p data-i18n="olyDesc">
-                Supported the mental readiness of badminton legends Tontowi Ahmad &amp; Liliyana Natsir across their All England hat-trick (2012–2014), Rio 2016 Olympic Gold Medal, and 2017 World Championship.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= PRACTICAL FIELD INSIGHTS ================= -->
-    <section class="section" id="insights">
-      <div class="container">
-        <div class="reveal">
-          <div class="eyebrow" data-i18n="insEyebrow">Practical Field Tools</div>
-          <h2 class="section-title" data-i18n="insTitle">Three questions leaders can use tomorrow morning.</h2>
-          <p class="section-lead" data-i18n="insLead">Real capability sticks through everyday workplace conversations. Copy any prompt below to test in your next team meeting.</p>
-        </div>
-
-        <div class="insights-grid">
-          <article class="insight-card reveal">
-            <div>
-              <div class="insight-tag" data-i18n="q1Tag">Guide 01 &middot; Delegation</div>
-              <div class="insight-q" id="q1-text" data-i18n="q1Text">&ldquo;Which decision can you make without waiting for me?&rdquo;</div>
-              <p class="insight-why" data-i18n="q1Why">Builds clear ownership with supervisors and stops routine bottlenecks at the director's desk.</p>
-            </div>
-            <button type="button" class="copy-q-btn" data-target="q1-text" data-i18n="copyBtn">Copy question</button>
-          </article>
-
-          <article class="insight-card reveal reveal-delay-1">
-            <div>
-              <div class="insight-tag" data-i18n="q2Tag">Guide 02 &middot; Negotiation</div>
-              <div class="insight-q" id="q2-text" data-i18n="q2Text">&ldquo;What does one hour of downtime cost the buyer &mdash; and who can validate that?&rdquo;</div>
-              <p class="insight-why" data-i18n="q2Why">Shifts commercial conversations from price discounts back to measurable business value.</p>
-            </div>
-            <button type="button" class="copy-q-btn" data-target="q2-text" data-i18n="copyBtn">Copy question</button>
-          </article>
-
-          <article class="insight-card reveal reveal-delay-2">
-            <div>
-              <div class="insight-tag" data-i18n="q3Tag">Guide 03 &middot; Handover</div>
-              <div class="insight-q" id="q3-text" data-i18n="q3Text">&ldquo;Who owns this right now, and when will the next person receive it?&rdquo;</div>
-              <p class="insight-why" data-i18n="q3Why">Eliminates silent delays between sales, operations, and customer delivery teams.</p>
-            </div>
-            <button type="button" class="copy-q-btn" data-target="q3-text" data-i18n="copyBtn">Copy question</button>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= CLOSING DEEP NAVY CTA + BRIEF BUILDER ================= -->
     <section class="closing-cta" id="contact">
       <div class="container closing-grid">
@@ -2222,15 +2064,13 @@
           <ul>
             <li><a href="#solutions" data-i18n="navSol">Solutions</a></li>
             <li><a href="#approach" data-i18n="navApp">Approach</a></li>
-            <li><a href="#insights" data-i18n="navIns">Insights</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <ul>
-            <li><a href="#services" data-i18n="navSvc">Services</a></li>
             <li><a href="#experience" data-i18n="navExp">Experience</a></li>
-            <li><a href="#about" data-i18n="navAbout">About</a></li>
+            <li><a href="#contact" data-i18n="navContact">Contact Us</a></li>
           </ul>
         </div>
 
@@ -2802,10 +2642,11 @@
         });
       }
 
-      /* ===== TOPICS RENDER ===== */
+      /* ===== TOPICS RENDER (OPTIONAL SUBPAGE HOOK) ===== */
       function renderTopics(cat) {
         activeTopicCat = cat;
         var wrap = document.getElementById("topic-items");
+        if (!wrap) return;
         var list = topicsData[cat][lang];
         var labelBtn = document.querySelector('.t-pill[data-cat="' + cat + '"]');
         var catName = labelBtn ? labelBtn.textContent : cat;
