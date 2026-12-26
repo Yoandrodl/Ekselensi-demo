@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EKSELENSI Training &amp; Consulting Indonesia — Demo Preview</title>
-  <meta name="description" content="EKSELENSI designs corporate training, leadership academies, coaching, and consulting around business decisions and workplace habits. Served 450+ clients since 2014." />
+  <title>EKSELENSI Training &amp; Consulting Indonesia — Executive Capability &amp; Leadership</title>
+  <meta name="description" content="EKSELENSI designs corporate training, leadership academies, executive coaching, and sales capability programmes built around real business decisions. 450+ corporate clients across ASEAN." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23092642'/%3E%3Cpath d='M18 16h28v8H27v5h16v8H27v5h19v8H18V16z' fill='%23ffffff'/%3E%3Crect x='42' y='16' width='6' height='8' fill='%23F25B24'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
@@ -12,77 +13,106 @@
     :root {
       --navy: #092642;
       --navy-deep: #051629;
+      --navy-mid: #0F3459;
       --blue: #0E76BC;
       --orange: #F25B24;
       --orange-hover: #D94814;
-      --surface: #F2F6F9;
-      --white: #FFFFFF;
-      --ink: #0F2137;
-      --muted: #4A5D73;
-      --border: #D8E2EC;
+      --canvas: #FFFFFF;
+      --surface: #F4F7FA;
+      --surface-warm: #EEF3F8;
+      --ink: #0B1B2B;
+      --muted: #4A5E75;
+      --hairline: #DCE4EE;
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { font-size: 16px; scroll-behavior: smooth; }
 
     body {
-      font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+      font-family: 'DM Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink);
-      background: var(--white);
+      background: var(--canvas);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
 
-    a, button { font-family: inherit; cursor: pointer; }
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+    a, button, input, select, textarea { font-family: inherit; }
+    a, button, select { cursor: pointer; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 2px;
+    }
 
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-    /* Header */
+    /* ================= HEADER & FULL-HEIGHT MOBILE DRAWER ================= */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
     }
 
     .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 13px 24px;
-      max-width: 1140px;
-      margin: 0 auto;
+      gap: 20px;
     }
 
+    .brand { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
     .brand img { height: 34px; width: auto; display: block; }
 
-    .nav-links {
+    .nav-desktop {
       display: flex;
       align-items: center;
       gap: 24px;
       list-style: none;
     }
 
-    .nav-links a {
+    .nav-desktop a {
       text-decoration: none;
       color: var(--navy);
+      font-size: 0.9rem;
       font-weight: 600;
-      font-size: 0.92rem;
-      transition: color 160ms ease;
+      padding: 6px 2px;
+      position: relative;
+      transition: color 180ms var(--ease-out-expo);
     }
 
-    .nav-links a:hover { color: var(--orange); }
+    .nav-desktop a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms var(--ease-out-expo);
+    }
 
-    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-desktop a:hover { color: var(--orange); }
+    .nav-desktop a:hover::after { transform: scaleX(1); }
+
+    .header-right { display: flex; align-items: center; gap: 10px; }
 
     .lang-switch {
       display: inline-flex;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--hairline);
       border-radius: 8px;
       padding: 3px;
     }
@@ -91,14 +121,15 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       padding: 6px 11px;
+      min-height: 34px;
       border-radius: 6px;
-      transition: background-color 160ms ease, color 160ms ease;
+      transition: background-color 180ms var(--ease-out-expo), color 180ms var(--ease-out-expo);
     }
 
-    .lang-btn[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+    .lang-btn[aria-pressed="true"] { background: var(--navy); color: #FFFFFF; }
 
     .btn {
       display: inline-flex;
@@ -106,537 +137,1893 @@
       justify-content: center;
       gap: 8px;
       min-height: 44px;
-      padding: 10px 18px;
-      border-radius: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
       font-weight: 700;
       font-size: 0.9rem;
       text-decoration: none;
       border: 1px solid transparent;
-      transition: background-color 180ms ease, transform 180ms ease;
+      transition: background-color 180ms var(--ease-out-expo), border-color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
     }
 
-    .btn-primary { background: var(--orange); color: var(--white); }
+    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .btn-primary { background: var(--orange); color: #FFFFFF; }
     .btn-primary:hover { background: var(--orange-hover); transform: translateY(-1px); }
-    .btn-outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.35); }
-    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+    .btn-ghost-dark { background: rgba(255,255,255,0.08); color: #FFFFFF; border-color: rgba(255,255,255,0.34); }
+    .btn-ghost-dark:hover { background: rgba(255,255,255,0.16); border-color: #FFFFFF; }
+    .btn-outline { background: var(--canvas); color: var(--navy); border-color: var(--hairline); }
+    .btn-outline:hover { border-color: var(--navy); background: var(--surface); }
 
-    /* Hero */
+    .header-cta { min-height: 40px; padding: 8px 16px; font-size: 0.86rem; }
+
+    .mobile-menu-btn {
+      display: none;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      color: var(--navy);
+    }
+
+    /* Full-Height Mobile Drawer (Fixes half-cut drawer in reference!) */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--navy-deep);
+      color: #FFFFFF;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 24px 32px;
+      opacity: 0;
+      transition: opacity 220ms var(--ease-out-expo);
+    }
+
+    .mobile-drawer.open { display: flex; opacity: 1; }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .drawer-close {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #FFFFFF;
+      font-size: 1.35rem;
+    }
+
+    .drawer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 24px 0;
+    }
+
+    .drawer-links a {
+      display: block;
+      padding: 12px 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ================= HERO WITH AUTHENTIC KEYNOTE STAGE PHOTOGRAPHY ================= */
     .hero {
-      background: radial-gradient(circle at 82% 20%, #144370 0%, var(--navy) 55%, var(--navy-deep) 100%);
-      color: var(--white);
-      padding: 68px 0 64px;
+      position: relative;
+      background: var(--navy-deep);
+      color: #FFFFFF;
+      overflow: hidden;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
       border-bottom: 4px solid var(--orange);
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 36px;
-      align-items: center;
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
     }
 
-    .demo-tag {
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 20%;
+      opacity: 0.56;
+      filter: contrast(1.06) saturate(0.95);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        95deg,
+        rgba(5, 22, 41, 0.96) 0%,
+        rgba(5, 22, 41, 0.88) 46%,
+        rgba(9, 38, 66, 0.48) 100%
+      );
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 72px 24px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: end;
+    }
+
+    .eyebrow-dark {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(242, 91, 36, 0.2);
-      border: 1px solid rgba(242, 91, 36, 0.55);
-      color: #FFD9CA;
-      font-size: 0.8rem;
+      gap: 10px;
+      color: #8FC7F6;
+      font-size: 0.88rem;
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-dark::before {
+      content: "";
+      width: 24px;
+      height: 3px;
+      background: var(--orange);
+      border-radius: 2px;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 3.8vw, 3rem);
-      line-height: 1.15;
+      font-size: clamp(2.25rem, 4.3vw, 3.45rem);
+      line-height: 1.1;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-      max-width: 18ch;
+      letter-spacing: -0.028em;
+      margin-bottom: 18px;
+      max-width: 16ch;
     }
 
     .hero h1 .serif-accent {
       font-family: 'Fraunces', Georgia, serif;
       font-style: italic;
       font-weight: 500;
-      color: #FF8C61;
+      color: #FF8759;
     }
 
-    .hero p {
-      font-size: 1.05rem;
-      color: #D2E2F2;
-      max-width: 54ch;
-      margin-bottom: 24px;
+    .hero-sub {
+      font-size: 1.08rem;
+      color: #D7E5F3;
+      max-width: 52ch;
+      margin-bottom: 28px;
+      line-height: 1.62;
     }
 
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
-    .hero-card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 14px;
-      padding: 24px;
+    /* Executive Quick-Access Glass Tag on Hero Right */
+    .hero-glass-note {
+      background: rgba(9, 38, 66, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-left: 3px solid var(--orange);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      color: #E7F0FA;
     }
 
-    .hero-card-title { font-size: 0.85rem; color: #90C2F0; font-weight: 700; margin-bottom: 14px; }
+    .hero-glass-note strong {
+      display: block;
+      font-size: 0.96rem;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
 
-    .stat-list { display: grid; gap: 14px; }
+    .hero-glass-note p { font-size: 0.86rem; color: #C2D7EC; line-height: 1.5; margin-bottom: 10px; }
+    .hero-glass-meta { font-size: 0.78rem; color: #8FC7F6; font-weight: 600; }
 
-    .stat-item {
+    /* ================= ARCHITECTURAL METRICS + INDUSTRY SECTOR CLIENTS ================= */
+    .proof-band {
+      background: var(--canvas);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .metrics-strip {
       display: grid;
-      grid-template-columns: 118px 1fr;
-      align-items: baseline;
-      gap: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--hairline);
     }
 
-    .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .stat-num { font-size: 1.55rem; font-weight: 800; color: var(--white); white-space: nowrap; }
-    .stat-num span { color: var(--orange); }
-    .stat-desc { font-size: 0.9rem; color: #D5E4F3; }
+    .metric-cell {
+      padding: 28px 24px;
+      border-right: 1px solid var(--hairline);
+    }
 
-    /* Sections */
-    .section { padding: 60px 0; }
-    .section.alt { background: var(--surface); }
+    .metric-cell:last-child { border-right: none; }
+
+    .metric-val {
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-val span { color: var(--orange); }
+    .metric-lbl { font-size: 0.92rem; color: var(--muted); font-weight: 500; margin-top: 6px; }
+
+    .clients-bar {
+      padding: 28px 0 34px;
+    }
+
+    .clients-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .clients-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .sector-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .sector-pill {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      min-height: 36px;
+      border-radius: 999px;
+      transition: background-color 160ms var(--ease-out-expo), color 160ms var(--ease-out-expo), border-color 160ms var(--ease-out-expo);
+    }
+
+    .sector-pill[aria-selected="true"] {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .client-chip {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      padding: 13px 10px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .client-chip span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ================= SECTION SHARED ================= */
+    .section { padding: 72px 0; }
+    .section.tinted { background: var(--surface); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
 
     .sec-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       color: var(--blue);
-      font-weight: 700;
       font-size: 0.88rem;
-      margin-bottom: 8px;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
     .sec-eyebrow::before {
       content: "";
-      width: 20px;
+      width: 22px;
       height: 3px;
       background: var(--orange);
       border-radius: 2px;
     }
 
     .sec-heading {
-      font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+      font-size: clamp(1.65rem, 2.8vw, 2.3rem);
       color: var(--navy);
       font-weight: 800;
-      letter-spacing: -0.015em;
-      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+      max-width: 26ch;
     }
 
     .sec-lead {
-      font-size: 0.98rem;
+      font-size: 1.02rem;
       color: var(--muted);
-      max-width: 62ch;
+      max-width: 60ch;
+      margin-bottom: 30px;
+    }
+
+    /* ================= SOLUTIONS EXPLORER (AUTHENTIC PHOTOS, ZERO POLISH STOCK) ================= */
+    .tab-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--hairline);
+      width: 100%;
       margin-bottom: 28px;
     }
 
-    /* 6 Services Grid */
+    .sol-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--muted);
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 12px 18px 14px;
+      min-height: 44px;
+      transition: color 180ms var(--ease-out-expo), border-color 180ms var(--ease-out-expo);
+    }
+
+    .sol-tab:hover { color: var(--navy); }
+    .sol-tab[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--orange); }
+
+    .sol-panel {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: opacity 220ms var(--ease-out-expo), transform 220ms var(--ease-out-expo);
+    }
+
+    .sol-panel.switching { opacity: 0.35; transform: translateY(4px); }
+
+    .sol-photo-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16 / 10.5;
+      background: var(--navy);
+    }
+
+    .sol-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sol-photo-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(5, 22, 41, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      padding: 9px 13px;
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .sol-content { padding: 8px 8px 8px 0; }
+    .sol-tag { font-size: 0.82rem; font-weight: 700; color: var(--orange); margin-bottom: 8px; }
+    .sol-content h3 { font-size: 1.55rem; color: var(--navy); font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
+    .sol-content p { font-size: 0.98rem; color: var(--muted); margin-bottom: 18px; }
+
+    .sol-deliverable {
+      background: var(--surface);
+      border-left: 3px solid var(--blue);
+      border-radius: 6px;
+      padding: 13px 15px;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+    }
+
+    .sol-deliverable strong { display: block; color: var(--navy); margin-bottom: 3px; font-size: 0.84rem; }
+
+    .text-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: left;
+      width: fit-content;
+      max-width: 100%;
+      gap: 8px;
+      font-weight: 700;
+      font-size: clamp(0.86rem, 3.6vw, 0.94rem);
+      color: var(--blue);
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 6px 0;
+    }
+
+    .text-cta svg { flex-shrink: 0; }
+
+    .text-cta:hover { color: var(--orange); }
+
+    /* ================= 5-STEP PERFORMANCE JOURNEY ================= */
+    .journey-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.2fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .case-callout {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 4px solid var(--orange);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .case-callout strong { display: block; color: var(--navy); font-size: 0.92rem; margin-bottom: 6px; }
+    .case-callout p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+
+    .journey-steps { border-top: 1px solid var(--hairline); }
+
+    .j-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: start;
+    }
+
+    .j-num {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--orange);
+      background: #FFF3EE;
+      border: 1px solid #FAD2C3;
+      border-radius: 999px;
+      padding: 4px 0;
+      text-align: center;
+    }
+
+    .j-body h3 { font-size: 1.05rem; color: var(--navy); font-weight: 800; margin-bottom: 4px; }
+    .j-body p { font-size: 0.92rem; color: var(--muted); margin-bottom: 6px; }
+    .j-evidence { font-size: 0.8rem; font-weight: 700; color: var(--blue); }
+
+    /* ================= 6 CORE SERVICES & 2026-2027 TOPIC MATRIX (DARK NAVY) ================= */
+    .navy-band {
+      background: linear-gradient(175deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color: #FFFFFF;
+      padding: 76px 0;
+    }
+
+    .navy-band .sec-heading { color: #FFFFFF; }
+    .navy-band .sec-lead { color: #C2D7EC; }
+    .navy-band .sec-eyebrow { color: #8FC7F6; }
+
     .svc-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 16px;
+      margin-bottom: 44px;
     }
 
     .svc-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--navy);
-      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 3px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-md);
       padding: 22px 20px;
-      transition: border-color 180ms ease, transform 180ms ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 180ms var(--ease-out-expo), background-color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
     }
 
-    .svc-card:hover { border-top-color: var(--orange); transform: translateY(-2px); }
-    .svc-num { font-size: 0.78rem; font-weight: 800; color: var(--orange); margin-bottom: 6px; }
-    .svc-card h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 8px; font-weight: 700; }
-    .svc-card p { font-size: 0.89rem; color: var(--muted); line-height: 1.5; }
-
-    /* 5-Step Journey */
-    .journey-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
+    .svc-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-top-color: var(--orange);
+      transform: translateY(-2px);
     }
 
-    .j-step {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 16px;
+    .svc-num { font-size: 0.78rem; font-weight: 800; color: #FF8759; margin-bottom: 6px; }
+    .svc-card h3 { font-size: 1.08rem; font-weight: 700; color: #FFFFFF; margin-bottom: 8px; }
+    .svc-card p { font-size: 0.89rem; color: #CBE0F5; line-height: 1.5; }
+    .svc-deliver {
+      font-size: 0.79rem;
+      color: #8FC7F6;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .j-step span {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--white);
-      background: var(--navy);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+    /* 2026-2027 Interactive Topic Matrix */
+    .topics-panel {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 26px 26px 24px;
     }
 
-    .j-step h3 { font-size: 0.98rem; color: var(--navy); margin-bottom: 6px; }
-    .j-step p { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
-
-    /* About Putera */
-    .about-box {
-      background: var(--navy);
-      color: var(--white);
-      border-radius: 16px;
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .about-photo {
-      width: 200px;
-      height: 200px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid rgba(255,255,255,0.22);
-      background: #E2E8F0;
-    }
-
-    .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
-    .about-box h2 { font-size: 1.55rem; font-weight: 800; margin-bottom: 4px; }
-    .about-role { color: #8FC4F2; font-size: 0.94rem; font-weight: 600; margin-bottom: 14px; }
-    .about-bio { color: #DDEAF6; font-size: 0.95rem; margin-bottom: 16px; max-width: 66ch; }
-
-    .cred-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .cred-pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: var(--white);
-    }
-
-    /* Footer */
-    .site-footer {
-      background: var(--navy-deep);
-      color: #B4C9DE;
-      padding: 32px 0;
-      font-size: 0.88rem;
-    }
-
-    .footer-inner {
+    .topics-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
-    .footer-inner a { color: var(--white); text-decoration: none; font-weight: 600; }
+    .topics-head h3 { font-size: 1.15rem; font-weight: 700; color: #FFFFFF; }
+    .topic-filters { display: flex; flex-wrap: wrap; gap: 6px; }
 
-    @media (max-width: 920px) {
-      .hero-grid, .svc-grid, .journey-grid, .about-box { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .about-photo { width: 160px; height: 160px; }
+    .t-pill {
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06);
+      color: #CBE0F5;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .t-pill[aria-selected="true"] { background: var(--orange); color: #FFFFFF; border-color: var(--orange); }
+
+    .topic-items {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .topic-card {
+      background: rgba(5, 22, 41, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .topic-cat { font-size: 0.73rem; font-weight: 700; color: #FF8759; margin-bottom: 4px; }
+    .topic-name { font-size: 0.92rem; font-weight: 700; color: #FFFFFF; line-height: 1.38; }
+
+    /* ================= FOUNDER AUTHORITY & RIO 2016 PROOF ================= */
+    .authority-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .founder-card {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .founder-photo {
+      width: 200px;
+      height: 230px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: #EDF2F7;
+    }
+
+    .founder-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; display: block; }
+    .founder-info h3 { font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .founder-role { font-size: 0.88rem; font-weight: 700; color: var(--blue); margin-bottom: 12px; }
+    .founder-info p { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+
+    .cred-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cred-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--navy);
+    }
+
+    .olympic-card {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--navy);
+    }
+
+    .olympic-img { height: 185px; overflow: hidden; position: relative; }
+    .olympic-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; }
+    .olympic-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--orange);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .olympic-body { padding: 18px 22px 22px; flex: 1; }
+    .olympic-body h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
+    .olympic-body p { font-size: 0.86rem; color: #CFE1F3; line-height: 1.5; }
+
+    /* ================= INSIGHTS (3 DOCX TOOLS) & 3-QUESTION WHATSAPP INQUIRY ================= */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    .insight-card {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .insight-type { font-size: 0.76rem; font-weight: 800; color: var(--blue); }
+    .insight-q { font-size: 1.02rem; font-weight: 700; color: var(--navy); line-height: 1.38; margin-top: 6px; }
+    .insight-use { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+    .copy-q-btn {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      min-height: 36px;
+      border-radius: 6px;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .copy-q-btn:hover { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+
+    /* Pre-Footer 3-Question Inquiry Builder */
+    .inquiry-box {
+      background: linear-gradient(135deg, var(--navy) 0%, #0D3256 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+      border-top: 4px solid var(--orange);
+    }
+
+    .inquiry-left h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800; margin-bottom: 10px; line-height: 1.2; }
+    .inquiry-left p { font-size: 0.94rem; color: #CBE0F5; margin-bottom: 18px; }
+    .inquiry-contact-list { font-size: 0.88rem; color: #E2EEF9; display: grid; gap: 6px; }
+
+    .inquiry-form {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .f-group label { display: block; font-size: 0.82rem; font-weight: 700; color: #D7E8F8; margin-bottom: 5px; }
+    .f-group input, .f-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(5, 22, 41, 0.72);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      min-height: 42px;
+    }
+
+    .f-group input::placeholder { color: #8BA7C4; }
+
+    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--navy-deep);
+      color: #B4C9DE;
+      padding: 40px 0;
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .footer-col h4 { color: #FFFFFF; font-size: 0.92rem; margin-bottom: 10px; }
+    .footer-links { list-style: none; display: grid; gap: 6px; }
+    .footer-links a { color: #B4C9DE; text-decoration: none; }
+    .footer-links a:hover { color: #FFFFFF; }
+    .footer-bottom { padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; }
+
+    /* ================= INTERACTIVE DECISION SIMULATOR MODAL ================= */
+    .sim-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(5, 22, 41, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 200ms var(--ease-out-expo);
+    }
+
+    .sim-backdrop.open { display: flex; opacity: 1; }
+
+    .sim-dialog {
+      background: var(--canvas);
+      color: var(--ink);
+      max-width: 660px;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+      transform: scale(0.96);
+      transition: transform 240ms var(--ease-out-expo);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .sim-backdrop.open .sim-dialog { transform: scale(1); }
+
+    .sim-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sim-close {
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .sim-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .sim-topic-btn {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      min-height: 36px;
+    }
+
+    .sim-topic-btn[aria-selected="true"] { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+
+    .sim-prompt {
+      background: var(--surface);
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 15px 18px;
+      margin-bottom: 16px;
+    }
+
+    .sim-prompt small { display: block; color: var(--blue); font-weight: 700; margin-bottom: 4px; }
+    .sim-prompt p { font-size: 1.12rem; font-weight: 800; color: var(--navy); }
+
+    .sim-options { display: grid; gap: 9px; margin-bottom: 16px; }
+
+    .sim-opt {
+      width: 100%;
+      text-align: left;
+      background: var(--canvas);
+      border: 1.5px solid var(--hairline);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--navy);
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .sim-opt:hover { border-color: var(--blue); background: var(--surface); }
+    .sim-opt[aria-pressed="true"] { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+
+    .sim-feedback {
+      display: none;
+      background: #FFF7F4;
+      border: 1px solid #FAD2C3;
+      border-left: 4px solid var(--orange);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .sim-feedback.show { display: block; }
+    .sim-feedback strong { display: block; color: var(--navy); margin-bottom: 4px; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .nav-desktop, .header-cta { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .hero-inner, .sol-panel, .journey-layout, .authority-grid, .inquiry-box { grid-template-columns: 1fr; }
+      .svc-grid, .topic-items, .insights-grid { grid-template-columns: 1fr 1fr; }
+      .client-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .hero-inner { padding: 48px 18px; }
+      .metrics-strip, .svc-grid, .topic-items, .insights-grid { grid-template-columns: 1fr; }
+      .metric-cell { border-right: none; border-bottom: 1px solid var(--hairline); padding: 18px 18px; }
+      .metric-cell:last-child { border-bottom: none; }
+      .client-grid { grid-template-columns: repeat(2, 1fr); }
+      .founder-card { grid-template-columns: 1fr; }
+      .founder-photo { width: 170px; height: 195px; }
+      .inquiry-box { padding: 24px 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top">
-        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPkAAABCCAYAAACVQnAmAAAACXBIWXMAAC4jAAAuIwF4pT92AAA572lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxMzggNzkuMTU5ODI0LCAyMDE2LzA5LzE0LTAxOjA5OjAxICAgICAgICAiPgogICA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICAgICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgICAgICAgICB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIgogICAgICAgICAgICB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIgogICAgICAgICAgICB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iCiAgICAgICAgICAgIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIKICAgICAgICAgICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPHhtcDpDcmVhdG9yVG9vbD5BZG9iZSBQaG90b3Nob3AgQ0MgMjAxNyAoV2luZG93cyk8L3htcDpDcmVhdG9yVG9vbD4KICAgICAgICAgPHhtcDpDcmVhdGVEYXRlPjIwMjAtMDQtMTNUMTM6NTM6NDIrMDc6MDA8L3htcDpDcmVhdGVEYXRlPgogICAgICAgICA8eG1wOk1ldGFkYXRhRGF0ZT4yMDIwLTA0LTEzVDEzOjUzOjQyKzA3OjAwPC94bXA6TWV0YWRhdGFEYXRlPgogICAgICAgICA8eG1wOk1vZGlmeURhdGU+MjAyMC0wNC0xM1QxMzo1Mzo0MiswNzowMDwveG1wOk1vZGlmeURhdGU+CiAgICAgICAgIDx4bXBNTTpJbnN0YW5jZUlEPnhtcC5paWQ6OGY0MmZiNTYtNTVlNC1mNTRlLWExOWUtZTg0ZWQ3YWZiNWUxPC94bXBNTTpJbnN0YW5jZUlEPgogICAgICAgICA8eG1wTU06RG9jdW1lbnRJRD5hZG9iZTpkb2NpZDpwaG90b3Nob3A6N2MyMzkzOTItN2Q1My0xMWVhLTliMDItYjRmOTk3NmM5YzIyPC94bXBNTTpEb2N1bWVudElEPgogICAgICAgICA8eG1wTU06T3JpZ2luYWxEb2N1bWVudElEPnhtcC5kaWQ6NjAxYjlmMTItYzQ2Yy0xNzQzLTk2ZjAtNWNhNjBhNjM2MzU4PC94bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ+CiAgICAgICAgIDx4bXBNTTpIaXN0b3J5PgogICAgICAgICAgICA8cmRmOlNlcT4KICAgICAgICAgICAgICAgPHJkZjpsaSByZGY6cGFyc2VUeXBlPSJSZXNvdXJjZSI+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDphY3Rpb24+Y3JlYXRlZDwvc3RFdnQ6YWN0aW9uPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6aW5zdGFuY2VJRD54bXAuaWlkOjYwMWI5ZjEyLWM0NmMtMTc0My05NmYwLTVjYTYwYTYzNjM1ODwvc3RFdnQ6aW5zdGFuY2VJRD4KICAgICAgICAgICAgICAgICAgPHN0RXZ0OndoZW4+MjAyMC0wNC0xM1QxMzo1Mzo0MiswNzowMDwvc3RFdnQ6d2hlbj4KICAgICAgICAgICAgICAgICAgPHN0RXZ0OnNvZnR3YXJlQWdlbnQ+QWRvYmUgUGhvdG9zaG9wIENDIDIwMTcgKFdpbmRvd3MpPC9zdEV2dDpzb2Z0d2FyZUFnZW50PgogICAgICAgICAgICAgICA8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaSByZGY6cGFyc2VUeXBlPSJSZXNvdXJjZSI+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDphY3Rpb24+c2F2ZWQ8L3N0RXZ0OmFjdGlvbj4KICAgICAgICAgICAgICAgICAgPHN0RXZ0Omluc3RhbmNlSUQ+eG1wLmlpZDo4ZjQyZmI1Ni01NWU0LWY1NGUtYTE5ZS1lODRlZDdhZmI1ZTE8L3N0RXZ0Omluc3RhbmNlSUQ+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDp3aGVuPjIwMjAtMDQtMTNUMTM6NTM6NDIrMDc6MDA8L3N0RXZ0OndoZW4+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDpzb2Z0d2FyZUFnZW50PkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE3IChXaW5kb3dzKTwvc3RFdnQ6c29mdHdhcmVBZ2VudD4KICAgICAgICAgICAgICAgICAgPHN0RXZ0OmNoYW5nZWQ+Lzwvc3RFdnQ6Y2hhbmdlZD4KICAgICAgICAgICAgICAgPC9yZGY6bGk+CiAgICAgICAgICAgIDwvcmRmOlNlcT4KICAgICAgICAgPC94bXBNTTpIaXN0b3J5PgogICAgICAgICA8ZGM6Zm9ybWF0PmltYWdlL3BuZzwvZGM6Zm9ybWF0PgogICAgICAgICA8cGhvdG9zaG9wOkNvbG9yTW9kZT4zPC9waG90b3Nob3A6Q29sb3JNb2RlPgogICAgICAgICA8dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPgogICAgICAgICA8dGlmZjpYUmVzb2x1dGlvbj4zMDAwMDAwLzEwMDAwPC90aWZmOlhSZXNvbHV0aW9uPgogICAgICAgICA8dGlmZjpZUmVzb2x1dGlvbj4zMDAwMDAwLzEwMDAwPC90aWZmOllSZXNvbHV0aW9uPgogICAgICAgICA8dGlmZjpSZXNvbHV0aW9uVW5pdD4yPC90aWZmOlJlc29sdXRpb25Vbml0PgogICAgICAgICA8ZXhpZjpDb2xvclNwYWNlPjY1NTM1PC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4yNDk8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+NjY8L2V4aWY6UGl4ZWxZRGltZW5zaW9uPgogICAgICA8L3JkZjpEZXNjcmlwdGlvbj4KICAgPC9yZGY6UkRGPgo8L3g6eG1wbWV0YT4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAKPD94cGFja2V0IGVuZD0idyI/PsHTzQgAAAAgY0hSTQAAeiUAAICDAAD5/wAAgOkAAHUwAADqYAAAOpgAABdvkl/FRgAAJytJREFUeNrsnXl8FPX5+N8zs0eS3WwSSAARARXxBEUOL6xVLJ71amuVelFva6v2q9WeXm29W1trtVXU1rvUs954oGgV8UDxBEVu5ArZTXaT7O7M/P74PJtMJrs7k2SD1N8+rxcvYGfmM595Ps/9eZ7no9m2TRnKUIavLwRy/0hM23lzmdMdwHc97vklcFN5+foMOwOv+7hvN2BxGV39wYAWVVaKqUN+yazIJGLZDT15vBr4NjAOSAGvAC/kLsavmdKVyTcjqJfJF4NYmTxKAkEfuN5c6eRrBBpprccoPhG4Ghjq+v1V4BTg89wP+mb4xUkf97SVCaMkYPq8zyqjqn+XQcMGLaD+9objgH/mYXCAycLoAzZnJi9DGf6/gSw6WO2c3vwyoGF6s2QMuMvjniHAVWUmL0MZNhNoN2qZ1vwie6Tm0xIaimYXNbAOBMI+hj2mzORlKMNmAm1aCBuNmWuuYWh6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" alt="Ekselensi Training & Consulting" />
+      <a class="brand" href="#top" aria-label="Ekselensi Training &amp; Consulting Indonesia">
+        <img src="./assets/logo-ekselensi.png" alt="Ekselensi Training &amp; Consulting — Unleash the excellence within you" />
       </a>
-      <ul class="nav-links">
+
+      <ul class="nav-desktop">
+        <li><a href="#solutions" data-i18n="navSol">Solutions</a></li>
         <li><a href="#services" data-i18n="navSvc">Services</a></li>
         <li><a href="#approach" data-i18n="navApp">Approach</a></li>
+        <li><a href="#experience" data-i18n="navExp">Experience</a></li>
         <li><a href="#about" data-i18n="navAbout">About</a></li>
-        <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+        <li><a href="#insights" data-i18n="navIns">Insights</a></li>
       </ul>
-      <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Language switch">
+
+      <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Language toggle">
           <button type="button" class="lang-btn" id="btn-en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" id="btn-id" aria-pressed="false">ID</button>
         </div>
-        <a id="nav-wa" class="btn btn-primary" style="min-height: 38px; padding: 7px 14px;" href="https://wa.me/6281310092248" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+
+        <a class="btn btn-primary header-cta" href="#contact" data-i18n="navContact">Contact Us</a>
+
+        <button type="button" class="mobile-menu-btn" id="open-drawer" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
+  <!-- Full-Height Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div>
+      <div class="drawer-top">
+        <span style="font-weight: 800; font-size: 1rem;">EKSELENSI</span>
+        <button type="button" class="drawer-close" id="close-drawer" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="#solutions" class="drawer-link" data-i18n="navSol">Solutions</a></li>
+        <li><a href="#services" class="drawer-link" data-i18n="navSvc">Services</a></li>
+        <li><a href="#approach" class="drawer-link" data-i18n="navApp">Approach</a></li>
+        <li><a href="#experience" class="drawer-link" data-i18n="navExp">Experience</a></li>
+        <li><a href="#about" class="drawer-link" data-i18n="navAbout">About</a></li>
+        <li><a href="#insights" class="drawer-link" data-i18n="navIns">Insights</a></li>
+      </ul>
+    </div>
+    <a class="btn btn-primary drawer-link" style="width: 100%;" href="#contact" data-i18n="navContact">Contact Us</a>
+  </div>
+
   <main id="top">
+    <!-- ================= HERO ================= -->
     <section class="hero">
-      <div class="container hero-grid">
+      <div class="hero-media">
+        <img src="./assets/hero-keynote.jpg" alt="Putera Lengkong facilitating a corporate leadership session" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-inner">
         <div>
-          <div class="demo-tag" data-i18n="demoTag">Ekselensi Demo Preview • 2026–2027</div>
+          <div class="eyebrow-dark" data-i18n="heroEyebrow">Leadership &amp; Sales Capability Partner</div>
           <h1>
-            <span data-i18n="heroTitle">What changes</span>
-            <span class="serif-accent" data-i18n="heroAccent">after training?</span>
+            <span data-i18n="heroH1Pre">What changes</span>
+            <span class="serif-accent" data-i18n="heroH1Accent">after training?</span>
           </h1>
-          <p data-i18n="heroSub">
-            We train managers and sales teams using real cases from your business. Their leaders coach them as they apply new skills on the job.
+          <p class="hero-sub" data-i18n="heroSub">
+            We train managers and sales teams using real cases from your business. Their leaders learn first and coach them as they apply new habits at work.
           </p>
-          <div class="hero-cta">
-            <a id="hero-wa" class="btn btn-primary" href="https://wa.me/6281310092248?text=Hello%20Ekselensi%20team%2C%20we%20would%20like%20to%20discuss%20a%20training%20programme." target="_blank" rel="noopener noreferrer" data-i18n="heroCta1">Discuss Your Team Needs</a>
-            <a class="btn btn-outline" href="#services" data-i18n="heroCta2">Explore Services</a>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#solutions" data-i18n="heroCta1">Explore Solutions</a>
+            <button type="button" class="btn btn-ghost-dark" id="open-sim-hero">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span data-i18n="heroCta2">Try a Simulation</span>
+            </button>
           </div>
         </div>
 
-        <div class="hero-card">
-          <div class="hero-card-title" data-i18n="statsTitle">TRACK RECORD &amp; CAPABILITY SCALE</div>
-          <div class="stat-list">
-            <div class="stat-item">
-              <div class="stat-num">450<span>+</span></div>
-              <div class="stat-desc" data-i18n="stat1">Corporate &amp; institutional clients served across industries</div>
+        <aside class="hero-glass-note" aria-label="Approach summary">
+          <strong data-i18n="heroCardTitle">Start with the business. Build through people.</strong>
+          <p data-i18n="heroCardBody">
+            Tailored across roles, industries, and strategic priorities — delivered in English &amp; Bahasa Indonesia across ASEAN.
+          </p>
+          <div class="hero-glass-meta" data-i18n="heroCardMeta">Live Demo • Interactive Simulator &amp; Inquiry Ready</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= METRICS + SECTOR CLIENT PROOF ================= -->
+    <section class="proof-band" id="experience">
+      <div class="container">
+        <div class="metrics-strip">
+          <div class="metric-cell">
+            <div class="metric-val">450<span>+</span></div>
+            <div class="metric-lbl" data-i18n="m1">Corporate &amp; institutional clients served</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">40,000<span>+</span></div>
+            <div class="metric-lbl" data-i18n="m2">Leaders, sales &amp; professional participants since 2014</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">80<span>+</span></div>
+            <div class="metric-lbl" data-i18n="m3">Tailored training topics per year</div>
+          </div>
+        </div>
+
+        <div class="clients-bar">
+          <div class="clients-head">
+            <div class="clients-title" data-i18n="clientsTitle">Trusted across 11 industry sectors in Indonesia &amp; region</div>
+            <div class="sector-pills" role="tablist" aria-label="Client industry sectors">
+              <button type="button" class="sector-pill" role="tab" aria-selected="true" data-sector="highlights" data-i18n="secAll">Flagship Clients</button>
+              <button type="button" class="sector-pill" role="tab" aria-selected="false" data-sector="auto" data-i18n="secAuto">Automotive &amp; Finance</button>
+              <button type="button" class="sector-pill" role="tab" aria-selected="false" data-sector="energy" data-i18n="secEnergy">Energy &amp; Manufacturing</button>
+              <button type="button" class="sector-pill" role="tab" aria-selected="false" data-sector="tech" data-i18n="secTech">Tech, Pharma &amp; Gov</button>
             </div>
-            <div class="stat-item">
-              <div class="stat-num">40,000<span>+</span></div>
-              <div class="stat-desc" data-i18n="stat2">Leaders, sales &amp; professional participants since 2014</div>
+          </div>
+          <div class="client-grid" id="client-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOLUTIONS EXPLORER ================= -->
+    <section class="section tinted" id="solutions">
+      <div class="container">
+        <div class="sec-eyebrow" data-i18n="solEyebrow">Business Challenges</div>
+        <h2 class="sec-heading" data-i18n="solHeading">What's getting in your team's way?</h2>
+        <p class="sec-lead" data-i18n="solLead">Select a workplace bottleneck to see how EKSELENSI translates business goals into role-specific practice and manager coaching.</p>
+
+        <div class="tab-bar" role="tablist" aria-label="Business challenges">
+          <button type="button" class="sol-tab" role="tab" aria-selected="true" data-sol="leadership" data-i18n="tabLead">Leadership</button>
+          <button type="button" class="sol-tab" role="tab" aria-selected="false" data-sol="sales" data-i18n="tabSales">Sales &amp; Margin</button>
+          <button type="button" class="sol-tab" role="tab" aria-selected="false" data-sol="execution" data-i18n="tabExec">Team Execution</button>
+        </div>
+
+        <div class="sol-panel" id="sol-panel">
+          <div class="sol-photo-frame">
+            <img id="sol-img" src="./assets/tab-leadership.jpg" alt="Ekselensi corporate leadership workshop" />
+            <div class="sol-photo-caption" id="sol-caption">Corporate Leadership Auditorium • EKSELENSI Session</div>
+          </div>
+
+          <div class="sol-content">
+            <div class="sol-tag" id="sol-tag">DECISION AUTONOMY</div>
+            <h3 id="sol-title">Every decision still lands on the manager's desk.</h3>
+            <p id="sol-desc">We map clear decision limits and train supervisors to diagnose issues, weigh options, and bring actionable recommendations instead of raw problems.</p>
+
+            <div class="sol-deliverable">
+              <strong data-i18n="solToolLabel">Workplace Tool &amp; Manager Role:</strong>
+              <span id="sol-tool">Delegation authority matrix + supervisor coaching checklist for weekly 1-on-1 check-ins.</span>
             </div>
-            <div class="stat-item">
-              <div class="stat-num">80<span>+</span></div>
-              <div class="stat-desc" data-i18n="stat3">Tailored training topics delivered every year</div>
+
+            <button type="button" class="text-cta" id="open-sim-inline">
+              <span id="sol-cta-text">Try interactive decision simulation</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5-STAGE PERFORMANCE JOURNEY ================= -->
+    <section class="section" id="approach">
+      <div class="container journey-layout">
+        <div>
+          <div class="sec-eyebrow" data-i18n="appEyebrow">Our Approach</div>
+          <h2 class="sec-heading" data-i18n="appHeading">Managers learn first.</h2>
+          <p class="sec-lead" style="margin-bottom: 18px;" data-i18n="appLead">
+            In integrated programmes, leaders learn the cases and coaching tools before their teams attend — ensuring workplace reinforcement happens naturally on Monday morning.
+          </p>
+          <button type="button" class="btn btn-outline" id="open-sim-approach" data-i18n="appBtn">Test Sales Margin Case</button>
+
+          <div class="case-callout">
+            <strong data-i18n="caseTitle">Sample Case: Protecting Price &amp; Margin</strong>
+            <p data-i18n="caseDesc">When sales teams default to cutting price, managers review pre-meeting proposals, practise value discovery with the team, and score post-workshop client meetings using agreed criteria.</p>
+          </div>
+        </div>
+
+        <div class="journey-steps">
+          <div class="j-row">
+            <div class="j-num">01</div>
+            <div class="j-body">
+              <h3 data-i18n="j1T">Diagnose — Find the business priority &amp; gap</h3>
+              <p data-i18n="j1D">Review sample proposals, team habits, and stakeholder expectations before designing a single slide.</p>
+              <div class="j-evidence" data-i18n="j1E">Evidence: Baseline &amp; Training Needs Brief</div>
+            </div>
+          </div>
+          <div class="j-row">
+            <div class="j-num">02</div>
+            <div class="j-body">
+              <h3 data-i18n="j2T">Design — Build around real workplace scenarios</h3>
+              <p data-i18n="j2D">Co-create realistic client cases and define observable behaviours for managers to watch.</p>
+              <div class="j-evidence" data-i18n="j2E">Evidence: Role-Specific Learning &amp; Coaching Plan</div>
+            </div>
+          </div>
+          <div class="j-row">
+            <div class="j-num">03</div>
+            <div class="j-body">
+              <h3 data-i18n="j3T">Practise — Rehearse high-pressure conversations</h3>
+              <p data-i18n="j3D">Participants simulate competitor discount pressure, tough feedback, and cross-unit alignment live.</p>
+              <div class="j-evidence" data-i18n="j3E">Evidence: Simulation Rubric &amp; Peer Feedback</div>
+            </div>
+          </div>
+          <div class="j-row">
+            <div class="j-num">04</div>
+            <div class="j-body">
+              <h3 data-i18n="j4T">Apply — Field practice guided by managers</h3>
+              <p data-i18n="j4D">Teams bring job aids into live customer or team meetings while managers reinforce the habit.</p>
+              <div class="j-evidence" data-i18n="j4E">Evidence: Workplace Assignments &amp; Coaching Notes</div>
+            </div>
+          </div>
+          <div class="j-row">
+            <div class="j-num">05</div>
+            <div class="j-body">
+              <h3 data-i18n="j5T">Review — Evaluate observable shift &amp; next steps</h3>
+              <p data-i18n="j5D">Compare follow-up proposals and field behaviours against the baseline to guide reinforcement.</p>
+              <div class="j-evidence" data-i18n="j5E">Evidence: Progress Review &amp; Next-Action Brief</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section alt" id="services">
+    <!-- ================= 6 CORE SERVICES & 2026-2027 TOPIC MATRIX ================= -->
+    <section class="navy-band" id="services">
       <div class="container">
-        <div class="sec-eyebrow" data-i18n="svcEyebrow">Our Services</div>
-        <h2 class="sec-heading" data-i18n="svcHeading">Six ways we partner with your organisation</h2>
-        <p class="sec-lead" data-i18n="svcLead">Delivered in English and Bahasa Indonesia, built around real business priorities rather than generic off-the-shelf slides.</p>
+        <div class="sec-eyebrow" data-i18n="svcEyebrow">Six Engagement Formats</div>
+        <h2 class="sec-heading" data-i18n="svcHeading">Workshop, coaching, or multi-month academy?</h2>
+        <p class="sec-lead" data-i18n="svcLead">Choose focused skill workshops for immediate tactics, or integrated multi-month capability academies when workplace habits must shift.</p>
 
         <div class="svc-grid">
           <article class="svc-card">
-            <div class="svc-num">01</div>
-            <h3 data-i18n="s1Title">Capability Academies</h3>
-            <p data-i18n="s1Desc">Multi-month leadership and sales development aligned to role expectations, practice projects, and progress reviews.</p>
+            <div>
+              <div class="svc-num">01</div>
+              <h3 data-i18n="s1T">Capability Academies</h3>
+              <p data-i18n="s1D">Multi-month leadership and sales development aligned to role expectations and real KPIs.</p>
+            </div>
+            <div class="svc-deliver" data-i18n="s1V">Deliverables: Learning roadmap, practice projects, sponsor reviews</div>
           </article>
+
           <article class="svc-card">
-            <div class="svc-num">02</div>
-            <h3 data-i18n="s2Title">Applied Training &amp; Workshops</h3>
-            <p data-i18n="s2Desc">Focused skill-building using your real business cases, workplace simulations, and practical job aids.</p>
+            <div>
+              <div class="svc-num">02</div>
+              <h3 data-i18n="s2T">Applied Training &amp; Workshops</h3>
+              <p data-i18n="s2D">Focused skill-building using your industry cases, simulations, and repeatable workplace tools.</p>
+            </div>
+            <div class="svc-deliver" data-i18n="s2V">Deliverables: Custom cases, job aids, individual action plans</div>
           </article>
+
           <article class="svc-card">
-            <div class="svc-num">03</div>
-            <h3 data-i18n="s3Title">Coaching &amp; Mentoring</h3>
-            <p data-i18n="s3Desc">One-to-one executive and group support for leaders, sales teams, and high-stakes performance goals.</p>
+            <div>
+              <div class="svc-num">03</div>
+              <h3 data-i18n="s3T">Coaching &amp; Mentoring</h3>
+              <p data-i18n="s3D">One-to-one and executive group coaching tailored to leaders, high-potentials, and sales heads.</p>
+            </div>
+            <div class="svc-deliver" data-i18n="s3V">Deliverables: Development goals, coaching logs, accountability follow-up</div>
           </article>
+
           <article class="svc-card">
-            <div class="svc-num">04</div>
-            <h3 data-i18n="s4Title">Team Alignment &amp; Development</h3>
-            <p data-i18n="s4Desc">Experiential sessions clarifying cross-functional roles, shared commitments, and day-to-day execution.</p>
+            <div>
+              <div class="svc-num">04</div>
+              <h3 data-i18n="s4T">Team Alignment &amp; Development</h3>
+              <p data-i18n="s4D">Experiential alignment sessions resolving handoff friction and clarifying cross-unit roles.</p>
+            </div>
+            <div class="svc-deliver" data-i18n="s4V">Deliverables: Role clarity charter, shared commitments, action plan</div>
           </article>
+
           <article class="svc-card">
-            <div class="svc-num">05</div>
-            <h3 data-i18n="s5Title">Learning &amp; Organisation Advisory</h3>
-            <p data-i18n="s5Desc">Training Needs Analysis (TNA), capability mapping, and custom learning module design.</p>
+            <div>
+              <div class="svc-num">05</div>
+              <h3 data-i18n="s5T">Learning &amp; Organisation Advisory</h3>
+              <p data-i18n="s5D">Helps HR &amp; L&amp;D map capability gaps before setting annual training budgets.</p>
+            </div>
+            <div class="svc-deliver" data-i18n="s5V">Deliverables: Training Needs Analysis (TNA), capability map, curriculum</div>
           </article>
+
           <article class="svc-card">
-            <div class="svc-num">06</div>
-            <h3 data-i18n="s6Title">Keynotes &amp; Strategic Facilitation</h3>
-            <p data-i18n="s6Desc">Focused messages and guided leadership dialogues for conferences, townhalls, and change initiatives.</p>
+            <div>
+              <div class="svc-num">06</div>
+              <h3 data-i18n="s6T">Keynotes &amp; Strategic Facilitation</h3>
+              <p data-i18n="s6D">High-energy kickoffs, townhalls, and leadership retreats driving unified strategic action.</p>
+            </div>
+            <div class="svc-deliver" data-i18n="s6V">Deliverables: Focused keynote message, guided dialogue, agreed actions</div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <section class="section" id="approach">
-      <div class="container">
-        <div class="sec-eyebrow" data-i18n="appEyebrow">Our Approach</div>
-        <h2 class="sec-heading" data-i18n="appHeading">Ekselensi Performance Journey</h2>
-        <p class="sec-lead" data-i18n="appLead">Learning is valuable when the work changes. Managers learn the cases and coaching tools alongside their teams.</p>
-
-        <div class="journey-grid">
-          <div class="j-step">
-            <span>01 • Diagnose</span>
-            <h3 data-i18n="j1Title">Business Priority</h3>
-            <p data-i18n="j1Desc">Identify capability gaps and real workplace decisions affecting results.</p>
-          </div>
-          <div class="j-step">
-            <span>02 • Design</span>
-            <h3 data-i18n="j2Title">Contextual Plan</h3>
-            <p data-i18n="j2Desc">Align cases, goals, and manager observation criteria with sponsors.</p>
-          </div>
-          <div class="j-step">
-            <span>03 • Practise</span>
-            <h3 data-i18n="j3Title">Real Simulation</h3>
-            <p data-i18n="j3Desc">Rehearse tough conversations, negotiation, and coaching feedback.</p>
-          </div>
-          <div class="j-step">
-            <span>04 • Apply</span>
-            <h3 data-i18n="j4Title">Field Coaching</h3>
-            <p data-i18n="j4Desc">Apply tools at work with structured follow-up from managers.</p>
-          </div>
-          <div class="j-step">
-            <span>05 • Review</span>
-            <h3 data-i18n="j5Title">Measurable Shift</h3>
-            <p data-i18n="j5Desc">Review observed workplace evidence and reinforce next habits.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section alt" id="about">
-      <div class="container">
-        <div class="about-box">
-          <div class="about-photo">
-            <img src="data:image/jpeg;base64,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" alt="Putera Lengkong, MBA — Managing Partner of Ekselensi" />
-          </div>
-          <div>
-            <h2>Putera Lengkong, MBA</h2>
-            <div class="about-role" data-i18n="aboutRole">Managing Partner • Master Trainer &amp; Executive Coach</div>
-            <p class="about-bio" data-i18n="aboutBio">
-              Former director in banking and automotive sectors who led up to 500 people. Facilitates programmes in English and Bahasa Indonesia across Indonesia, Malaysia, Singapore, Thailand, and Vietnam. Trusted to elevate high-pressure performance for Indonesia's Rio 2016 Olympic badminton gold medalists, and author of 4 national best-selling books.
-            </p>
-            <div class="cred-row">
-              <span class="cred-pill" data-i18n="c1">Rio 2016 Olympic Gold Coach</span>
-              <span class="cred-pill">BNSP &amp; HRD Corp</span>
-              <span class="cred-pill" data-i18n="c2">4 National Best-Selling Books</span>
-              <span class="cred-pill" data-i18n="c3">5 ASEAN Countries</span>
+        <!-- 2026-2027 Interactive 18-Topic Matrix -->
+        <div class="topics-panel">
+          <div class="topics-head">
+            <h3 data-i18n="topHeading">2026–2027 Capability Priorities (18 Core Modules)</h3>
+            <div class="topic-filters" role="tablist" aria-label="Capability categories">
+              <button type="button" class="t-pill" role="tab" aria-selected="true" data-cat="lead" data-i18n="catLead">Leadership</button>
+              <button type="button" class="t-pill" role="tab" aria-selected="false" data-cat="sales" data-i18n="catSales">Sales</button>
+              <button type="button" class="t-pill" role="tab" aria-selected="false" data-cat="think" data-i18n="catThink">Productivity</button>
+              <button type="button" class="t-pill" role="tab" aria-selected="false" data-cat="cx" data-i18n="catCx">Service &amp; CX</button>
+              <button type="button" class="t-pill" role="tab" aria-selected="false" data-cat="comm" data-i18n="catComm">Communication</button>
+              <button type="button" class="t-pill" role="tab" aria-selected="false" data-cat="ai" data-i18n="catAi">AI &amp; Learning</button>
             </div>
           </div>
+          <div class="topic-items" id="topic-items"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOUNDER AUTHORITY & RIO 2016 ================= -->
+    <section class="section tinted" id="about">
+      <div class="container">
+        <div class="sec-eyebrow" data-i18n="aboutEyebrow">Principal &amp; Track Record</div>
+        <h2 class="sec-heading" data-i18n="aboutHeading">Led by executive experience and Olympic mental discipline</h2>
+
+        <div class="authority-grid">
+          <article class="founder-card">
+            <div class="founder-photo">
+              <img src="./assets/putera-portrait.jpg" alt="Putera Lengkong, MBA — Managing Partner of Ekselensi" />
+            </div>
+            <div class="founder-info">
+              <h3>Putera Lengkong, MBA</h3>
+              <div class="founder-role" data-i18n="fRole">Managing Partner • Master Trainer &amp; Executive Coach</div>
+              <p data-i18n="fBio">
+                Former director in banking and automotive sectors who led teams of up to 500 people. Facilitates executive and sales transformation in English and Bahasa Indonesia across Indonesia, Malaysia, Singapore, Thailand, and Vietnam.
+              </p>
+              <div class="cred-badges">
+                <span class="cred-badge">BNSP Certified</span>
+                <span class="cred-badge">HRD Corp Accredited</span>
+                <span class="cred-badge" data-i18n="fBooks">4 National Best-Selling Books</span>
+                <span class="cred-badge" data-i18n="fSince">Delivering Since 2010</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="olympic-card">
+            <div class="olympic-img">
+              <img src="./assets/rio-2016.jpg" alt="Indonesia Rio 2016 Olympic badminton gold medalists Tontowi Ahmad and Liliyana Natsir" />
+              <span class="olympic-tag" data-i18n="olyTag">High-Pressure Mental Preparation</span>
+            </div>
+            <div class="olympic-body">
+              <h3 data-i18n="olyTitle">Trusted by Indonesia's Rio 2016 Olympic Champions</h3>
+              <p data-i18n="olyDesc">
+                Putera supported the mental readiness of badminton icons Tontowi Ahmad &amp; Liliyana Natsir across their All England hat-trick (2012–2014), Rio 2016 Olympic Gold Medal, and 2017 World Championship.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INSIGHTS + 3-QUESTION WHATSAPP INQUIRY BUILDER ================= -->
+    <section class="section" id="insights">
+      <div class="container">
+        <div class="sec-eyebrow" data-i18n="insEyebrow">Practical Field Tools</div>
+        <h2 class="sec-heading" data-i18n="insHeading">Three questions leaders can use in tomorrow's meeting</h2>
+        <p class="sec-lead" data-i18n="insLead">Real capability sticks through daily workplace conversations. Copy any guiding prompt below to test with your team immediately.</p>
+
+        <div class="insights-grid">
+          <article class="insight-card">
+            <div>
+              <div class="insight-type" data-i18n="i1Cat">GUIDE 01 • DELEGATION</div>
+              <div class="insight-q" id="q-delegation" data-i18n="i1Q">"Which decision can you make without waiting for me?"</div>
+              <p class="insight-use" data-i18n="i1D">Builds ownership with supervisors and stops routine bottlenecks at the director's desk.</p>
+            </div>
+            <button type="button" class="copy-q-btn" data-copy-target="q-delegation" data-i18n="copyPrompt">Copy Question</button>
+          </article>
+
+          <article class="insight-card">
+            <div>
+              <div class="insight-type" data-i18n="i2Cat">GUIDE 02 • NEGOTIATION</div>
+              <div class="insight-q" id="q-negotiation" data-i18n="i2Q">"What does one hour of downtime cost the buyer — and who can validate that?"</div>
+              <p class="insight-use" data-i18n="i2D">Shifts commercial discussions from price discounts back to measurable business value.</p>
+            </div>
+            <button type="button" class="copy-q-btn" data-copy-target="q-negotiation" data-i18n="copyPrompt">Copy Question</button>
+          </article>
+
+          <article class="insight-card">
+            <div>
+              <div class="insight-type" data-i18n="i3Cat">GUIDE 03 • HANDOVER</div>
+              <div class="insight-q" id="q-handover" data-i18n="i3Q">"Who is accountable right now, and when will the next person receive it?"</div>
+              <p class="insight-use" data-i18n="i3D">Eliminates silent delays between sales, operations, and customer delivery teams.</p>
+            </div>
+            <button type="button" class="copy-q-btn" data-copy-target="q-handover" data-i18n="copyPrompt">Copy Question</button>
+          </article>
+        </div>
+
+        <!-- 3-Question WhatsApp Brief Builder -->
+        <div class="inquiry-box" id="contact">
+          <div class="inquiry-left">
+            <h2 data-i18n="inqTitle">What needs to change in your team?</h2>
+            <p data-i18n="inqSub">Answer three short questions to generate a structured consultation brief — review it before sending directly via WhatsApp or Email.</p>
+            <div class="inquiry-contact-list">
+              <span><strong>WhatsApp / Phone:</strong> +62 813 1009 2248</span>
+              <span><strong>Email:</strong> info@ekselensi.id</span>
+              <span><strong>Office:</strong> Gading Serpong, Tangerang, Indonesia</span>
+            </div>
+          </div>
+
+          <form class="inquiry-form" id="brief-form">
+            <div class="f-group">
+              <label for="q1" data-i18n="fQ1">1. Which business result matters most?</label>
+              <select id="q1">
+                <option value="Leadership ownership & decision speed" data-i18n="opt1a">Leadership ownership &amp; decision speed</option>
+                <option value="Protecting sales margin & deal conversion" data-i18n="opt1b">Protecting sales margin &amp; deal conversion</option>
+                <option value="Cross-team alignment & execution" data-i18n="opt1c">Cross-team alignment &amp; execution</option>
+                <option value="Practical AI & productivity readiness" data-i18n="opt1d">Practical AI &amp; productivity readiness</option>
+              </select>
+            </div>
+
+            <div class="f-group">
+              <label for="q2" data-i18n="fQ2">2. Who needs to be involved?</label>
+              <input id="q2" type="text" placeholder="e.g., 25 sales managers & regional heads" />
+            </div>
+
+            <div class="f-group">
+              <label for="q3" data-i18n="fQ3">3. What should people do differently at work?</label>
+              <input id="q3" type="text" placeholder="e.g., Present business impact before offering discounts" />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" data-i18n="fWaBtn">Send Brief via WhatsApp</button>
+              <button type="button" class="btn btn-ghost-dark" id="copy-brief-btn" data-i18n="fCopyBtn">Copy Draft</button>
+            </div>
+            <div id="brief-status" style="font-size: 0.82rem; color: #8FC7F6; min-height: 1.1em;" aria-live="polite"></div>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" id="contact">
-    <div class="container footer-inner">
-      <div>
-        <strong style="color: #fff;">Ekselensi Training &amp; Consulting Indonesia</strong><br />
-        <span>Gading Serpong, Tangerang, Indonesia • <a href="mailto:info@ekselensi.id">info@ekselensi.id</a> • <a href="tel:+6281310092248">+62 813 1009 2248</a></span>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Ekselensi Training &amp; Consulting Indonesia</h4>
+          <p data-i18n="footDesc">Tailored corporate training, capability academies, coaching, and team development since 2010. Gading Serpong, Tangerang, Indonesia.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footNav">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#solutions" data-i18n="navSol">Solutions</a></li>
+            <li><a href="#services" data-i18n="navSvc">Services</a></li>
+            <li><a href="#approach" data-i18n="navApp">Approach</a></li>
+            <li><a href="#about" data-i18n="navAbout">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footConnect">Direct Contact</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+6281310092248">+62 813 1009 2248</a></li>
+            <li><a href="mailto:info@ekselensi.id">info@ekselensi.id</a></li>
+            <li><a href="#contact" data-i18n="footBrief">Consultation Brief Builder</a></li>
+          </ul>
+        </div>
       </div>
-      <div>&copy; 2026 PT Ekselensi Indonesia Sejahtera</div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 PT Ekselensi Indonesia Sejahtera. <span data-i18n="rights">All rights reserved.</span></span>
+        <span>Demo Preview — ekselensi.id</span>
+      </div>
     </div>
   </footer>
 
+  <!-- ================= INTERACTIVE DECISION SIMULATOR MODAL ================= -->
+  <div class="sim-backdrop" id="sim-modal" role="dialog" aria-modal="true" aria-labelledby="sim-title">
+    <div class="sim-dialog">
+      <div class="sim-top">
+        <div>
+          <small style="color: var(--orange); font-weight: 800;" data-i18n="simKicker">EXECUTIVE DECISION SIMULATOR</small>
+          <h3 id="sim-title" style="font-size: 1.3rem; color: var(--navy); font-weight: 800;" data-i18n="simTitle">Try how EKSELENSI trains real judgment</h3>
+        </div>
+        <button type="button" class="sim-close" id="close-sim" aria-label="Close simulator">&times;</button>
+      </div>
+
+      <div class="sim-topics" role="tablist" aria-label="Simulation scenarios">
+        <button type="button" class="sim-topic-btn" role="tab" aria-selected="true" data-sim="sales" data-i18n="tabSales">Sales &amp; Margin</button>
+        <button type="button" class="sim-topic-btn" role="tab" aria-selected="false" data-sim="leadership" data-i18n="tabLead">Leadership</button>
+        <button type="button" class="sim-topic-btn" role="tab" aria-selected="false" data-sim="execution" data-i18n="tabExec">Team Execution</button>
+      </div>
+
+      <div class="sim-prompt">
+        <small id="sim-context">SCENARIO • B2B CLIENT NEGOTIATION</small>
+        <p id="sim-question">"Your competitor is 10% cheaper."</p>
+      </div>
+
+      <div class="sim-options" id="sim-options"></div>
+
+      <div class="sim-feedback" id="sim-feedback" aria-live="polite">
+        <strong id="sim-fb-title">Coaching Rationale</strong>
+        <span id="sim-fb-text"></span>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
-      var COPY = {
+      var lang = "en";
+      var activeSector = "highlights";
+      var activeSol = "leadership";
+      var activeCat = "lead";
+      var activeSim = "sales";
+
+      var CLIENTS = {
+        highlights: [
+          ["ASTRA", "Automotive"], ["BCA", "Banking"], ["Mandiri", "Banking"],
+          ["Pertamina", "Energy"], ["Pfizer", "Healthcare"], ["Schneider", "Manufacturing"],
+          ["Telkomsel", "Telecom"], ["Allianz", "Insurance"], ["BNI", "Banking"],
+          ["Samsung", "Tech & Retail"], ["Kemenkeu", "Government"], ["Binus", "University"]
+        ],
+        auto: [
+          ["ASTRA", "Automotive"], ["Astra Honda Motor", "Manufacturing"], ["AUTO2000", "Retail Auto"],
+          ["Daihatsu", "Automotive"], ["Yamaha", "Automotive"], ["BCA", "Banking"],
+          ["CIMB Niaga", "Banking"], ["Mandiri", "Banking"], ["BRI", "Banking"],
+          ["Adira Finance", "Financing"], ["Allianz", "Insurance"], ["Prudential", "Insurance"]
+        ],
+        energy: [
+          ["Pertamina", "Energy"], ["Petronas", "Energy"], ["TotalEnergies", "Energy"],
+          ["MedcoEnergi", "Energy"], ["Vale Indonesia", "Mining"], ["Adaro", "Mining"],
+          ["APRIL Group", "Pulp & Paper"], ["Schneider Electric", "Manufacturing"], ["LG Electronics", "Manufacturing"],
+          ["Frisian Flag", "FMCG"], ["BlueScope", "Steel"], ["Djarum", "Manufacturing"]
+        ],
+        tech: [
+          ["Telkomsel", "Telecom"], ["Indosat Ooredoo", "Telecom"], ["LinkNet", "Connectivity"],
+          ["Kompas.id", "Media"], ["Pfizer", "Pharma"], ["Tempo Scan", "Healthcare"],
+          ["Kemenkeu RI", "Ministry"], ["Ditjen Pajak", "Government"], ["InJourney", "SOE Airports"],
+          ["Pupuk Kaltim", "SOE Industry"], ["Atma Jaya", "University"], ["Binus University", "University"]
+        ]
+      };
+
+      var SOLUTIONS = {
         en: {
-          navSvc: "Services",
-          navApp: "Approach",
-          navAbout: "About",
-          navContact: "Contact",
-          demoTag: "Ekselensi Demo Preview • 2026–2027",
-          heroTitle: "What changes",
-          heroAccent: "after training?",
-          heroSub: "We train managers and sales teams using real cases from your business. Their leaders coach them as they apply new skills on the job.",
-          heroCta1: "Discuss Your Team Needs",
-          heroCta2: "Explore Services",
-          statsTitle: "TRACK RECORD & CAPABILITY SCALE",
-          stat1: "Corporate & institutional clients served across industries",
-          stat2: "Leaders, sales & professional participants since 2014",
-          stat3: "Tailored training topics delivered every year",
-          svcEyebrow: "Our Services",
-          svcHeading: "Six ways we partner with your organisation",
-          svcLead: "Delivered in English and Bahasa Indonesia, built around real business priorities rather than generic off-the-shelf slides.",
-          s1Title: "Capability Academies",
-          s1Desc: "Multi-month leadership and sales development aligned to role expectations, practice projects, and progress reviews.",
-          s2Title: "Applied Training & Workshops",
-          s2Desc: "Focused skill-building using your real business cases, workplace simulations, and practical job aids.",
-          s3Title: "Coaching & Mentoring",
-          s3Desc: "One-to-one executive and group support for leaders, sales teams, and high-stakes performance goals.",
-          s4Title: "Team Alignment & Development",
-          s4Desc: "Experiential sessions clarifying cross-functional roles, shared commitments, and day-to-day execution.",
-          s5Title: "Learning & Organisation Advisory",
-          s5Desc: "Training Needs Analysis (TNA), capability mapping, and custom learning module design.",
-          s6Title: "Keynotes & Strategic Facilitation",
-          s6Desc: "Focused messages and guided leadership dialogues for conferences, townhalls, and change initiatives.",
-          appEyebrow: "Our Approach",
-          appHeading: "Ekselensi Performance Journey",
-          appLead: "Learning is valuable when the work changes. Managers learn the cases and coaching tools alongside their teams.",
-          j1Title: "Business Priority",
-          j1Desc: "Identify capability gaps and real workplace decisions affecting results.",
-          j2Title: "Contextual Plan",
-          j2Desc: "Align cases, goals, and manager observation criteria with sponsors.",
-          j3Title: "Real Simulation",
-          j3Desc: "Rehearse tough conversations, negotiation, and coaching feedback.",
-          j4Title: "Field Coaching",
-          j4Desc: "Apply tools at work with structured follow-up from managers.",
-          j5Title: "Measurable Shift",
-          j5Desc: "Review observed workplace evidence and reinforce next habits.",
-          aboutRole: "Managing Partner • Master Trainer & Executive Coach",
-          aboutBio: "Former director in banking and automotive sectors who led up to 500 people. Facilitates programmes in English and Bahasa Indonesia across Indonesia, Malaysia, Singapore, Thailand, and Vietnam. Trusted to elevate high-pressure performance for Indonesia's Rio 2016 Olympic badminton gold medalists, and author of 4 national best-selling books.",
-          c1: "Rio 2016 Olympic Gold Coach",
-          c2: "4 National Best-Selling Books",
-          c3: "5 ASEAN Countries"
+          leadership: {
+            img: "./assets/tab-leadership.jpg",
+            cap: "Corporate Leadership Summit • EKSELENSI Session",
+            tag: "DECISION AUTONOMY",
+            title: "Every decision still lands on the manager's desk.",
+            desc: "We map clear decision boundaries and train supervisors to diagnose issues, weigh risks, and recommend an option rather than escalating raw problems.",
+            tool: "Decision authority map + supervisor coaching guide for weekly 1-on-1 check-ins.",
+            cta: "Test Leadership Scenario"
+          },
+          sales: {
+            img: "./assets/tab-sales.jpg",
+            cap: "Astra Life Sales Kick-Off • Faciliated by Putera Lengkong",
+            tag: "COMMERCIAL DISCIPLINE",
+            title: "Too many deals come down to a quick discount.",
+            desc: "Salespeople practise uncovering buyer downtime cost, validating scope differences, and defending margin before any pricing concession is offered.",
+            tool: "Value discovery scorecard + competitor comparison sheet used prior to client proposals.",
+            cta: "Try 10% Discount Simulation"
+          },
+          execution: {
+            img: "./assets/tab-execution.jpg",
+            cap: "Allianz Bancassurance Kick-Off • Alignment Roundtable",
+            tag: "CROSS-UNIT ALIGNMENT",
+            title: "Meetings end, yet daily execution still stalls.",
+            desc: "Teams clarify cross-functional ownership, agree who confirms capacity, and lock clear handover deadlines so customers receive timely responses.",
+            tool: "Cross-unit handover checklist + sponsor follow-up cadence.",
+            cta: "Test Execution Scenario"
+          }
         },
         id: {
-          navSvc: "Layanan",
-          navApp: "Pendekatan",
-          navAbout: "Tentang",
-          navContact: "Kontak",
-          demoTag: "Pratinjau Demo Ekselensi • 2026–2027",
-          heroTitle: "Apa yang berubah",
-          heroAccent: "setelah pelatihan?",
-          heroSub: "Kami melatih manajer dan tim penjualan dengan kasus nyata dari bisnis Anda. Atasan mereka ikut mendampingi dan meninjau penerapannya di tempat kerja.",
-          heroCta1: "Diskusikan Kebutuhan Tim",
-          heroCta2: "Lihat Layanan",
-          statsTitle: "REKAM JEJAK & SKALA KAPABILITAS",
-          stat1: "Klien korporasi & institusi yang telah dilayani lintas industri",
-          stat2: "Peserta pimpinan, sales & profesional sejak 2014",
-          stat3: "Topik pelatihan yang disesuaikan setiap tahun",
-          svcEyebrow: "Layanan Kami",
-          svcHeading: "Enam pilihan kerja sama untuk organisasi Anda",
-          svcLead: "Tersedia dalam Bahasa Indonesia dan Inggris, dirancang berdasarkan prioritas bisnis nyata.",
-          s1Title: "Akademi Kepemimpinan & Penjualan",
-          s1Desc: "Program pengembangan multi-bulan lengkap dengan proyek praktik dan tinjauan kemajuan bersama atasan.",
-          s2Title: "Pelatihan & Lokakarya Terapan",
-          s2Desc: "Pengasahan keterampilan memakai studi kasus bisnis nyata, simulasi, dan alat bantu kerja.",
-          s3Title: "Coaching & Mentoring",
-          s3Desc: "Pendampingan eksekutif 1-on-1 dan kelompok dengan sasaran kinerja serta tindak lanjut terukur.",
-          s4Title: "Penyelarasan & Pengembangan Tim",
-          s4Desc: "Sesi penguatan peran antarfungsi, tanggung jawab bersama, dan rencana eksekusi tim.",
-          s5Title: "Konsultasi Pembelajaran & Organisasi",
-          s5Desc: "Analisis kebutuhan pelatihan (TNA), pemetaan kompetensi, dan perancangan modul khusus.",
-          s6Title: "Sesi Pleno & Fasilitasi Strategis",
-          s6Desc: "Pesan utama dan diskusi terarah untuk konferensi pimpinan, townhall, dan inisiatif perubahan.",
-          appEyebrow: "Pendekatan Kami",
-          appHeading: "Ekselensi Performance Journey",
-          appLead: "Pembelajaran bernilai saat cara kerja ikut berubah. Manajer mempelajari kasus dan alat coaching lebih dulu.",
-          j1Title: "Prioritas Bisnis",
-          j1Desc: "Identifikasi kesenjangan kapabilitas dan keputusan kerja yang berdampak.",
-          j2Title: "Rencana Kontekstual",
-          j2Desc: "Selaraskan studi kasus, target, dan panduan observasi bersama sponsor.",
-          j3Title: "Simulasi Nyata",
-          j3Desc: "Latih percakapan sulit, negosiasi margin, dan umpan balik coaching.",
-          j4Title: "Pendampingan Kerja",
-          j4Desc: "Terapkan alat kerja di lapangan dengan tindak lanjut terstruktur.",
-          j5Title: "Evaluasi Dampak",
-          j5Desc: "Tinjau bukti perubahan di tempat kerja dan perkuat kebiasaan berikutnya.",
-          aboutRole: "Managing Partner • Master Trainer & Executive Coach",
-          aboutBio: "Mantan direktur di sektor perbankan dan otomotif yang pernah memimpin hingga 500 orang. Memfasilitasi program dalam Bahasa Indonesia dan Inggris di Indonesia, Malaysia, Singapura, Thailand, dan Vietnam. Dipercaya mendampingi peraih Emas Olimpiade bulu tangkis Rio 2016 serta penulis 4 buku best-seller nasional.",
-          c1: "Coach Emas Olimpiade Rio 2016",
-          c2: "4 Buku Best-Seller Nasional",
-          c3: "5 Negara ASEAN"
+          leadership: {
+            img: "./assets/tab-leadership.jpg",
+            cap: "Sesi Kepemimpinan Korporasi • EKSELENSI",
+            tag: "OTONOMI KEPUTUSAN",
+            title: "Semua keputusan masih menumpuk di meja atasan.",
+            desc: "Kami memetakan batas kewenangan yang jelas dan melatih supervisor menganalisis risiko serta membawa rekomendasi solusi, bukan sekadar melempar masalah.",
+            tool: "Peta batas delegasi + panduan observasi atasan untuk sesi 1-on-1 mingguan.",
+            cta: "Coba Simulasi Kepemimpinan"
+          },
+          sales: {
+            img: "./assets/tab-sales.jpg",
+            cap: "Astra Life Sales Kick-Off • Bersama Putera Lengkong",
+            tag: "DISIPLIN PENJUALAN",
+            title: "Penawaran terlalu cepat berujung pada diskon harga.",
+            desc: "Tim sales berlatih menggali biaya gangguan bagi pembeli, membandingkan lingkup layanan, dan menjaga margin sebelum memberikan konsesi harga.",
+            tool: "Lembar persiapan negosiasi + skoring dampak bisnis sebelum mengirim proposal.",
+            cta: "Coba Simulasi Diskon 10%"
+          },
+          execution: {
+            img: "./assets/tab-execution.jpg",
+            cap: "Allianz Kick-Off Bancassurance • Penyelarasan Tim",
+            tag: "EKSEKUSI LINTAS FUNGSI",
+            title: "Rapat selesai, tetapi pekerjaan masih tersendat.",
+            desc: "Tim menyepakati pemilik tanggung jawab antarfungsi, batas konfirmasi kapasitas, dan tenggat serah terima agar pelanggan tidak menunggu.",
+            tool: "Checklist serah terima lintas divisi + ritme tinjauan pimpinan.",
+            cta: "Coba Simulasi Eksekusi"
+          }
         }
       };
 
-      var btnEn = document.getElementById("btn-en");
-      var btnId = document.getElementById("btn-id");
-      function setLang(lang) {
-        document.documentElement.lang = lang;
-        btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
-        btnId.setAttribute("aria-pressed", lang === "id" ? "true" : "false");
-        var dict = COPY[lang];
-        var nodes = document.querySelectorAll("[data-i18n]");
-        for (var i = 0; i < nodes.length; i++) {
-          var key = nodes[i].getAttribute("data-i18n");
-          if (dict[key] !== undefined) nodes[i].textContent = dict[key];
+      var TOPICS = {
+        en: {
+          lead: ["Strategic thinking & business acumen", "Coaching, feedback & delegation", "Change leadership & resilience"],
+          sales: ["Consultative & value-based selling", "Negotiation & margin protection", "Key accounts & hunting discipline"],
+          think: ["Analytical thinking & root-cause analysis", "Data-informed decision making", "Priority management & execution"],
+          cx: ["Inclusive service excellence", "Service recovery & difficult customers", "Customer journeys & service coordination"],
+          comm: ["Difficult conversations & conflict", "Influence & stakeholder alignment", "Accountability & psychological safety"],
+          ai: ["Practical GenAI for business work", "Critical evaluation & responsible AI use", "Train the Trainer & blended learning"]
+        },
+        id: {
+          lead: ["Berpikir strategis & ketajaman bisnis", "Coaching, umpan balik & delegasi", "Kepemimpinan perubahan & ketangguhan"],
+          sales: ["Penjualan konsultatif berbasis nilai", "Negosiasi & perlindungan margin", "Disiplin key account & hunting"],
+          think: ["Berpikir analitis & analisis akar masalah", "Pengambilan keputusan berbasis data", "Manajemen prioritas & eksekusi"],
+          cx: ["Keunggulan layanan pelanggan inklusif", "Pemulihan layanan & pelanggan sulit", "Customer journey & koordinasi layanan"],
+          comm: ["Percakapan sulit & resolusi konflik", "Daya pengaruh & penyelarasan pemangku kepentingan", "Akuntabilitas & keamanan psikologis tim"],
+          ai: ["GenAI praktis untuk pekerjaan bisnis", "Evaluasi kritis & penggunaan AI bertanggung jawab", "Train the Trainer & blended learning"]
         }
+      };
+
+      var SIMS = {
+        en: {
+          sales: {
+            ctx: "SCENARIO 01 • SALES & MARGIN NEGOTIATION",
+            q: "\"Your competitor is 10% cheaper.\"",
+            opts: [
+              { label: "Match the 10% discount immediately to secure the deal", fbTitle: "Risk: Margin Erosion", fb: "The deal may close faster, yet your team still hasn't verified whether the competitor's scope, response SLA, and warranty actually match yours." },
+              { label: "Claim our product quality is higher without specifics", fbTitle: "Common Trap: Unproven Claims", fb: "Buyers hear 'better quality' from every vendor. Ask how they measure service quality and what happens operationally if a repair is delayed." },
+              { label: "Compare service scope & quantify cost of downtime first", fbTitle: "Recommended Practice (Value Discovery)", fb: "Compare response times, downtime cost, and warranty scope together with the buyer before discussing price adjustments. Bring those numbers to the next sponsor review." }
+            ]
+          },
+          leadership: {
+            ctx: "SCENARIO 02 • SUPERVISOR DELEGATION",
+            q: "A supervisor brings an urgent operational escalation asking: \"Boss, what should we do?\"",
+            opts: [
+              { label: "Give the exact answer right away so work stays fast", fbTitle: "Short-Term Relief, Long-Term Bottleneck", fb: "Solving it immediately keeps the supervisor dependent. Next week, every similar issue will land back on your desk." },
+              { label: "Send them back without guidance to figure it out", fbTitle: "Risk: Ambiguity & Delay", fb: "Without clear decision boundaries, teams hesitate or take unaligned risks." },
+              { label: "Ask for two options, cost/risk trade-offs, and their recommendation", fbTitle: "Recommended Coaching Habit", fb: "Using our delegation matrix, supervisors learn to own risk evaluation while staying inside agreed authority limits." }
+            ]
+          },
+          execution: {
+            ctx: "SCENARIO 03 • CROSS-UNIT HANDOVER",
+            q: "Sales promised a fast delivery timeline, yet Operations says capacity wasn't confirmed.",
+            opts: [
+              { label: "Escalate blame in the weekly management meeting", fbTitle: "Friction Without Process Fix", fb: "Blame protects silos and leaves the customer waiting longer." },
+              { label: "Ask Operations to squeeze it in as a one-off favour", fbTitle: "Unsustainable Workaround", fb: "Heroics hide broken handover rules and repeat on the next key account." },
+              { label: "Define a 2-step pre-quote capacity check & handover sign-off", fbTitle: "Recommended Execution Standard", fb: "Agree exactly who confirms capacity before quoting and when the client receives final confirmation." }
+            ]
+          }
+        },
+        id: {
+          sales: {
+            ctx: "SIMULASI 01 • NEGOSIASI PENJUALAN & MARGIN",
+            q: "\"Pesaing Anda 10% lebih murah.\"",
+            opts: [
+              { label: "Langsung menyamai diskon 10% agar cepat closing", fbTitle: "Risiko: Gerus Margin Tanpa Alasan Jelas", fb: "Transaksi mungkin lebih cepat, tetapi penjual belum mengetahui apakah lingkup penawaran dan SLA pesaing benar-benar setara." },
+              { label: "Menyebut kualitas kita lebih baik secara umum", fbTitle: "Jebakan Umum: Klaim Tanpa Bukti", fb: "Pembeli mendengar klaim serupa dari semua vendor. Tanyakan bagaimana pembeli menilai kualitas dan apa dampaknya jika perbaikan terlambat." },
+              { label: "Memeriksa cakupan layanan & menghitung biaya gangguan pembeli", fbTitle: "Praktik Disarankan (Value Discovery)", fb: "Bandingkan waktu respons SLA dan biaya operasional yang hilang jika sistem terhenti. Bawa angka validasi ini sebelum membahas penyesuaian harga." }
+            ]
+          },
+          leadership: {
+            ctx: "SIMULASI 02 • DELEGASI & KEPEMIMPINAN",
+            q: "Supervisor datang membawa masalah mendesak dan bertanya: \"Pak/Bu, langkah kita harus bagaimana?\"",
+            opts: [
+              { label: "Langsung beri jawaban teknisnya supaya cepat beres", fbTitle: "Cepat Sesaat, Ketergantungan Jangka Panjang", fb: "Minggu depan masalah serupa akan kembali menumpuk di meja Anda karena supervisor tidak terlatih mengambil keputusan." },
+              { label: "Menyuruhnya menyelesaikan sendiri tanpa arahan batas", fbTitle: "Risiko: Salah Langkah Tanpa Koridor", fb: "Tanpa batas kewenangan yang disepakati, tim ragu bertindak atau mengambil risiko berlebihan." },
+              { label: "Minta dua opsi solusi, analisis risikonya, dan rekomendasinya", fbTitle: "Kebiasaan Coaching Disarankan", fb: "Dengan peta batas delegasi, supervisor belajar memikul tanggung jawab secara aman dalam koridor wewenang." }
+            ]
+          },
+          execution: {
+            ctx: "SIMULASI 03 • EKSEKUSI LINTAS DIVISI",
+            q: "Tim Sales sudah menjanjikan jadwal kirim cepat, tetapi Operasional menyatakan kapasitas belum dikonfirmasi.",
+            opts: [
+              { label: "Saling menyalahkan di rapat evaluasi mingguan", fbTitle: "Gesekan Tanpa Solusi Sistem", fb: "Memperlebar sekat antardivisi sementara pelanggan tetap menunggu kepastian." },
+              { label: "Minta tim Operasional lembur sebagai pengecualian mendadak", fbTitle: "Solusi Tambal Sulam", fb: "Menutupi celah serah terima hari ini, tetapi kasus yang sama akan terulang di proyek berikutnya." },
+              { label: "Sepakati cek kapasitas pra-penawaran & tanda tangan serah terima", fbTitle: "Standar Eksekusi Disarankan", fb: "Tetapkan siapa yang memvalidasi kapasitas sebelum penawaran keluar dan kapan tepatnya pelanggan menerima jawaban." }
+            ]
+          }
+        }
+      };
+
+      var TEXT = {
+        en: {
+          navSol: "Solutions", navSvc: "Services", navApp: "Approach", navExp: "Experience", navAbout: "About", navIns: "Insights", navContact: "Contact Us",
+          heroEyebrow: "Leadership & Sales Capability Partner",
+          heroH1Pre: "What changes", heroH1Accent: "after training?",
+          heroSub: "We train managers and sales teams using real cases from your business. Their leaders learn first and coach them as they apply new habits at work.",
+          heroCta1: "Explore Solutions", heroCta2: "Try a Simulation",
+          heroCardTitle: "Start with the business. Build through people.",
+          heroCardBody: "Tailored across roles, industries, and strategic priorities — delivered in English & Bahasa Indonesia across ASEAN.",
+          heroCardMeta: "Interactive Demo • Decision Simulator & Brief Builder Ready",
+          m1: "Corporate & institutional clients served", m2: "Leaders, sales & professional participants since 2014", m3: "Tailored training topics per year",
+          clientsTitle: "Trusted across 11 industry sectors in Indonesia & region",
+          secAll: "Flagship Clients", secAuto: "Automotive & Finance", secEnergy: "Energy & Manufacturing", secTech: "Tech, Pharma & Gov",
+          solEyebrow: "Business Challenges", solHeading: "What's getting in your team's way?",
+          solLead: "Select a workplace bottleneck to see how EKSELENSI translates business goals into role-specific practice and manager coaching.",
+          tabLead: "Leadership", tabSales: "Sales & Margin", tabExec: "Team Execution", solToolLabel: "Workplace Tool & Manager Role:",
+          appEyebrow: "Our Approach", appHeading: "Managers learn first.",
+          appLead: "In integrated programmes, leaders learn the cases and coaching tools before their teams attend — ensuring workplace reinforcement happens naturally on Monday morning.",
+          appBtn: "Test Sales Margin Case",
+          caseTitle: "Sample Case: Protecting Price & Margin",
+          caseDesc: "When sales teams default to cutting price, managers review pre-meeting proposals, practise value discovery with the team, and score post-workshop client meetings using agreed criteria.",
+          j1T: "Diagnose — Find the business priority & gap", j1D: "Review sample proposals, team habits, and stakeholder expectations before designing a single slide.", j1E: "Evidence: Baseline & Training Needs Brief",
+          j2T: "Design — Build around real workplace scenarios", j2D: "Co-create realistic client cases and define observable behaviours for managers to watch.", j2E: "Evidence: Role-Specific Learning & Coaching Plan",
+          j3T: "Practise — Rehearse high-pressure conversations", j3D: "Participants simulate competitor discount pressure, tough feedback, and cross-unit alignment live.", j3E: "Evidence: Simulation Rubric & Peer Feedback",
+          j4T: "Apply — Field practice guided by managers", j4D: "Teams bring job aids into live customer or team meetings while managers reinforce the habit.", j4E: "Evidence: Workplace Assignments & Coaching Notes",
+          j5T: "Review — Evaluate observable shift & next steps", j5D: "Compare follow-up proposals and field behaviours against the baseline to guide reinforcement.", j5E: "Evidence: Progress Review & Next-Action Brief",
+          svcEyebrow: "Six Engagement Formats", svcHeading: "Workshop, coaching, or multi-month academy?",
+          svcLead: "Choose focused skill workshops for immediate tactics, or integrated multi-month capability academies when workplace habits must shift.",
+          s1T: "Capability Academies", s1D: "Multi-month leadership and sales development aligned to role expectations and real KPIs.", s1V: "Deliverables: Learning roadmap, practice projects, sponsor reviews",
+          s2T: "Applied Training & Workshops", s2D: "Focused skill-building using your industry cases, simulations, and repeatable workplace tools.", s2V: "Deliverables: Custom cases, job aids, individual action plans",
+          s3T: "Coaching & Mentoring", s3D: "One-to-one and executive group coaching tailored to leaders, high-potentials, and sales heads.", s3V: "Deliverables: Development goals, coaching logs, accountability follow-up",
+          s4T: "Team Alignment & Development", s4D: "Experiential alignment sessions resolving handoff friction and clarifying cross-unit roles.", s4V: "Deliverables: Role clarity charter, shared commitments, action plan",
+          s5T: "Learning & Organisation Advisory", s5D: "Helps HR & L&D map capability gaps before setting annual training budgets.", s5V: "Deliverables: Training Needs Analysis (TNA), capability map, curriculum",
+          s6T: "Keynotes & Strategic Facilitation", s6D: "High-energy kickoffs, townhalls, and leadership retreats driving unified strategic action.", s6V: "Deliverables: Focused keynote message, guided dialogue, agreed actions",
+          topHeading: "2026–2027 Capability Priorities (18 Core Modules)",
+          catLead: "Leadership", catSales: "Sales", catThink: "Productivity", catCx: "Service & CX", catComm: "Communication", catAi: "AI & Learning",
+          aboutEyebrow: "Principal & Track Record", aboutHeading: "Led by executive experience and Olympic mental discipline",
+          fRole: "Managing Partner • Master Trainer & Executive Coach",
+          fBio: "Former director in banking and automotive sectors who led teams of up to 500 people. Facilitates executive and sales transformation in English and Bahasa Indonesia across Indonesia, Malaysia, Singapore, Thailand, and Vietnam.",
+          fBooks: "4 National Best-Selling Books", fSince: "Delivering Since 2010",
+          olyTag: "High-Pressure Mental Preparation", olyTitle: "Trusted by Indonesia's Rio 2016 Olympic Champions",
+          olyDesc: "Putera supported the mental readiness of badminton icons Tontowi Ahmad & Liliyana Natsir across their All England hat-trick (2012–2014), Rio 2016 Olympic Gold Medal, and 2017 World Championship.",
+          insEyebrow: "Practical Field Tools", insHeading: "Three questions leaders can use in tomorrow's meeting",
+          insLead: "Real capability sticks through daily workplace conversations. Copy any guiding prompt below to test with your team immediately.",
+          i1Cat: "GUIDE 01 • DELEGATION", i1Q: "\"Which decision can you make without waiting for me?\"", i1D: "Builds ownership with supervisors and stops routine bottlenecks at the director's desk.",
+          i2Cat: "GUIDE 02 • NEGOTIATION", i2Q: "\"What does one hour of downtime cost the buyer — and who can validate that?\"", i2D: "Shifts commercial discussions from price discounts back to measurable business value.",
+          i3Cat: "GUIDE 03 • HANDOVER", i3Q: "\"Who is accountable right now, and when will the next person receive it?\"", i3D: "Eliminates silent delays between sales, operations, and customer delivery teams.",
+          copyPrompt: "Copy Question",
+          inqTitle: "What needs to change in your team?", inqSub: "Answer three short questions to generate a structured consultation brief — review it before sending directly via WhatsApp or Email.",
+          fQ1: "1. Which business result matters most?", fQ2: "2. Who needs to be involved?", fQ3: "3. What should people do differently at work?",
+          fWaBtn: "Send Brief via WhatsApp", fCopyBtn: "Copy Draft",
+          opt1a: "Leadership ownership & decision speed", opt1b: "Protecting sales margin & deal conversion", opt1c: "Cross-team alignment & execution", opt1d: "Practical AI & productivity readiness",
+          footDesc: "Tailored corporate training, capability academies, coaching, and team development since 2010. Gading Serpong, Tangerang, Indonesia.",
+          footNav: "Explore", footConnect: "Direct Contact", footBrief: "Consultation Brief Builder", rights: "All rights reserved.",
+          simKicker: "EXECUTIVE DECISION SIMULATOR", simTitle: "Try how EKSELENSI trains real judgment"
+        },
+        id: {
+          navSol: "Solusi", navSvc: "Layanan", navApp: "Pendekatan", navExp: "Pengalaman", navAbout: "Tentang Kami", navIns: "Wawasan", navContact: "Hubungi Kami",
+          heroEyebrow: "Mitra Kapabilitas Kepemimpinan & Penjualan",
+          heroH1Pre: "Apa yang berubah", heroH1Accent: "setelah pelatihan?",
+          heroSub: "Kami melatih manajer dan tim penjualan dengan kasus nyata dari bisnis Anda. Atasan mereka belajar lebih dulu dan mendampingi penerapannya di tempat kerja.",
+          heroCta1: "Temukan Solusi", heroCta2: "Coba Simulasi",
+          heroCardTitle: "Mulai dari prioritas bisnis. Bangun lewat SDM.",
+          heroCardBody: "Disesuaikan dengan peran, industri, dan target perusahaan Anda — tersedia dalam Bahasa Indonesia & Inggris di kawasan ASEAN.",
+          heroCardMeta: "Demo Interaktif • Dilengkapi Simulasi & Draf Konsultasi",
+          m1: "Klien korporasi & institusi dilayani", m2: "Peserta pimpinan, sales & profesional sejak 2014", m3: "Topik pelatihan disesuaikan per tahun",
+          clientsTitle: "Dipercaya lintas 11 sektor industri di Indonesia & regional",
+          secAll: "Klien Unggulan", secAuto: "Otomotif & Keuangan", secEnergy: "Energi & Manufaktur", secTech: "Teknologi, Farmasi & BUMN",
+          solEyebrow: "Tantangan Bisnis", solHeading: "Apa yang menghambat kinerja tim Anda?",
+          solLead: "Pilih tantangan harian di tempat kerja untuk melihat cara EKSELENSI menerjemahkan target bisnis menjadi praktik nyata dan pendampingan atasan.",
+          tabLead: "Kepemimpinan", tabSales: "Penjualan & Margin", tabExec: "Eksekusi Tim", solToolLabel: "Alat Kerja & Peran Atasan:",
+          appEyebrow: "Pendekatan Kami", appHeading: "Manajer belajar lebih dulu.",
+          appLead: "Pada program terpadu, pimpinan mempelajari studi kasus dan alat coaching sebelum tim berlatih — agar pendampingan kerja berjalan alami sejak hari Senin.",
+          appBtn: "Uji Kasus Margin Penjualan",
+          caseTitle: "Contoh Kasus: Menjaga Harga & Margin",
+          caseDesc: "Saat tim sales cenderung mudah memberi diskon, manajer memeriksa draf proposal awal, melatih penggalian nilai bisnis bersama tim, lalu meninjau pertemuan klien berikutnya.",
+          j1T: "Diagnosis — Temukan prioritas & kesenjangan bisnis", j1D: "Meninjau sampel proposal, kebiasaan tim, dan ekspektasi pimpinan sebelum menyusun materi.", j1E: "Bukti: Ringkasan Kondisi Awal & Kebutuhan",
+          j2T: "Desain — Rancang kasus nyata dari pekerjaan", j2D: "Menyusun skenario klien yang relevan serta menyepakati perilaku yang diamati atasan.", j2E: "Bukti: Rencana Belajar & Coaching per Peran",
+          j3T: "Latihan — Simulasikan percakapan bertekanan tinggi", j3D: "Peserta berlatih menghadapi tekanan diskon pesaing, umpan balik sulit, dan koordinasi lintas divisi.", j3E: "Bukti: Rubrik Simulasi & Catatan Masukan",
+          j4T: "Penerapan — Praktik lapangan didampingi manajer", j4D: "Tim membawa alat bantu kerja ke pertemuan klien nyata sembari dikawal oleh atasannya.", j4E: "Bukti: Tugas Lapangan & Catatan Coaching",
+          j5T: "Evaluasi — Tinjau bukti perubahan & langkah lanjut", j5D: "Membandingkan proposal serta kebiasaan kerja terbaru dengan titik awal untuk penguatan berkelanjutan.", j5E: "Bukti: Tinjauan Kemajuan & Rencana Tindak Lanjut",
+          svcEyebrow: "Enam Format Layanan", svcHeading: "Lokakarya, coaching, atau akademi multi-bulan?",
+          svcLead: "Pilih lokakarya terapan untuk keterampilan mendesak, atau akademi terpadu selama beberapa bulan ketika kebiasaan kerja harus berubah.",
+          s1T: "Akademi Kepemimpinan & Penjualan", s1D: "Program pengembangan multi-bulan yang selaras dengan target peran dan KPI bisnis.", s1V: "Hasil kerja: Peta belajar, proyek praktik, tinjauan kemajuan",
+          s2T: "Pelatihan & Lokakarya Terapan", s2D: "Pengasahan keterampilan memakai kasus industri Anda, simulasi nyata, dan alat bantu kerja.", s2V: "Hasil kerja: Studi kasus, job aids, rencana tindakan individu",
+          s3T: "Coaching & Mentoring", s3D: "Pendampingan 1-on-1 maupun kelompok untuk eksekutif, manajer potensial, dan pimpinan sales.", s3V: "Hasil kerja: Sasaran kinerja, catatan coaching, tindak lanjut",
+          s4T: "Penyelarasan & Pengembangan Tim", s4D: "Sesi penguatan tim untuk mengurai hambatan antarfungsi dan memperjelas tanggung jawab.", s4V: "Hasil kerja: Kesepakatan peran, komitmen bersama, rencana aksi",
+          s5T: "Konsultasi Pembelajaran & Organisasi", s5D: "Membantu tim HR & L&D memetakan kesenjangan kompetensi sebelum menyusun anggaran.", s5V: "Hasil kerja: Analisis Kebutuhan (TNA), peta kompetensi, kurikulum",
+          s6T: "Sesi Pleno & Fasilitasi Strategis", s6D: "Keynote kick-off, townhall, dan rapat pimpinan untuk menyatukan arah eksekusi tim.", s6V: "Hasil kerja: Pesan utama, diskusi terarah, kesepakatan aksi",
+          topHeading: "Prioritas Kapabilitas 2026–2027 (18 Modul Pilihan)",
+          catLead: "Kepemimpinan", catSales: "Penjualan", catThink: "Produktivitas", catCx: "Layanan & CX", catComm: "Komunikasi", catAi: "AI & Pembelajaran",
+          aboutEyebrow: "Profil Pimpinan & Rekam Jejak", aboutHeading: "Dipimpin pengalaman eksekutif dan disiplin mental juara Olimpiade",
+          fRole: "Managing Partner • Master Trainer & Executive Coach",
+          fBio: "Mantan direktur di sektor perbankan dan otomotif yang pernah memimpin hingga 500 orang. Memfasilitasi transformasi kepemimpinan dan penjualan dalam Bahasa Indonesia dan Inggris di Indonesia, Malaysia, Singapura, Thailand, dan Vietnam.",
+          fBooks: "4 Buku Best-Seller Nasional", fSince: "Berpengalaman Sejak 2010",
+          olyTag: "Persiapan Mental Tekanan Tinggi", olyTitle: "Dipercaya Mendampingi Peraih Emas Olimpiade Rio 2016",
+          olyDesc: "Putera mendukung kesiapan mental pasangan bulu tangkis Tontowi Ahmad & Liliyana Natsir saat meraih hat-trick All England (2012–2014), Emas Olimpiade Rio 2016, dan Juara Dunia 2017.",
+          insEyebrow: "Panduan Praktis Lapangan", insHeading: "Tiga pertanyaan yang bisa langsung dipakai di rapat besok",
+          insLead: "Kapabilitas nyata bertahan lewat percakapan kerja sehari-hari. Salin pertanyaan pemicu berikut untuk langsung dicoba bersama tim Anda.",
+          i1Cat: "PANDUAN 01 • DELEGASI", i1Q: "\"Keputusan apa yang boleh Anda ambil tanpa menunggu saya?\"", i1D: "Membangun rasa memiliki pada supervisor dan menghentikan penumpukan keputusan rutin di meja direktur.",
+          i2Cat: "PANDUAN 02 • NEGOSIASI", i2Q: "\"Berapa biaya satu jam gangguan bagi pembeli — dan siapa yang bisa memvalidasinya?\"", i2D: "Menggeser pembicaraan bisnis dari sekadar obral diskon kembali ke nilai terukur.",
+          i3Cat: "PANDUAN 03 • SERAH TERIMA", i3Q: "\"Siapa yang bertanggung jawab saat ini, dan kapan pihak berikutnya menerimanya?\"", i3D: "Menghilangkan jeda senyap antara tim penjualan, operasional, dan layanan pelanggan.",
+          copyPrompt: "Salin Pertanyaan",
+          inqTitle: "Apa yang perlu berubah di tim Anda?", inqSub: "Jawab tiga pertanyaan singkat untuk menyusun draf konsultasi terstruktur — tinjau hasilnya sebelum dikirim lewat WhatsApp atau Email.",
+          fQ1: "1. Hasil bisnis apa yang paling penting?", fQ2: "2. Siapa saja yang perlu dilibatkan?", fQ3: "3. Perubahan perilaku kerja apa yang ingin Anda lihat?",
+          fWaBtn: "Kirim Draf via WhatsApp", fCopyBtn: "Salin Draf",
+          opt1a: "Otonomi kepemimpinan & kecepatan keputusan", opt1b: "Menjaga margin penjualan & konversi deal", opt1c: "Penyelarasan & eksekusi lintas tim", opt1d: "Kesiapan AI praktis & produktivitas kerja",
+          footDesc: "Pelatihan korporasi, akademi kapabilitas, coaching, dan pengembangan tim terukur sejak 2010. Gading Serpong, Tangerang, Indonesia.",
+          footNav: "Navigasi", footConnect: "Kontak Langsung", footBrief: "Penyusun Draf Konsultasi", rights: "Hak cipta dilindungi.",
+          simKicker: "SIMULATOR KEPUTUSAN EKSEKUTIF", simTitle: "Coba cara EKSELENSI melatih ketajaman tim"
+        }
+      };
+
+      function renderClients() {
+        var grid = document.getElementById("client-grid");
+        grid.innerHTML = CLIENTS[activeSector].map(function (c) {
+          return '<div class="client-chip">' + c[0] + '<span>' + c[1] + '</span></div>';
+        }).join("");
       }
-      btnEn.addEventListener("click", function () { setLang("en"); });
-      btnId.addEventListener("click", function () { setLang("id"); });
+
+      function renderSolution() {
+        var panel = document.getElementById("sol-panel");
+        var data = SOLUTIONS[lang][activeSol];
+        panel.classList.add("switching");
+        setTimeout(function () {
+          document.getElementById("sol-img").src = data.img;
+          document.getElementById("sol-caption").textContent = data.cap;
+          document.getElementById("sol-tag").textContent = data.tag;
+          document.getElementById("sol-title").textContent = data.title;
+          document.getElementById("sol-desc").textContent = data.desc;
+          document.getElementById("sol-tool").textContent = data.tool;
+          document.getElementById("sol-cta-text").textContent = data.cta;
+          panel.classList.remove("switching");
+        }, 120);
+      }
+
+      function renderTopics() {
+        var wrap = document.getElementById("topic-items");
+        var catLabel = TEXT[lang]["cat" + activeCat.charAt(0).toUpperCase() + activeCat.slice(1)];
+        wrap.innerHTML = TOPICS[lang][activeCat].map(function (t, i) {
+          return '<div class="topic-card"><div class="topic-cat">' + catLabel + ' • 0' + (i + 1) + '</div><div class="topic-name">' + t + '</div></div>';
+        }).join("");
+      }
+
+      function renderSim() {
+        var s = SIMS[lang][activeSim];
+        document.getElementById("sim-context").textContent = s.ctx;
+        document.getElementById("sim-question").textContent = s.q;
+        var fb = document.getElementById("sim-feedback");
+        fb.classList.remove("show");
+        var optsEl = document.getElementById("sim-options");
+        optsEl.innerHTML = "";
+        s.opts.forEach(function (opt) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sim-opt";
+          btn.setAttribute("aria-pressed", "false");
+          btn.textContent = opt.label;
+          btn.addEventListener("click", function () {
+            Array.prototype.forEach.call(optsEl.children, function (b) { b.setAttribute("aria-pressed", "false"); });
+            btn.setAttribute("aria-pressed", "true");
+            document.getElementById("sim-fb-title").textContent = opt.fbTitle;
+            document.getElementById("sim-fb-text").textContent = opt.fb;
+            fb.classList.add("show");
+          });
+          optsEl.appendChild(btn);
+        });
+      }
+
+      function setLanguage(newLang) {
+        lang = newLang;
+        document.documentElement.lang = lang;
+        document.getElementById("btn-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        document.getElementById("btn-id").setAttribute("aria-pressed", lang === "id" ? "true" : "false");
+        var dict = TEXT[lang];
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        document.getElementById("q2").placeholder = lang === "en"
+          ? "e.g., 25 sales managers & regional heads"
+          : "misal: 25 manajer penjualan & kepala cabang";
+        document.getElementById("q3").placeholder = lang === "en"
+          ? "e.g., Present business impact before offering discounts"
+          : "misal: Menyampaikan dampak bisnis sebelum memberi diskon";
+        renderSolution();
+        renderTopics();
+        renderSim();
+      }
+
+      document.getElementById("btn-en").addEventListener("click", function () { setLanguage("en"); });
+      document.getElementById("btn-id").addEventListener("click", function () { setLanguage("id"); });
+
+      // Sector Pills
+      document.querySelectorAll(".sector-pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".sector-pill").forEach(function (p) { p.setAttribute("aria-selected", "false"); });
+          btn.setAttribute("aria-selected", "true");
+          activeSector = btn.getAttribute("data-sector");
+          renderClients();
+        });
+      });
+
+      // Solutions Tabs
+      document.querySelectorAll(".sol-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".sol-tab").forEach(function (t) { t.setAttribute("aria-selected", "false"); });
+          tab.setAttribute("aria-selected", "true");
+          activeSol = tab.getAttribute("data-sol");
+          renderSolution();
+        });
+      });
+
+      // Topics Filter
+      document.querySelectorAll(".t-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          document.querySelectorAll(".t-pill").forEach(function (p) { p.setAttribute("aria-selected", "false"); });
+          pill.setAttribute("aria-selected", "true");
+          activeCat = pill.getAttribute("data-cat");
+          renderTopics();
+        });
+      });
+
+      // Simulator Modal Controls
+      var simModal = document.getElementById("sim-modal");
+      var closeSimBtn = document.getElementById("close-sim");
+
+      function openSimulator(scenarioKey) {
+        if (scenarioKey) activeSim = scenarioKey;
+        document.querySelectorAll(".sim-topic-btn").forEach(function (b) {
+          b.setAttribute("aria-selected", b.getAttribute("data-sim") === activeSim ? "true" : "false");
+        });
+        renderSim();
+        simModal.classList.add("open");
+        closeSimBtn.focus();
+      }
+
+      function closeSimulator() {
+        simModal.classList.remove("open");
+      }
+
+      document.getElementById("open-sim-hero").addEventListener("click", function () { openSimulator("sales"); });
+      document.getElementById("open-sim-approach").addEventListener("click", function () { openSimulator("sales"); });
+      document.getElementById("open-sim-inline").addEventListener("click", function () { openSimulator(activeSol); });
+      closeSimBtn.addEventListener("click", closeSimulator);
+      simModal.addEventListener("click", function (e) { if (e.target === simModal) closeSimulator(); });
+
+      document.querySelectorAll(".sim-topic-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openSimulator(btn.getAttribute("data-sim"));
+        });
+      });
+
+      // Copy Insight Questions
+      document.querySelectorAll(".copy-q-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-copy-target");
+          var txt = document.getElementById(targetId).textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt);
+          }
+          var orig = TEXT[lang].copyPrompt;
+          btn.textContent = lang === "en" ? "Copied" : "Tersalin";
+          setTimeout(function () { btn.textContent = orig; }, 1600);
+        });
+      });
+
+      // 3-Question Brief Builder -> WhatsApp / Copy
+      function buildBriefText() {
+        var sel = document.getElementById("q1");
+        var res = sel.options[sel.selectedIndex].textContent;
+        var who = document.getElementById("q2").value.trim() || "-";
+        var chg = document.getElementById("q3").value.trim() || "-";
+        if (lang === "id") {
+          return "Halo Tim Ekselensi, kami ingin berdiskusi:\n1. Hasil bisnis utama: " + res + "\n2. Tim yang terlibat: " + who + "\n3. Perubahan perilaku kerja: " + chg;
+        }
+        return "Hello Ekselensi Team, we would like to discuss:\n1. Priority business result: " + res + "\n2. People / roles involved: " + who + "\n3. Desired workplace change: " + chg;
+      }
+
+      document.getElementById("brief-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var msg = buildBriefText();
+        window.open("https://wa.me/6281310092248?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+        document.getElementById("brief-status").textContent = lang === "en"
+          ? "Opening WhatsApp with your structured brief..."
+          : "Membuka WhatsApp dengan draf konsultasi Anda...";
+      });
+
+      document.getElementById("copy-brief-btn").addEventListener("click", function () {
+        var msg = buildBriefText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg);
+        }
+        document.getElementById("brief-status").textContent = lang === "en"
+          ? "Draft copied to clipboard — ready to paste into WhatsApp or email."
+          : "Draf tersalin — siap ditempel ke WhatsApp atau email.";
+      });
+
+      // Full-height Mobile Drawer
+      var drawer = document.getElementById("mobile-drawer");
+      var openDrawerBtn = document.getElementById("open-drawer");
+      var closeDrawerBtn = document.getElementById("close-drawer");
+
+      function toggleDrawer(show) {
+        drawer.classList.toggle("open", show);
+        drawer.setAttribute("aria-hidden", show ? "false" : "true");
+        openDrawerBtn.setAttribute("aria-expanded", show ? "true" : "false");
+        document.body.style.overflow = show ? "hidden" : "";
+        if (show) closeDrawerBtn.focus();
+      }
+
+      openDrawerBtn.addEventListener("click", function () { toggleDrawer(true); });
+      closeDrawerBtn.addEventListener("click", function () { toggleDrawer(false); });
+      document.querySelectorAll(".drawer-link").forEach(function (a) {
+        a.addEventListener("click", function () { toggleDrawer(false); });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (simModal.classList.contains("open")) closeSimulator();
+          if (drawer.classList.contains("open")) toggleDrawer(false);
+        }
+      });
+
+      // Initial renders
+      renderClients();
+      renderTopics();
+      renderSim();
     })();
   </script>
 </body>
