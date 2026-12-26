@@ -1,0 +1,2876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>EKSELENSI — Private Executive Advisory Edition</title>
+  <meta name="description" content="Obsidian & Champagne Private Executive Edition — EKSELENSI Training & Consulting Indonesia." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EKSELENSI — Quiet Executive Luxury Edition" />
+  <meta property="og:description" content="Where leadership outlives the room. Corporate leadership, sales mastery, and executive coaching across Indonesia & ASEAN." />
+  <meta property="og:image" content="https://yoandrodl.github.io/Ekselensi-demo/assets/luxury-hero.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080A0E'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23C9A96E' stroke-width='2'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23DFC18A' font-family='Georgia,serif' font-size='34' font-style='italic'%3Ee%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --obsidian: #080A0E;
+      --obsidian-2: #0F1218;
+      --obsidian-3: #151922;
+      --alabaster: #F5F1EA;
+      --alabaster-2: #ECE6DC;
+      --white: #FFFFFF;
+      --ink-dark: #15171C;
+      --ink-muted: #585D68;
+      --ink-light: #F3EFE8;
+      --ink-light-muted: rgba(243, 239, 232, 0.68);
+      --gold: #C9A96E;
+      --gold-bright: #E4C992;
+      --gold-deep: #8D703E;
+      --terracotta: #D95829;
+      --hairline-dark: rgba(201, 169, 110, 0.2);
+      --hairline-light: rgba(21, 23, 28, 0.12);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-luxe: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1280px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background: var(--obsidian);
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink-light);
+      background: var(--obsidian);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Subtle architectural rag-paper grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Champagne top scroll hairline */
+    .scroll-hairline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 140;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--terracotta));
+      transform: scaleX(0);
+      transform-origin: left center;
+      pointer-events: none;
+    }
+
+    /* Custom tactile champagne cursor (desktop pointer: fine only) */
+    .luxe-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(228, 201, 146, 0.65);
+      pointer-events: none;
+      z-index: 200;
+      display: grid;
+      place-items: center;
+      transform: translate3d(-100px, -100px, 0);
+      opacity: 0;
+      transition: width 320ms var(--ease-luxe), height 320ms var(--ease-luxe), background-color 260ms ease, border-color 260ms ease, opacity 240ms ease;
+      mix-blend-mode: normal;
+    }
+
+    .luxe-cursor span {
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--obsidian);
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 200ms ease, transform 240ms var(--ease-luxe);
+    }
+
+    .luxe-cursor.active { opacity: 1; }
+    .luxe-cursor.labeled {
+      width: 76px;
+      height: 76px;
+      background: rgba(228, 201, 146, 0.94);
+      border-color: var(--gold-bright);
+    }
+    .luxe-cursor.labeled span { opacity: 1; transform: scale(1); }
+    .luxe-cursor.soft-hover {
+      width: 48px;
+      height: 48px;
+      background: rgba(201, 169, 110, 0.14);
+      border-color: var(--gold-bright);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .luxe-cursor { display: none !important; }
+    }
+
+    .container {
+      width: min(var(--max-w), calc(100% - 56px));
+      margin-inline: auto;
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 110;
+      transition: background-color 360ms var(--ease-silk), border-color 360ms ease, padding 360ms var(--ease-silk);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.scrolled {
+      background: rgba(8, 10, 14, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: var(--hairline-dark);
+    }
+
+    .header-inner {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      transition: height 320ms var(--ease-silk);
+    }
+
+    .site-header.scrolled .header-inner { height: 70px; }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-crest {
+      background: #FAF7F2;
+      padding: 6px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 169, 110, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      display: inline-flex;
+      align-items: center;
+      transition: transform 280ms var(--ease-luxe), border-color 240ms ease;
+    }
+
+    .brand-crest:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold-bright);
+    }
+
+    .brand-crest img {
+      height: 28px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .edition-tag {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-left: 1px solid var(--hairline-dark);
+      padding-left: 14px;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-desktop a {
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: rgba(243, 239, 232, 0.78);
+      position: relative;
+      padding: 6px 0;
+      transition: color 220ms ease;
+    }
+
+    .nav-desktop a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--gold-bright);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 340ms var(--ease-luxe);
+    }
+
+    .nav-desktop a:hover { color: var(--white); }
+    .nav-desktop a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: 0;
+      color: rgba(243, 239, 232, 0.5);
+      font-weight: 600;
+      padding: 4px 2px;
+      transition: color 200ms ease;
+    }
+
+    .lang-btn.active { color: var(--gold-bright); }
+    .lang-btn:hover { color: var(--white); }
+    .lang-divider {
+      width: 1px;
+      height: 12px;
+      background: var(--hairline-dark);
+    }
+
+    /* Magnetic Luxury Buttons */
+    .btn-luxe {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      height: 48px;
+      padding: 0 26px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      overflow: hidden;
+      transition: transform 360ms var(--ease-luxe), border-color 240ms ease, background-color 240ms ease, color 240ms ease;
+      will-change: transform;
+    }
+
+    .btn-luxe::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 720ms var(--ease-luxe);
+      pointer-events: none;
+    }
+
+    .btn-luxe:hover::before { transform: translateX(120%); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #D9BA82 0%, #C29F61 100%);
+      color: var(--obsidian);
+      border: 1px solid rgba(228, 201, 146, 0.7);
+      box-shadow: 0 12px 32px rgba(201, 169, 110, 0.22);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #E5C995 0%, #CCA96B 100%);
+    }
+
+    .btn-ghost {
+      background: rgba(8, 10, 14, 0.34);
+      color: var(--ink-light);
+      border: 1px solid rgba(243, 239, 232, 0.28);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      background: rgba(201, 169, 110, 0.08);
+    }
+
+    .btn-ink {
+      background: var(--obsidian);
+      color: var(--alabaster);
+      border: 1px solid var(--obsidian);
+    }
+
+    .btn-ink:hover {
+      background: #1C2029;
+      border-color: var(--gold-deep);
+    }
+
+    .header-cta { height: 40px; padding: 0 20px; font-size: 0.75rem; }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-dark);
+      background: rgba(8, 10, 14, 0.55);
+      color: var(--gold-bright);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Full-Height Obsidian Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      height: 100dvh;
+      z-index: 150;
+      background: var(--obsidian);
+      padding: 24px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-16px);
+      transition: opacity 340ms var(--ease-luxe), transform 420ms var(--ease-luxe), visibility 340ms ease;
+    }
+
+    .mobile-drawer.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .drawer-close {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-dark);
+      background: transparent;
+      color: var(--gold-bright);
+      font-size: 1.5rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .drawer-links {
+      list-style: none;
+      margin-top: 24px;
+    }
+
+    .drawer-links li {
+      border-bottom: 1px solid rgba(201, 169, 110, 0.12);
+    }
+
+    .drawer-links a {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 18px 0;
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--ink-light);
+    }
+
+    .drawer-links a small {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 136px 0 0;
+      overflow: hidden;
+      background: var(--obsidian);
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 64% 26%;
+      transform: scale(1.08);
+      animation: heroBreathe 24s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes heroBreathe {
+      from { transform: scale(1.06) translate3d(0, 0, 0); }
+      to { transform: scale(1.13) translate3d(-1.2%, -0.8%, 0); }
+    }
+
+    .hero-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(8, 10, 14, 0.94) 0%, rgba(8, 10, 14, 0.80) 36%, rgba(8, 10, 14, 0.24) 68%, rgba(8, 10, 14, 0.42) 100%),
+        linear-gradient(180deg, rgba(8, 10, 14, 0.56) 0%, rgba(8, 10, 14, 0.08) 32%, rgba(8, 10, 14, 0.28) 72%, rgba(8, 10, 14, 0.96) 100%);
+    }
+
+    .hero-main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 24px 0 48px;
+    }
+
+    .hero-copy {
+      max-width: 660px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .kicker-line {
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+      transform-origin: left center;
+      animation: growLine 1s var(--ease-luxe) 0.15s both;
+    }
+
+    @keyframes growLine {
+      from { transform: scaleX(0); opacity: 0; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+
+    /* Sculptural Masked Split-Line Hero Headline */
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3.15rem, 6.2vw, 5.7rem);
+      font-weight: 400;
+      line-height: 0.99;
+      letter-spacing: -0.024em;
+      color: var(--white);
+      margin-bottom: 26px;
+    }
+
+    .mask-line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+    }
+
+    .mask-line > span {
+      display: inline-block;
+      transform: translateY(108%);
+      animation: lineRise 1.05s var(--ease-luxe) forwards;
+    }
+
+    .mask-line:nth-child(1) > span { animation-delay: 0.18s; }
+    .mask-line:nth-child(2) > span { animation-delay: 0.34s; }
+
+    @keyframes lineRise {
+      to { transform: translateY(0); }
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-bright);
+    }
+
+    .hero-lead {
+      font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+      color: rgba(243, 239, 232, 0.80);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 36px;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeLift 0.9s var(--ease-luxe) 0.52s forwards;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeLift 0.9s var(--ease-luxe) 0.66s forwards;
+    }
+
+    @keyframes fadeLift {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bottom Hero Monograph Bar (Metrics + Scroll Cue) */
+    .hero-footer-bar {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--hairline-dark);
+      background: rgba(8, 10, 14, 0.54);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-bar-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 0;
+    }
+
+    .hero-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding-right: 20px;
+      border-right: 1px solid rgba(201, 169, 110, 0.16);
+    }
+
+    .hero-stat:nth-child(3) { border-right: 0; }
+
+    .hero-stat-num {
+      font-family: var(--serif);
+      font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--gold-bright);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: rgba(243, 239, 232, 0.68);
+      line-height: 1.35;
+    }
+
+    .scroll-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .scroll-bar {
+      width: 44px;
+      height: 1px;
+      background: rgba(201, 169, 110, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 48%;
+      background: var(--gold-bright);
+      animation: slideCue 2.4s var(--ease-silk) infinite;
+    }
+
+    @keyframes slideCue {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+
+    /* ================= WARM ALABASTER CONTRAST BAND ================= */
+    .band-alabaster {
+      background: var(--alabaster);
+      color: var(--ink-dark);
+    }
+
+    .band-obsidian {
+      background: var(--obsidian);
+      color: var(--ink-light);
+    }
+
+    .section {
+      padding: clamp(82px, 9.5vw, 136px) 0;
+      position: relative;
+    }
+
+    /* Client Roster Marquee (Alabaster Band) */
+    .roster-band {
+      padding: 46px 0;
+      border-bottom: 1px solid var(--hairline-light);
+      background: var(--alabaster);
+      color: var(--ink-dark);
+    }
+
+    .roster-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .roster-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    .roster-note {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      width: max-content;
+      animation: luxeMarquee 42s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+    @keyframes luxeMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .roster-logo {
+      flex-shrink: 0;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .roster-logo img {
+      max-height: 34px;
+      max-width: 132px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: grayscale(100%) contrast(1.06);
+      opacity: 0.62;
+      transition: filter 340ms ease, opacity 340ms ease, transform 340ms var(--ease-luxe);
+    }
+
+    .roster-logo:hover img {
+      filter: grayscale(0%) contrast(1);
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    /* ================= EDITORIAL MANIFESTO & SALON SPLIT ================= */
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: clamp(40px, 6vw, 88px);
+      align-items: center;
+    }
+
+    .kicker-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 20px;
+    }
+
+    .kicker-light::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold-deep);
+    }
+
+    .serif-heading {
+      font-family: var(--serif);
+      font-size: clamp(2.45rem, 4.3vw, 3.9rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .serif-heading em {
+      font-style: italic;
+      color: var(--gold-deep);
+    }
+
+    .band-obsidian .serif-heading em { color: var(--gold-bright); }
+
+    .manifesto-body {
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      line-height: 1.78;
+      margin-bottom: 28px;
+    }
+
+    .manifesto-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding-top: 26px;
+      border-top: 1px solid var(--hairline-light);
+    }
+
+    .pillar-mini strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+    }
+
+    .pillar-mini span {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      display: block;
+    }
+
+    /* Curtain Unveil Architectural Frame */
+    .salon-stage {
+      position: relative;
+    }
+
+    .curtain-frame {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 16 / 11;
+      background: #1B1E24;
+      box-shadow: 0 36px 80px rgba(15, 18, 24, 0.18);
+      clip-path: inset(10% 0 0 0);
+      opacity: 0;
+      transition: clip-path 1.15s var(--ease-luxe), opacity 0.9s ease;
+    }
+
+    .curtain-frame.in-view {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+
+    .curtain-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.12);
+      transition: transform 1.4s var(--ease-luxe);
+    }
+
+    .curtain-frame.in-view img { transform: scale(1.01); }
+
+    .salon-caption {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .salon-caption span:last-child { color: var(--gold-deep); font-weight: 700; }
+
+    /* ================= BTS-INSPIRED OVERSIZED PRACTICE DIRECTORY (OBSIDIAN) ================= */
+    .practice-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 56px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .practice-header p {
+      max-width: 440px;
+      color: var(--ink-light-muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .practice-layout {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .practice-list {
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .practice-row {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--hairline-dark);
+      padding: 26px 4px;
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: center;
+      gap: 18px;
+      color: var(--ink-light);
+      position: relative;
+      transition: color 280ms ease;
+    }
+
+    .practice-row::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold-bright), var(--terracotta));
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 520ms var(--ease-luxe);
+    }
+
+    .practice-row:hover::after,
+    .practice-row.active::after { transform: scaleX(1); }
+
+    .p-num {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      opacity: 0.72;
+      transition: opacity 260ms ease;
+    }
+
+    .p-title {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      transition: transform 420ms var(--ease-luxe), color 280ms ease;
+    }
+
+    .p-arrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 232, 0.48);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 260ms ease, transform 360ms var(--ease-luxe);
+    }
+
+    .practice-row:hover .p-title,
+    .practice-row.active .p-title {
+      color: var(--gold-bright);
+      transform: translateX(12px);
+    }
+
+    .practice-row:hover .p-num,
+    .practice-row.active .p-num { opacity: 1; }
+
+    .practice-row:hover .p-arrow,
+    .practice-row.active .p-arrow {
+      color: var(--gold-bright);
+      transform: translateX(4px);
+    }
+
+    /* Sticky Right-Hand Dossier Preview */
+    .dossier-sticky {
+      position: sticky;
+      top: 108px;
+      background: var(--obsidian-2);
+      border: 1px solid var(--hairline-dark);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .dossier-media {
+      aspect-ratio: 16 / 10.5;
+      overflow: hidden;
+      position: relative;
+      background: #0B0E14;
+    }
+
+    .dossier-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 360ms ease, transform 680ms var(--ease-luxe);
+    }
+
+    .dossier-media.swapping img {
+      opacity: 0.25;
+      transform: scale(1.05);
+    }
+
+    .dossier-badge {
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(8, 10, 14, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(201, 169, 110, 0.35);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .dossier-body {
+      padding: 28px 28px 30px;
+    }
+
+    .dossier-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .dossier-body h3 {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .dossier-body p {
+      font-size: 0.93rem;
+      color: var(--ink-light-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .dossier-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .dossier-meta small {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .dossier-meta strong {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+
+    /* 18-Module Curriculum Ribbon inside Obsidian */
+    .compendium {
+      margin-top: 72px;
+      padding-top: 48px;
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .compendium-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .compendium-top h3 {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--white);
+    }
+
+    .comp-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .c-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-dark);
+      background: transparent;
+      color: var(--ink-light-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      transition: all 240ms var(--ease-luxe);
+    }
+
+    .c-pill:hover { border-color: var(--gold); color: var(--white); }
+    .c-pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--obsidian);
+      font-weight: 600;
+    }
+
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .comp-item {
+      padding: 22px 24px;
+      background: var(--obsidian-2);
+      border: 1px solid rgba(201, 169, 110, 0.14);
+      border-radius: 4px;
+      transition: border-color 260ms ease, transform 320ms var(--ease-luxe);
+      animation: fadeLift 380ms var(--ease-luxe);
+    }
+
+    .comp-item:hover {
+      border-color: rgba(228, 201, 146, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .comp-item small {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .comp-item strong {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.28;
+      display: block;
+    }
+
+    /* ================= 5-STAGE MONOGRAPH JOURNEY (ALABASTER + LIVE PROGRESS SPINE) ================= */
+    .journey-grid {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: clamp(40px, 6vw, 88px);
+      align-items: start;
+    }
+
+    .journey-sticky {
+      position: sticky;
+      top: 112px;
+    }
+
+    .journey-lead {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      line-height: 1.78;
+      margin-bottom: 30px;
+    }
+
+    .spine-wrap {
+      position: relative;
+      padding-left: 34px;
+    }
+
+    .spine-track {
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: rgba(21, 23, 28, 0.14);
+    }
+
+    .spine-fill {
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      width: 2px;
+      height: 0%;
+      background: linear-gradient(180deg, var(--gold-deep), var(--terracotta));
+      transition: height 220ms linear;
+    }
+
+    .stage-row {
+      position: relative;
+      padding: 28px 0 28px 14px;
+      border-bottom: 1px solid var(--hairline-light);
+      opacity: 0.62;
+      transition: opacity 420ms ease, transform 420ms var(--ease-luxe);
+    }
+
+    .stage-row:first-child { padding-top: 6px; }
+    .stage-row:last-child { border-bottom: 0; }
+
+    .stage-dot {
+      position: absolute;
+      left: -32px;
+      top: 34px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--alabaster);
+      border: 1.5px solid rgba(21, 23, 28, 0.3);
+      transition: background-color 320ms ease, border-color 320ms ease, transform 320ms var(--ease-luxe);
+    }
+
+    .stage-row:first-child .stage-dot { top: 12px; }
+
+    .stage-row.active-stage {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    .stage-row.active-stage .stage-dot {
+      background: var(--gold-deep);
+      border-color: var(--gold-deep);
+      transform: scale(1.3);
+      box-shadow: 0 0 0 6px rgba(141, 112, 62, 0.14);
+    }
+
+    .stage-roman {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 6px;
+    }
+
+    .stage-row h3 {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .stage-row p {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      line-height: 1.68;
+      margin-bottom: 8px;
+    }
+
+    .stage-out {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      letter-spacing: 0.03em;
+    }
+
+    /* ================= INSTITUTIONAL PEDIGREE & OLYMPIC PROOF (OBSIDIAN) ================= */
+    .pedigree-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .spotlight-card {
+      position: relative;
+      background: var(--obsidian-2);
+      border: 1px solid var(--hairline-dark);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: border-color 300ms ease;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 169, 110, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 320ms ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .spotlight-card:hover { border-color: rgba(228, 201, 146, 0.45); }
+    .spotlight-card:hover::before { opacity: 1; }
+
+    .faculty-card {
+      padding: 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .faculty-head {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .faculty-avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .faculty-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .faculty-card h3 {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .faculty-card p {
+      font-size: 0.95rem;
+      color: var(--ink-light-muted);
+      line-height: 1.75;
+    }
+
+    .faculty-meta-name {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .faculty-meta-role {
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .accred-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .accred-pill {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      padding: 6px 12px;
+      border: 1px solid rgba(201, 169, 110, 0.28);
+      border-radius: 999px;
+    }
+
+    .olympic-frame {
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .olympic-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: contrast(1.06) saturate(0.86);
+      transition: transform 900ms var(--ease-luxe), filter 500ms ease;
+    }
+
+    .olympic-frame:hover img {
+      transform: scale(1.05);
+      filter: contrast(1.04) saturate(1);
+    }
+
+    .olympic-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 10, 14, 0.14) 0%, rgba(8, 10, 14, 0.82) 66%, rgba(8, 10, 14, 0.97) 100%);
+    }
+
+    .olympic-content {
+      position: relative;
+      z-index: 2;
+      padding: 34px;
+    }
+
+    .olympic-content .kicker { margin-bottom: 12px; }
+
+    .olympic-content h3 {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .olympic-content p {
+      font-size: 0.9rem;
+      color: rgba(243, 239, 232, 0.8);
+      line-height: 1.68;
+    }
+
+    /* ================= PRIVATE MANDATE INQUIRY & FOOTER ================= */
+    .mandate-section {
+      background: linear-gradient(180deg, var(--obsidian-2) 0%, var(--obsidian) 100%);
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .mandate-grid {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: clamp(36px, 6vw, 84px);
+      align-items: start;
+    }
+
+    .mandate-form {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--hairline-dark);
+      border-radius: 6px;
+      padding: 36px;
+    }
+
+    .luxe-field {
+      margin-bottom: 22px;
+    }
+
+    .luxe-field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .luxe-field input,
+    .luxe-field select {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(201, 169, 110, 0.32);
+      padding: 12px 2px;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 240ms ease;
+    }
+
+    .luxe-field select option {
+      background: var(--obsidian-2);
+      color: var(--white);
+    }
+
+    .luxe-field input::placeholder { color: rgba(243, 239, 232, 0.36); }
+    .luxe-field input:focus,
+    .luxe-field select:focus { border-bottom-color: var(--gold-bright); }
+
+    .mandate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .mandate-status {
+      min-height: 22px;
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--gold-bright);
+    }
+
+    .site-footer {
+      background: var(--obsidian);
+      border-top: 1px solid var(--hairline-dark);
+      padding: 64px 0 42px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 36px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(201, 169, 110, 0.12);
+    }
+
+    .footer-addr {
+      margin-top: 18px;
+      font-size: 0.88rem;
+      color: var(--ink-light-muted);
+      line-height: 1.7;
+    }
+
+    .footer-col h4 {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+    }
+
+    .footer-col a {
+      font-size: 0.9rem;
+      color: rgba(243, 239, 232, 0.72);
+      transition: color 200ms ease;
+    }
+
+    .footer-col a:hover { color: var(--gold-bright); }
+
+    .footer-bottom {
+      padding-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: rgba(243, 239, 232, 0.48);
+    }
+
+    .edition-back {
+      color: var(--gold);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 200ms ease;
+    }
+
+    .edition-back:hover { color: var(--gold-bright); }
+
+    /* ================= CASE SIMULATION MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 170;
+      background: rgba(4, 6, 9, 0.82);
+      backdrop-filter: blur(14px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 280ms ease, visibility 280ms ease;
+    }
+
+    .modal-backdrop.open { opacity: 1; visibility: visible; }
+
+    .modal-sheet {
+      width: min(680px, 100%);
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--obsidian-2);
+      border: 1px solid rgba(201, 169, 110, 0.35);
+      border-radius: 8px;
+      padding: 36px;
+      transform: translateY(20px) scale(0.98);
+      transition: transform 380ms var(--ease-luxe);
+    }
+
+    .modal-backdrop.open .modal-sheet { transform: translateY(0) scale(1); }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .modal-top h3 {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.15;
+    }
+
+    .sim-case-box {
+      padding: 20px 22px;
+      border-left: 2px solid var(--gold);
+      background: rgba(201, 169, 110, 0.06);
+      margin-bottom: 20px;
+    }
+
+    .sim-case-box small {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .sim-case-box strong {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--white);
+    }
+
+    .sim-choices { display: grid; gap: 10px; margin-bottom: 18px; }
+
+    .sim-choice {
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 4px;
+      border: 1px solid rgba(201, 169, 110, 0.22);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--ink-light);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      transition: border-color 220ms ease, background-color 220ms ease, transform 240ms var(--ease-luxe);
+    }
+
+    .sim-choice:hover {
+      border-color: var(--gold-bright);
+      background: rgba(201, 169, 110, 0.08);
+      transform: translateX(4px);
+    }
+
+    .sim-choice.selected {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--obsidian);
+      font-weight: 600;
+    }
+
+    .sim-note {
+      display: none;
+      padding: 18px 20px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      animation: fadeLift 260ms var(--ease-luxe);
+    }
+
+    .sim-note.show { display: block; }
+    .sim-note.good {
+      background: rgba(201, 169, 110, 0.14);
+      border-left: 3px solid var(--gold-bright);
+      color: var(--ink-light);
+    }
+    .sim-note.warn {
+      background: rgba(217, 88, 41, 0.14);
+      border-left: 3px solid var(--terracotta);
+      color: var(--ink-light);
+    }
+
+    /* ================= SCROLL REVEAL ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 820ms var(--ease-luxe), transform 900ms var(--ease-luxe);
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 110ms; }
+    .reveal-d2 { transition-delay: 220ms; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .nav-desktop, .header-cta, .edition-tag { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .manifesto-grid, .practice-layout, .journey-grid, .pedigree-grid, .mandate-grid {
+        grid-template-columns: 1fr;
+      }
+      .dossier-sticky, .journey-sticky { position: static; }
+      .practice-header { flex-direction: column; align-items: flex-start; }
+      .hero-bar-inner { grid-template-columns: repeat(3, 1fr); }
+      .scroll-indicator { display: none; }
+      .comp-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 36px); }
+      .header-inner { height: 68px; }
+      .brand-crest { padding: 5px 12px; }
+      .brand-crest img { height: 23px; }
+      .hero { min-height: 100svh; padding-top: 84px; }
+      .hero-backdrop img {
+        object-position: 66% 18%;
+        height: 58%;
+      }
+      .hero-backdrop::after {
+        background:
+          linear-gradient(180deg, rgba(8, 10, 14, 0.36) 0%, rgba(8, 10, 14, 0.08) 18%, rgba(8, 10, 14, 0.72) 45%, rgba(8, 10, 14, 0.99) 58%, rgba(8, 10, 14, 1) 100%);
+      }
+      .hero-main { align-items: flex-end; padding: 240px 0 24px; }
+      .kicker { margin-bottom: 14px; font-size: 0.66rem; }
+      .hero-title { font-size: 2.48rem; margin-bottom: 14px; }
+      .hero-lead { font-size: 0.9rem; line-height: 1.62; margin-bottom: 22px; }
+      .hero-ctas { display: grid; grid-template-columns: 1fr; gap: 10px; }
+      .btn-luxe { height: 44px; font-size: 0.78rem; }
+      .hero-bar-inner {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        padding: 18px 0;
+      }
+      .hero-stat {
+        flex-direction: column;
+        gap: 4px;
+        padding-right: 8px;
+      }
+      .hero-stat-num { font-size: 1.48rem; }
+      .hero-stat-label { font-size: 0.7rem; }
+      .roster-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .manifesto-pillars, .comp-grid, .dossier-meta, .footer-top { grid-template-columns: 1fr; }
+      .practice-row { grid-template-columns: 32px 1fr auto; gap: 10px; padding: 20px 0; }
+      .p-title { font-size: 1.5rem; }
+      .p-arrow span { display: none; }
+      .faculty-card, .mandate-form, .modal-sheet { padding: 26px 22px; }
+      .olympic-content { padding: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .mask-line > span, .hero-lead, .hero-ctas, .reveal, .curtain-frame {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="scroll-hairline" id="scroll-hairline" aria-hidden="true"></div>
+  <div class="luxe-cursor" id="luxe-cursor" aria-hidden="true"><span id="cursor-label">VIEW</span></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="EKSELENSI Private Executive Edition">
+        <span class="brand-crest">
+          <img src="../assets/logo-ekselensi-hd.png" alt="EKSELENSI — unleash the excellence within you" />
+        </span>
+        <span class="edition-tag" data-i18n="editionTag">Private Advisory</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-desktop">
+          <li><a href="#manifesto" data-i18n="navPhil">Philosophy</a></li>
+          <li><a href="#practice" data-i18n="navPrac">Practice</a></li>
+          <li><a href="#journey" data-i18n="navJour">Methodology</a></li>
+          <li><a href="#pedigree" data-i18n="navPed">Pedigree</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btn-id" aria-pressed="false">ID</button>
+          <span class="lang-divider" aria-hidden="true"></span>
+          <button type="button" class="lang-btn active" id="btn-en" aria-pressed="true">EN</button>
+        </div>
+
+        <a href="#mandate" class="btn-luxe btn-gold header-cta magnetic" data-i18n="navInq">Private Inquiry</a>
+
+        <button type="button" class="menu-toggle" id="open-drawer" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div>
+      <div class="drawer-top">
+        <span class="brand-crest"><img src="../assets/logo-ekselensi-hd.png" alt="EKSELENSI" /></span>
+        <button type="button" class="drawer-close" id="close-drawer" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="#manifesto" class="drawer-link"><span data-i18n="navPhil">Philosophy</span><small>01</small></a></li>
+        <li><a href="#practice" class="drawer-link"><span data-i18n="navPrac">Practice</span><small>02</small></a></li>
+        <li><a href="#journey" class="drawer-link"><span data-i18n="navJour">Methodology</span><small>03</small></a></li>
+        <li><a href="#pedigree" class="drawer-link"><span data-i18n="navPed">Pedigree</span><small>04</small></a></li>
+        <li><a href="#mandate" class="drawer-link"><span data-i18n="navInq">Private Inquiry</span><small>05</small></a></li>
+      </ul>
+    </div>
+    <a href="#mandate" class="btn-luxe btn-gold drawer-link" style="width:100%;" data-i18n="navInq">Private Inquiry</a>
+  </div>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-backdrop" id="hero-backdrop">
+        <img src="../assets/luxury-hero.jpg" alt="Senior executives in twilight strategic discussion overlooking Jakarta skyline" />
+      </div>
+
+      <div class="container hero-main">
+        <div class="hero-copy">
+          <div class="kicker">
+            <span class="kicker-line" aria-hidden="true"></span>
+            <span data-i18n="heroKicker">Jakarta &middot; Singapore &middot; ASEAN &mdash; Est. 2014</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="mask-line"><span data-i18n="heroL1">Where leadership</span></span>
+            <span class="mask-line"><span data-i18n="heroL2"><em>outlives</em> the room.</span></span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="heroLead">
+            Bespoke executive capability, commercial mastery, and leadership coaching engineered around your real business cases — reinforced by managers long after the session ends.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#practice" class="btn-luxe btn-gold magnetic" data-cursor="EXPLORE" data-i18n="heroCta1">Explore the Practice</a>
+            <button type="button" class="btn-luxe btn-ghost magnetic" id="open-sim-hero" data-cursor="TEST" data-i18n="heroCta2">Enter Case Simulation</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-footer-bar">
+        <div class="container hero-bar-inner">
+          <div class="hero-stat">
+            <div class="hero-stat-num"><span class="count-num" data-target="450">450</span>+</div>
+            <div class="hero-stat-label" data-i18n="st1">Enterprise clients<br/>across Indonesia &amp; ASEAN</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num"><span class="count-num" data-target="40000" data-format="thousands">40,000</span>+</div>
+            <div class="hero-stat-label" data-i18n="st2">Executives &amp; leaders<br/>trained since 2014</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num"><span class="count-num" data-target="80">80</span>+</div>
+            <div class="hero-stat-label" data-i18n="st3">Tailored capability<br/>programmes per year</div>
+          </div>
+          <a href="#manifesto" class="scroll-indicator" aria-label="Scroll down">
+            <span data-i18n="scrollTxt">Scroll</span>
+            <span class="scroll-bar" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PLATINUM CLIENT ROSTER (ALABASTER) ================= -->
+    <section class="roster-band" aria-label="Trusted enterprise institutions">
+      <div class="container">
+        <div class="roster-top">
+          <div class="roster-label" data-i18n="rosterLabel">Selected Institutional Mandates</div>
+          <div class="roster-note" data-i18n="rosterNote">11 core sectors &mdash; Banking, Energy, Automotive, Telecom, Healthcare &amp; Government</div>
+        </div>
+      </div>
+
+      <div class="marquee-wrap" data-cursor="CLIENTS">
+        <div class="marquee-track">
+          <div class="roster-logo"><img src="../assets/logos/astra.png" alt="PT Astra International Tbk" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/bca.png" alt="Bank Central Asia" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/pertamina.png" alt="PT Pertamina" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/pfizer.png" alt="Pfizer" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/schneider.png" alt="Schneider Electric" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/telkomsel.png" alt="Telkomsel" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/mandiri.png" alt="Bank Mandiri" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/bri.png" alt="Bank BRI" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/bni.png" alt="Bank BNI" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/allianz.png" alt="Allianz" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/prudential.png" alt="Prudential" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/auto2000.png" alt="Auto2000" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/ahm.png" alt="Astra Honda Motor" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/samsung.png" alt="Samsung" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/lg.png" alt="LG" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/djarum.png" alt="Djarum" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/kemenkeu.png" alt="Kementerian Keuangan RI" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/binus.png" alt="BINUS" loading="eager" /></div>
+          <div class="roster-logo"><img src="../assets/logos/sunpride.png" alt="Sunpride" loading="eager" /></div>
+          <!-- Seamless duplicate -->
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/astra.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/bca.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/pertamina.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/pfizer.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/schneider.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/telkomsel.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/mandiri.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/bri.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/bni.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/allianz.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/prudential.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/auto2000.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/ahm.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/samsung.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/lg.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/djarum.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/kemenkeu.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/binus.png" alt="" loading="eager" /></div>
+          <div class="roster-logo" aria-hidden="true"><img src="../assets/logos/sunpride.png" alt="" loading="eager" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDITORIAL MANIFESTO & PRIVATE SALON (ALABASTER) ================= -->
+    <section class="section band-alabaster" id="manifesto">
+      <div class="container manifesto-grid">
+        <div class="reveal">
+          <div class="kicker-light" data-i18n="manKicker">The EKSELENSI Philosophy</div>
+          <h2 class="serif-heading" data-i18n="manTitle">Inspiration fades by Tuesday. <em>Behavioural architecture</em> endures.</h2>
+          <p class="manifesto-body" data-i18n="manBody">
+            Organisations rarely suffer from a shortage of slides. They stall because decisions wait on senior leaders, commercial teams concede margin too early, and cross-functional handovers break down under pressure. EKSELENSI partners directly with business sponsors to turn live operational bottlenecks into measurable daily habits.
+          </p>
+
+          <div class="manifesto-pillars">
+            <div class="pillar-mini">
+              <strong data-i18n="pil1T">Sponsor-First Design</strong>
+              <span data-i18n="pil1D">Line managers rehearse the cases and coaching tools before their teams step into the room.</span>
+            </div>
+            <div class="pillar-mini">
+              <strong data-i18n="pil2T">Live Commercial Cases</strong>
+              <span data-i18n="pil2D">Built on your actual proposals, pricing tensions, and real leadership escalations.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="salon-stage">
+          <div class="curtain-frame" data-cursor="SALON">
+            <img src="../assets/luxury-salon.jpg" alt="Private executive advisory salon with travertine table and warm natural light" />
+          </div>
+          <div class="salon-caption">
+            <span data-i18n="salonCapL">Executive Advisory &amp; Capability Architecture</span>
+            <span>EKSELENSI &middot; ID / ASEAN</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OVERSIZED PRACTICE DIRECTORY (OBSIDIAN, BTS-INSPIRED) ================= -->
+    <section class="section band-obsidian" id="practice">
+      <div class="container">
+        <div class="practice-header reveal">
+          <div>
+            <div class="kicker"><span class="kicker-line"></span><span data-i18n="pracKicker">Areas of Practice</span></div>
+            <h2 class="serif-heading" style="margin-bottom:0;" data-i18n="pracTitle">Six ways we build <em>lasting</em> capability.</h2>
+          </div>
+          <p data-i18n="pracLead">
+            Select a practice below to inspect how EKSELENSI structures formats, deliverables, and executive reinforcement from targeted workshops to multi-month corporate academies.
+          </p>
+        </div>
+
+        <div class="practice-layout">
+          <div class="practice-list reveal" id="practice-list" role="tablist" aria-label="Practice areas">
+            <button type="button" class="practice-row active" data-key="academy" role="tab" aria-selected="true">
+              <span class="p-num">01</span>
+              <span class="p-title" data-i18n="p1">Capability Academies</span>
+              <span class="p-arrow"><span data-i18n="pExplore">Inspect</span> &rarr;</span>
+            </button>
+            <button type="button" class="practice-row" data-key="leadership" role="tab" aria-selected="false">
+              <span class="p-num">02</span>
+              <span class="p-title" data-i18n="p2">Applied Leadership Sprints</span>
+              <span class="p-arrow"><span data-i18n="pExplore">Inspect</span> &rarr;</span>
+            </button>
+            <button type="button" class="practice-row" data-key="sales" role="tab" aria-selected="false">
+              <span class="p-num">03</span>
+              <span class="p-title" data-i18n="p3">Commercial &amp; Sales Mastery</span>
+              <span class="p-arrow"><span data-i18n="pExplore">Inspect</span> &rarr;</span>
+            </button>
+            <button type="button" class="practice-row" data-key="coaching" role="tab" aria-selected="false">
+              <span class="p-num">04</span>
+              <span class="p-title" data-i18n="p4">Executive Coaching</span>
+              <span class="p-arrow"><span data-i18n="pExplore">Inspect</span> &rarr;</span>
+            </button>
+            <button type="button" class="practice-row" data-key="alignment" role="tab" aria-selected="false">
+              <span class="p-num">05</span>
+              <span class="p-title" data-i18n="p5">Team Alignment Labs</span>
+              <span class="p-arrow"><span data-i18n="pExplore">Inspect</span> &rarr;</span>
+            </button>
+            <button type="button" class="practice-row" data-key="keynote" role="tab" aria-selected="false">
+              <span class="p-num">06</span>
+              <span class="p-title" data-i18n="p6">Strategic Advisory &amp; Keynotes</span>
+              <span class="p-arrow"><span data-i18n="pExplore">Inspect</span> &rarr;</span>
+            </button>
+          </div>
+
+          <aside class="dossier-sticky reveal reveal-d1" aria-live="polite">
+            <div class="dossier-media" id="dossier-media">
+              <img id="dossier-img" src="../assets/hero-keynote.jpg" alt="EKSELENSI corporate capability academy" />
+              <span class="dossier-badge" id="dossier-badge">MULTI-MONTH ARCHITECTURE</span>
+            </div>
+            <div class="dossier-body">
+              <div class="dossier-kicker" id="dossier-kicker">PRACTICE 01 &middot; ENTERPRISE</div>
+              <h3 id="dossier-title">Capability Academies</h3>
+              <p id="dossier-desc">Multi-month leadership and sales transformation aligned directly to commercial KPIs, workplace action projects, and executive sponsor review gates.</p>
+              <div class="dossier-meta">
+                <div>
+                  <small data-i18n="metaDur">Typical Horizon</small>
+                  <strong id="dossier-horizon">3 &ndash; 9 Months</strong>
+                </div>
+                <div>
+                  <small data-i18n="metaOut">Primary Artifact</small>
+                  <strong id="dossier-artifact">Sponsor KPI &amp; Coaching Playbook</strong>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 2026-2027 Curriculum Compendium -->
+        <div class="compendium reveal">
+          <div class="compendium-top">
+            <h3 data-i18n="compTitle">2026&ndash;2027 Curriculum Compendium</h3>
+            <div class="comp-pills" role="tablist" aria-label="Curriculum categories">
+              <button type="button" class="c-pill active" data-cat="lead" data-i18n="catLead">Leadership</button>
+              <button type="button" class="c-pill" data-cat="sales" data-i18n="catSales">Sales</button>
+              <button type="button" class="c-pill" data-cat="think" data-i18n="catThink">Productivity</button>
+              <button type="button" class="c-pill" data-cat="cx" data-i18n="catCx">Service &amp; CX</button>
+              <button type="button" class="c-pill" data-cat="comm" data-i18n="catComm">Communication</button>
+              <button type="button" class="c-pill" data-cat="ai" data-i18n="catAi">AI &amp; Learning</button>
+            </div>
+          </div>
+          <div class="comp-grid" id="comp-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5-STAGE PERFORMANCE MONOGRAPH (ALABASTER + SCROLL SPINE) ================= -->
+    <section class="section band-alabaster" id="journey">
+      <div class="container journey-grid">
+        <div class="journey-sticky reveal">
+          <div class="kicker-light" data-i18n="jourKicker">EKSELENSI Performance Journey</div>
+          <h2 class="serif-heading" data-i18n="jourTitle">Managers <em>learn first.</em></h2>
+          <p class="journey-lead" data-i18n="jourLead">
+            When leaders test the exact business simulations and coaching checklists ahead of their team, classroom insights turn into Monday-morning operating rhythm.
+          </p>
+          <button type="button" class="btn-luxe btn-ink magnetic" id="open-sim-journey" data-cursor="TRY" data-i18n="jourCta">
+            Test the 10% Discount Case
+          </button>
+        </div>
+
+        <div class="spine-wrap" id="spine-wrap">
+          <div class="spine-track" aria-hidden="true"></div>
+          <div class="spine-fill" id="spine-fill" aria-hidden="true"></div>
+
+          <article class="stage-row active-stage">
+            <span class="stage-dot" aria-hidden="true"></span>
+            <div class="stage-roman">Stage I</div>
+            <h3 data-i18n="j1T">Diagnose</h3>
+            <p data-i18n="j1D">Audit real proposals, leadership escalations, and stakeholder expectations before designing a single slide.</p>
+            <div class="stage-out" data-i18n="j1O">Deliverable: Baseline &amp; Capability Needs Brief</div>
+          </article>
+
+          <article class="stage-row">
+            <span class="stage-dot" aria-hidden="true"></span>
+            <div class="stage-roman">Stage II</div>
+            <h3 data-i18n="j2T">Design</h3>
+            <p data-i18n="j2D">Co-author role-specific workplace scenarios and clear observable behaviour standards with internal sponsors.</p>
+            <div class="stage-out" data-i18n="j2O">Deliverable: Role-Specific Learning Architecture</div>
+          </article>
+
+          <article class="stage-row">
+            <span class="stage-dot" aria-hidden="true"></span>
+            <div class="stage-roman">Stage III</div>
+            <h3 data-i18n="j3T">Practise</h3>
+            <p data-i18n="j3D">Rehearse high-stakes negotiations, delegation talks, and cross-functional handovers with candid facilitator feedback.</p>
+            <div class="stage-out" data-i18n="j3O">Deliverable: Live Simulation &amp; Feedback Dossier</div>
+          </article>
+
+          <article class="stage-row">
+            <span class="stage-dot" aria-hidden="true"></span>
+            <div class="stage-roman">Stage IV</div>
+            <h3 data-i18n="j4T">Apply</h3>
+            <p data-i18n="j4D">Deploy concise Monday-ready field tools into live client meetings, reinforced by structured manager coaching.</p>
+            <div class="stage-out" data-i18n="j4O">Deliverable: Field Assignments &amp; Coaching Guide</div>
+          </article>
+
+          <article class="stage-row">
+            <span class="stage-dot" aria-hidden="true"></span>
+            <div class="stage-roman">Stage V</div>
+            <h3 data-i18n="j5T">Review</h3>
+            <p data-i18n="j5D">Measure follow-up proposals and leadership behaviours against the original baseline to lock in reinforcement.</p>
+            <div class="stage-out" data-i18n="j5O">Deliverable: Executive Progress Review</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INSTITUTIONAL PEDIGREE & OLYMPIC PROOF (OBSIDIAN) ================= -->
+    <section class="section band-obsidian" id="pedigree">
+      <div class="container">
+        <div class="reveal">
+          <div class="kicker"><span class="kicker-line"></span><span data-i18n="pedKicker">Institutional Pedigree</span></div>
+          <h2 class="serif-heading" data-i18n="pedTitle">Boardroom rigour meets <em>Olympic composure.</em></h2>
+        </div>
+
+        <div class="pedigree-grid">
+          <div class="spotlight-card faculty-card reveal">
+            <div>
+              <h3 data-i18n="facTitle">An institutional faculty forged in real P&amp;L leadership.</h3>
+              <p data-i18n="facDesc">
+                Founded as a dedicated corporate capability firm, EKSELENSI combines former banking and automotive directors with accredited facilitators delivering bilingually across Indonesia, Malaysia, Singapore, Thailand, and Vietnam.
+              </p>
+            </div>
+
+            <div>
+              <div class="faculty-head">
+                <div class="faculty-avatar">
+                  <img src="../assets/putera-portrait.jpg" alt="Putera Lengkong, MBA — Managing Partner of EKSELENSI" />
+                </div>
+                <div>
+                  <div class="faculty-meta-name">Putera Lengkong, MBA</div>
+                  <div class="faculty-meta-role" data-i18n="facRole">Managing Partner &amp; Principal Facilitator &middot; EKSELENSI</div>
+                </div>
+              </div>
+
+              <div class="accred-strip" style="margin-top:22px;">
+                <span class="accred-pill">BNSP Certified</span>
+                <span class="accred-pill">HRD Corp Accredited</span>
+                <span class="accred-pill" data-i18n="accBooks">4 Published Books</span>
+                <span class="accred-pill">5 ASEAN Markets</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spotlight-card olympic-frame reveal reveal-d1" data-cursor="PROOF">
+            <img src="../assets/rio-2016.jpg" alt="Tontowi Ahmad and Liliyana Natsir celebrating Rio 2016 Olympic Gold Medal" />
+            <div class="olympic-content">
+              <div class="kicker"><span class="kicker-line"></span><span data-i18n="olyKicker">High-Pressure Mental Readiness</span></div>
+              <h3 data-i18n="olyTitle">Trusted by Indonesia&rsquo;s Rio 2016 Olympic Gold Medallists</h3>
+              <p data-i18n="olyDesc">
+                Supported the mental resilience of Tontowi Ahmad &amp; Liliyana Natsir through their All England hat-trick (2012&ndash;2014), Rio 2016 Olympic Gold Medal, and 2017 World Championship.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRIVATE MANDATE BRIEF ================= -->
+    <section class="section mandate-section" id="mandate">
+      <div class="container mandate-grid">
+        <div class="reveal">
+          <div class="kicker"><span class="kicker-line"></span><span data-i18n="inqKicker">Private Mandate</span></div>
+          <h2 class="serif-heading" data-i18n="inqTitle">Bring one real <em>commercial challenge.</em></h2>
+          <p class="manifesto-body" style="color:var(--ink-light-muted);" data-i18n="inqLead">
+            Share the decision bottleneck, sales margin tension, or leadership transition facing your organisation. We will outline what should be trained, how managers reinforce it, and how progress is evaluated.
+          </p>
+          <a href="https://wa.me/6281310092248" target="_blank" rel="noopener" class="btn-luxe btn-ghost magnetic" data-cursor="WHATSAPP" data-i18n="inqWaDirect">
+            Direct WhatsApp Concierge
+          </a>
+        </div>
+
+        <form class="mandate-form reveal reveal-d1" id="mandate-form">
+          <div class="luxe-field">
+            <label for="m-goal" data-i18n="f1">01 &middot; Primary Business Mandate</label>
+            <select id="m-goal">
+              <option value="Leadership autonomy & executive ownership" data-i18n="o1">Leadership autonomy &amp; executive ownership</option>
+              <option value="Protecting sales margin & enterprise conversion" data-i18n="o2">Protecting sales margin &amp; enterprise conversion</option>
+              <option value="Cross-functional alignment & execution discipline" data-i18n="o3">Cross-functional alignment &amp; execution discipline</option>
+              <option value="Executive coaching or multi-month academy" data-i18n="o4">Executive coaching or multi-month academy</option>
+            </select>
+          </div>
+          <div class="luxe-field">
+            <label for="m-team" data-i18n="f2">02 &middot; Audience &amp; Scale</label>
+            <input type="text" id="m-team" placeholder="e.g., 30 regional sales heads &amp; division directors" />
+          </div>
+          <div class="luxe-field">
+            <label for="m-shift" data-i18n="f3">03 &middot; Desired Workplace Shift</label>
+            <input type="text" id="m-shift" placeholder="e.g., Defend value before conceding price discounts" />
+          </div>
+          <div class="mandate-actions">
+            <button type="submit" class="btn-luxe btn-gold magnetic" data-cursor="SEND" data-i18n="fSend">Dispatch via WhatsApp</button>
+            <button type="button" class="btn-luxe btn-ghost magnetic" id="copy-brief" data-cursor="COPY" data-i18n="fCopy">Copy Dossier</button>
+          </div>
+          <div class="mandate-status" id="mandate-status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= OBSIDIAN MONOGRAPH FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <span class="brand-crest"><img src="../assets/logo-ekselensi-hd.png" alt="EKSELENSI" /></span>
+          <p class="footer-addr">
+            EKSELENSI Training &amp; Consulting Indonesia<br/>
+            Gading Serpong, Tangerang &middot; Serving Jakarta &amp; ASEAN
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="ftNav">Navigation</h4>
+          <ul>
+            <li><a href="#manifesto" data-i18n="navPhil">Philosophy</a></li>
+            <li><a href="#practice" data-i18n="navPrac">Practice</a></li>
+            <li><a href="#journey" data-i18n="navJour">Methodology</a></li>
+            <li><a href="#pedigree" data-i18n="navPed">Pedigree</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="ftEd">Editions</h4>
+          <ul>
+            <li><a href="../index.html" data-i18n="ftStd">Standard Executive Demo</a></li>
+            <li><a href="#mandate" data-i18n="navInq">Private Inquiry</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="ftCon">Direct Desk</h4>
+          <ul>
+            <li><a href="mailto:info@ekselensi.id">info@ekselensi.id</a></li>
+            <li><a href="tel:+6281310092248">+62 813 1009 2248</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 EKSELENSI Training &amp; Consulting. Concept Showcase &mdash; Obsidian &amp; Champagne Edition.</span>
+        <a href="../index.html" class="edition-back" data-i18n="backStd">&larr; Return to Standard Edition</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CASE SIMULATION MODAL ================= -->
+  <div class="modal-backdrop" id="sim-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sim-title">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <div>
+          <div class="kicker" style="margin-bottom:8px;"><span class="kicker-line"></span><span data-i18n="simKicker">Executive Case Salon</span></div>
+          <h3 id="sim-title" data-i18n="simTitle">How would your team respond?</h3>
+        </div>
+        <button type="button" class="drawer-close" id="close-sim" aria-label="Close simulation">&times;</button>
+      </div>
+
+      <div class="sim-case-box">
+        <small data-i18n="simLabel">Live Commercial Tension</small>
+        <strong data-i18n="simPrompt">&ldquo;Your proposal is strong, but your competitor is 10% cheaper. Match it and we sign today.&rdquo;</strong>
+      </div>
+
+      <div class="sim-choices" id="sim-choices">
+        <button type="button" class="sim-choice" data-idx="0" data-i18n="simA">A. Match the 10% discount immediately so the quarterly target is secured.</button>
+        <button type="button" class="sim-choice" data-idx="1" data-i18n="simB">B. Quantify the operational risk of switching, isolate which deliverables matter most, and offer structured value trade-offs.</button>
+        <button type="button" class="sim-choice" data-idx="2" data-i18n="simC">C. Escalate the pricing exception straight to the sales director for approval.</button>
+      </div>
+
+      <div class="sim-note" id="sim-note" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script>
+    const DICT = {
+      en: {
+        editionTag: 'Private Advisory',
+        navPhil: 'Philosophy',
+        navPrac: 'Practice',
+        navJour: 'Methodology',
+        navPed: 'Pedigree',
+        navInq: 'Private Inquiry',
+        heroKicker: 'Jakarta · Singapore · ASEAN — Est. 2014',
+        heroL1: 'Where leadership',
+        heroL2: '<em>outlives</em> the room.',
+        heroLead: 'Bespoke executive capability, commercial mastery, and leadership coaching engineered around your real business cases — reinforced by managers long after the session ends.',
+        heroCta1: 'Explore the Practice',
+        heroCta2: 'Enter Case Simulation',
+        st1: 'Enterprise clients<br/>across Indonesia &amp; ASEAN',
+        st2: 'Executives &amp; leaders<br/>trained since 2014',
+        st3: 'Tailored capability<br/>programmes per year',
+        scrollTxt: 'Scroll',
+        rosterLabel: 'Selected Institutional Mandates',
+        rosterNote: '11 core sectors — Banking, Energy, Automotive, Telecom, Healthcare & Government',
+        manKicker: 'The EKSELENSI Philosophy',
+        manTitle: 'Inspiration fades by Tuesday. <em>Behavioural architecture</em> endures.',
+        manBody: 'Organisations rarely suffer from a shortage of slides. They stall because decisions wait on senior leaders, commercial teams concede margin too early, and cross-functional handovers break down under pressure. EKSELENSI partners directly with business sponsors to turn live operational bottlenecks into measurable daily habits.',
+        pil1T: 'Sponsor-First Design',
+        pil1D: 'Line managers rehearse the cases and coaching tools before their teams step into the room.',
+        pil2T: 'Live Commercial Cases',
+        pil2D: 'Built on your actual proposals, pricing tensions, and real leadership escalations.',
+        salonCapL: 'Executive Advisory & Capability Architecture',
+        pracKicker: 'Areas of Practice',
+        pracTitle: 'Six ways we build <em>lasting</em> capability.',
+        pracLead: 'Select a practice below to inspect how EKSELENSI structures formats, deliverables, and executive reinforcement from targeted workshops to multi-month corporate academies.',
+        p1: 'Capability Academies',
+        p2: 'Applied Leadership Sprints',
+        p3: 'Commercial & Sales Mastery',
+        p4: 'Executive Coaching',
+        p5: 'Team Alignment Labs',
+        p6: 'Strategic Advisory & Keynotes',
+        pExplore: 'Inspect',
+        metaDur: 'Typical Horizon',
+        metaOut: 'Primary Artifact',
+        compTitle: '2026–2027 Curriculum Compendium',
+        catLead: 'Leadership',
+        catSales: 'Sales',
+        catThink: 'Productivity',
+        catCx: 'Service & CX',
+        catComm: 'Communication',
+        catAi: 'AI & Learning',
+        jourKicker: 'EKSELENSI Performance Journey',
+        jourTitle: 'Managers <em>learn first.</em>',
+        jourLead: 'When leaders test the exact business simulations and coaching checklists ahead of their team, classroom insights turn into Monday-morning operating rhythm.',
+        jourCta: 'Test the 10% Discount Case',
+        j1T: 'Diagnose',
+        j1D: 'Audit real proposals, leadership escalations, and stakeholder expectations before designing a single slide.',
+        j1O: 'Deliverable: Baseline & Capability Needs Brief',
+        j2T: 'Design',
+        j2D: 'Co-author role-specific workplace scenarios and clear observable behaviour standards with internal sponsors.',
+        j2O: 'Deliverable: Role-Specific Learning Architecture',
+        j3T: 'Practise',
+        j3D: 'Rehearse high-stakes negotiations, delegation talks, and cross-functional handovers with candid facilitator feedback.',
+        j3O: 'Deliverable: Live Simulation & Feedback Dossier',
+        j4T: 'Apply',
+        j4D: 'Deploy concise Monday-ready field tools into live client meetings, reinforced by structured manager coaching.',
+        j4O: 'Deliverable: Field Assignments & Coaching Guide',
+        j5T: 'Review',
+        j5D: 'Measure follow-up proposals and leadership behaviours against the original baseline to lock in reinforcement.',
+        j5O: 'Deliverable: Executive Progress Review',
+        pedKicker: 'Institutional Pedigree',
+        pedTitle: 'Boardroom rigour meets <em>Olympic composure.</em>',
+        facTitle: 'An institutional faculty forged in real P&L leadership.',
+        facDesc: 'Founded as a dedicated corporate capability firm, EKSELENSI combines former banking and automotive directors with accredited facilitators delivering bilingually across Indonesia, Malaysia, Singapore, Thailand, and Vietnam.',
+        facRole: 'Managing Partner & Principal Facilitator · EKSELENSI',
+        accBooks: '4 Published Books',
+        olyKicker: 'High-Pressure Mental Readiness',
+        olyTitle: 'Trusted by Indonesia’s Rio 2016 Olympic Gold Medallists',
+        olyDesc: 'Supported the mental resilience of Tontowi Ahmad & Liliyana Natsir through their All England hat-trick (2012–2014), Rio 2016 Olympic Gold Medal, and 2017 World Championship.',
+        inqKicker: 'Private Mandate',
+        inqTitle: 'Bring one real <em>commercial challenge.</em>',
+        inqLead: 'Share the decision bottleneck, sales margin tension, or leadership transition facing your organisation. We will outline what should be trained, how managers reinforce it, and how progress is evaluated.',
+        inqWaDirect: 'Direct WhatsApp Concierge',
+        f1: '01 · Primary Business Mandate',
+        o1: 'Leadership autonomy & executive ownership',
+        o2: 'Protecting sales margin & enterprise conversion',
+        o3: 'Cross-functional alignment & execution discipline',
+        o4: 'Executive coaching or multi-month academy',
+        f2: '02 · Audience & Scale',
+        f3: '03 · Desired Workplace Shift',
+        fSend: 'Dispatch via WhatsApp',
+        fCopy: 'Copy Dossier',
+        ftNav: 'Navigation',
+        ftEd: 'Editions',
+        ftStd: 'Standard Executive Demo',
+        ftCon: 'Direct Desk',
+        backStd: '← Return to Standard Edition',
+        simKicker: 'Executive Case Salon',
+        simTitle: 'How would your team respond?',
+        simLabel: 'Live Commercial Tension',
+        simPrompt: '“Your proposal is strong, but your competitor is 10% cheaper. Match it and we sign today.”',
+        simA: 'A. Match the 10% discount immediately so the quarterly target is secured.',
+        simB: 'B. Quantify the operational risk of switching, isolate which deliverables matter most, and offer structured value trade-offs.',
+        simC: 'C. Escalate the pricing exception straight to the sales director for approval.',
+        simFb: [
+          { type: 'warn', text: 'Immediate margin erosion. Unconditional discounting trains enterprise buyers to push harder at every renewal cycle.' },
+          { type: 'good', text: 'Executive standard. Anchoring the conversation to downtime cost, implementation risk, and scope trade-offs defends both margin and trust.' },
+          { type: 'warn', text: 'Decision bottleneck. Routine escalations slow deal velocity and weaken the account lead’s credibility at the table.' }
+        ]
+      },
+      id: {
+        editionTag: 'Private Advisory',
+        navPhil: 'Filosofi',
+        navPrac: 'Praktik',
+        navJour: 'Metodologi',
+        navPed: 'Rekam Jejak',
+        navInq: 'Konsultasi Privat',
+        heroKicker: 'Jakarta · Singapura · ASEAN — Sejak 2014',
+        heroL1: 'Ketika kepemimpinan',
+        heroL2: '<em>melampaui</em> ruang kelas.',
+        heroLead: 'Pengembangan kapabilitas eksekutif, penguasaan penjualan, dan coaching kepemimpinan yang dirancang dari kasus nyata bisnis Anda — diperkuat oleh manajer jauh setelah sesi selesai.',
+        heroCta1: 'Jelajahi Praktik',
+        heroCta2: 'Uji Simulasi Kasus',
+        st1: 'Klien korporat<br/>di Indonesia &amp; ASEAN',
+        st2: 'Eksekutif &amp; pemimpin<br/>dilatih sejak 2014',
+        st3: 'Program kapabilitas<br/>khusus per tahun',
+        scrollTxt: 'Gulir',
+        rosterLabel: 'Mandat Institusional Terpilih',
+        rosterNote: '11 sektor inti — Perbankan, Energi, Otomotif, Telekomunikasi, Kesehatan & Pemerintahan',
+        manKicker: 'Filosofi EKSELENSI',
+        manTitle: 'Inspirasi memudar di hari Selasa. <em>Arsitektur perilaku</em> bertahan.',
+        manBody: 'Perusahaan jarang kekurangan slide presentasi. Kinerja tersendat karena keputusan menunggu atasan, tim penjualan terlalu cepat memberi diskon, dan serah-terima lintas divisi patah di bawah tekanan. EKSELENSI bermitra langsung dengan sponsor bisnis untuk mengubah hambatan nyata menjadi kebiasaan kerja terukur.',
+        pil1T: 'Desain Berbasis Sponsor',
+        pil1D: 'Manajer lini menguji simulasi kasus dan panduan coaching lebih dulu sebelum tim masuk ruangan.',
+        pil2T: 'Kasus Komersial Nyata',
+        pil2D: 'Dibangun dari proposal aktual, negosiasi harga, dan eskalasi kepemimpinan di perusahaan Anda.',
+        salonCapL: 'Konsultasi Eksekutif & Arsitektur Kapabilitas',
+        pracKicker: 'Bidang Praktik',
+        pracTitle: 'Enam format membangun kapabilitas <em>berkelanjutan.</em>',
+        pracLead: 'Pilih praktik di bawah untuk melihat bagaimana EKSELENSI merancang format, artefak kerja, dan penguatan eksekutif dari lokakarya terarah hingga akademi korporat.',
+        p1: 'Akademi Kapabilitas',
+        p2: 'Sprint Kepemimpinan Terapan',
+        p3: 'Penguasaan Komersial & Penjualan',
+        p4: 'Executive Coaching',
+        p5: 'Laboratorium Penyelarasan Tim',
+        p6: 'Penasihat Strategis & Keynote',
+        pExplore: 'Lihat',
+        metaDur: 'Rentang Waktu',
+        metaOut: 'Artefak Utama',
+        compTitle: 'Kurikulum Prioritas 2026–2027',
+        catLead: 'Kepemimpinan',
+        catSales: 'Penjualan',
+        catThink: 'Produktivitas',
+        catCx: 'Layanan & CX',
+        catComm: 'Komunikasi',
+        catAi: 'AI & Pembelajaran',
+        jourKicker: 'EKSELENSI Performance Journey',
+        jourTitle: 'Manajer <em>belajar lebih dulu.</em>',
+        jourLead: 'Saat pemimpin menguji langsung simulasi kasus dan panduan coaching sebelum timnya mengikuti pelatihan, wawasan kelas berubah menjadi ritme kerja hari Senin.',
+        jourCta: 'Uji Kasus Diskon 10%',
+        j1T: 'Diagnosis',
+        j1D: 'Meninjau proposal aktual, hambatan keputusan, dan ekspektasi sponsor sebelum menyusun satu slide pun.',
+        j1O: 'Artefak: Ringkasan Kondisi Awal & Kebutuhan',
+        j2T: 'Desain',
+        j2D: 'Menyusun skenario kerja spesifik peran serta standar perilaku terukur bersama pimpinan internal.',
+        j2O: 'Artefak: Arsitektur Pembelajaran per Peran',
+        j3T: 'Latihan',
+        j3D: 'Melatih negosiasi krusial, delegasi, dan kolaborasi lintas unit dengan umpan balik langsung fasilitator.',
+        j3O: 'Artefak: Dossier Simulasi & Umpan Balik',
+        j4T: 'Penerapan',
+        j4D: 'Membawa alat kerja ringkas ke rapat klien dan operasional harian, didampingi coaching manajer.',
+        j4O: 'Artefak: Tugas Lapangan & Panduan Coaching',
+        j5T: 'Evaluasi',
+        j5D: 'Membandingkan kemajuan proposal dan kebiasaan kerja terhadap kondisi awal untuk menentukan tindak lanjut.',
+        j5O: 'Artefak: Tinjauan Kemajuan Eksekutif',
+        pedKicker: 'Rekam Jejak Institusional',
+        pedTitle: 'Ketajaman direksi berpadu <em>ketenangan Olimpiade.</em>',
+        facTitle: 'Tim fasilitator institusional yang ditempa di kepemimpinan P&L nyata.',
+        facDesc: 'Dibangun sebagai firma pengembangan kapabilitas korporat, EKSELENSI memadukan mantan direktur perbankan dan otomotif bersama fasilitator terakreditasi dalam bahasa Inggris dan Indonesia lintas Indonesia, Malaysia, Singapura, Thailand, dan Vietnam.',
+        facRole: 'Managing Partner & Fasilitator Utama · EKSELENSI',
+        accBooks: '4 Buku Diterbitkan',
+        olyKicker: 'Kesiapan Mental Tekanan Tinggi',
+        olyTitle: 'Dipercaya Peraih Emas Olimpiade Rio 2016 Indonesia',
+        olyDesc: 'Mendampingi kesiapan mental Tontowi Ahmad & Liliyana Natsir menembus hat-trick All England (2012–2014), Emas Olimpiade Rio 2016, hingga Juara Dunia 2017.',
+        inqKicker: 'Mandat Privat',
+        inqTitle: 'Bawa satu <em>tantangan bisnis nyata.</em>',
+        inqLead: 'Bagikan hambatan keputusan, tekanan margin penjualan, atau transisi kepemimpinan di tim Anda. Kami bantu petakan materi pelatihan, peran manajer, dan ukuran keberhasilannya.',
+        inqWaDirect: 'WhatsApp Concierge Langsung',
+        f1: '01 · Prioritas Mandat Bisnis',
+        o1: 'Otonomi kepemimpinan & kecepatan keputusan',
+        o2: 'Menjaga margin penjualan & konversi korporat',
+        o3: 'Penyelarasan lintas divisi & disiplin eksekusi',
+        o4: 'Executive coaching atau akademi multi-bulan',
+        f2: '02 · Profil & Skala Peserta',
+        f3: '03 · Perubahan Kerja yang Diharapkan',
+        fSend: 'Kirim via WhatsApp',
+        fCopy: 'Salin Dossier',
+        ftNav: 'Navigasi',
+        ftEd: 'Edisi',
+        ftStd: 'Demo Eksekutif Standar',
+        ftCon: 'Kontak Langsung',
+        backStd: '← Kembali ke Edisi Standar',
+        simKicker: 'Salon Kasus Eksekutif',
+        simTitle: 'Bagaimana tim Anda merespons?',
+        simLabel: 'Situasi Komersial Nyata',
+        simPrompt: '“Proposal Anda bagus, tapi kompetitor 10% lebih murah. Samakan harganya, hari ini kita tanda tangan.”',
+        simA: 'A. Langsung samakan diskon 10% supaya target kuartal segera aman.',
+        simB: 'B. Kuantifikasi risiko operasional bila berpindah vendor, pisahkan ruang lingkup prioritas, lalu ajukan pertukaran nilai terstruktur.',
+        simC: 'C. Langsung eskalasikan permintaan pengecualian harga ke direktur penjualan.',
+        simFb: [
+          { type: 'warn', text: 'Erosi margin seketika. Diskon tanpa pertukaran nilai melatih klien korporat untuk selalu menekan harga di setiap perpanjangan.' },
+          { type: 'good', text: 'Standar eksekutif. Mengalihkan diskusi ke biaya risiko implementasi dan pertukaran ruang lingkup melindungi margin sekaligus kredibilitas.' },
+          { type: 'warn', text: 'Hambatan keputusan. Eskalasi rutin memperlambat penutupan kontrak dan melemahkan wibawa pemimpin akun di meja negosiasi.' }
+        ]
+      }
+    };
+
+    const PRACTICES = {
+      academy: {
+        img: '../assets/hero-keynote.jpg',
+        badge: { en: 'MULTI-MONTH ARCHITECTURE', id: 'ARSITEKTUR MULTI-BULAN' },
+        kicker: { en: 'PRACTICE 01 · ENTERPRISE', id: 'PRAKTIK 01 · KORPORAT' },
+        title: { en: 'Capability Academies', id: 'Akademi Kapabilitas' },
+        desc: {
+          en: 'Multi-month leadership and sales transformation aligned directly to commercial KPIs, workplace action projects, and executive sponsor review gates.',
+          id: 'Transformasi kepemimpinan dan penjualan multi-bulan yang selaras langsung dengan KPI bisnis, proyek lapangan, dan tinjauan sponsor eksekutif.'
+        },
+        horizon: { en: '3 – 9 Months', id: '3 – 9 Bulan' },
+        artifact: { en: 'Sponsor KPI & Coaching Playbook', id: 'KPI Sponsor & Playbook Coaching' }
+      },
+      leadership: {
+        img: '../assets/tab-leadership.jpg',
+        badge: { en: 'HIGH-INTENSITY SPRINT', id: 'SPRINT INTENSIF' },
+        kicker: { en: 'PRACTICE 02 · LEADERSHIP', id: 'PRAKTIK 02 · KEPEMIMPINAN' },
+        title: { en: 'Applied Leadership Sprints', id: 'Sprint Kepemimpinan Terapan' },
+        desc: {
+          en: 'Targeted 1–2 day workshops addressing delegation clarity, difficult performance conversations, and decision autonomy using real internal cases.',
+          id: 'Lokakarya terarah 1–2 hari untuk memperjelas delegasi, percakapan kinerja sulit, dan kemandirian keputusan berbasis kasus internal nyata.'
+        },
+        horizon: { en: '1 – 2 Days + Follow-up', id: '1 – 2 Hari + Tindak Lanjut' },
+        artifact: { en: 'Delegation Matrix & 1-on-1 Guide', id: 'Matriks Delegasi & Panduan 1-on-1' }
+      },
+      sales: {
+        img: '../assets/tab-sales.jpg',
+        badge: { en: 'COMMERCIAL IMPACT', id: 'DAMPAK KOMERSIAL' },
+        kicker: { en: 'PRACTICE 03 · REVENUE', id: 'PRAKTIK 03 · PENJUALAN' },
+        title: { en: 'Commercial & Sales Mastery', id: 'Penguasaan Komersial & Penjualan' },
+        desc: {
+          en: 'Equips B2B account executives and sales managers to quantify business value, protect pricing integrity, and navigate multi-stakeholder enterprise deals.',
+          id: 'Membekali tim penjualan B2B dan manajer akun untuk menguantifikasi nilai bisnis, menjaga margin harga, dan menavigasi kesepakatan multi-pemangku kepentingan.'
+        },
+        horizon: { en: '2 Days – 4 Months', id: '2 Hari – 4 Bulan' },
+        artifact: { en: 'Value Negotiation & Discovery Card', id: 'Kartu Negosiasi Nilai & Discovery' }
+      },
+      coaching: {
+        img: '../assets/luxury-salon.jpg',
+        badge: { en: 'CONFIDENTIAL 1-ON-1', id: 'PRIVAT 1-ON-1' },
+        kicker: { en: 'PRACTICE 04 · C-SUITE & VP', id: 'PRAKTIK 04 · DIREKSI & VP' },
+        title: { en: 'Executive Coaching', id: 'Executive Coaching' },
+        desc: {
+          en: 'Private 1-on-1 and peer-group executive coaching for directors, newly promoted heads, and commercial leaders with measurable accountability logs.',
+          id: 'Coaching privat 1-on-1 maupun kelompok kecil bagi direktur, kepala divisi baru, dan pemimpin komersial dengan catatan akuntabilitas terukur.'
+        },
+        horizon: { en: '3 – 6 Months (Bi-weekly)', id: '3 – 6 Bulan (Dwimingguan)' },
+        artifact: { en: 'Executive Leadership Charter', id: 'Piagam Kepemimpinan Eksekutif' }
+      },
+      alignment: {
+        img: '../assets/tab-execution.jpg',
+        badge: { en: 'CROSS-FUNCTIONAL', id: 'LINTAS FUNGSI' },
+        kicker: { en: 'PRACTICE 05 · EXECUTION', id: 'PRAKTIK 05 · EKSEKUSI' },
+        title: { en: 'Team Alignment Labs', id: 'Laboratorium Penyelarasan Tim' },
+        desc: {
+          en: 'Experiential facilitation that surfaces hidden friction between sales, operations, and support — ending with binding handover protocols.',
+          id: 'Fasilitasi eksperiensial yang mengurai friksi tersembunyi antara penjualan, operasional, dan pendukung — ditutup dengan protokol serah-terima yang jelas.'
+        },
+        horizon: { en: '1 – 2 Days Retreat', id: '1 – 2 Hari Retreat' },
+        artifact: { en: 'Cross-Team Ownership Charter', id: 'Piagam Kepemilikan Lintas Tim' }
+      },
+      keynote: {
+        img: '../assets/luxury-hero.jpg',
+        badge: { en: 'BOARDROOM & TOWNHALL', id: 'DIREKSI & TOWNHALL' },
+        kicker: { en: 'PRACTICE 06 · ADVISORY', id: 'PRAKTIK 06 · PENASIHAT' },
+        title: { en: 'Strategic Advisory & Keynotes', id: 'Penasihat Strategis & Keynote' },
+        desc: {
+          en: 'Annual curriculum architecture with HR & L&D leadership, paired with high-impact townhall keynotes that align hundreds of leaders around strategic execution.',
+          id: 'Arsitektur kurikulum tahunan bersama pimpinan HR & L&D, dipadukan keynote townhall berdaya dorong tinggi untuk menyatukan ratusan pemimpin.'
+        },
+        horizon: { en: 'Single Keynote / Annual Retainer', id: 'Keynote / Retainer Tahunan' },
+        artifact: { en: 'Annual Capability Roadmap', id: 'Peta Jalan Kapabilitas Tahunan' }
+      }
+    };
+
+    const COMPENDIUM = {
+      lead: [
+        { tag: 'Leadership 01', en: 'Strategic Leadership & Executive Decision-Making', id: 'Kepemimpinan Strategis & Pengambilan Keputusan Eksekutif' },
+        { tag: 'Leadership 02', en: 'Manager as Coach: Accountability Without Micromanaging', id: 'Manajer sebagai Coach: Akuntabilitas Tanpa Mikromanajemen' },
+        { tag: 'Leadership 03', en: 'Leading Through Change & Operational Uncertainty', id: 'Memimpin di Tengah Perubahan & Ketidakpastian Operasional' }
+      ],
+      sales: [
+        { tag: 'Sales 01', en: 'Value-Based B2B Consultative Selling', id: 'Penjualan Konsultatif B2B Berbasis Nilai' },
+        { tag: 'Sales 02', en: 'Margin-Protecting Strategic Negotiation', id: 'Negosiasi Strategis Pelindung Margin' },
+        { tag: 'Sales 03', en: 'Key Account Growth & Pipeline Discipline', id: 'Pertumbuhan Key Account & Disiplin Pipeline' }
+      ],
+      think: [
+        { tag: 'Productivity 01', en: 'Structured Problem Solving & Root-Cause Analysis', id: 'Pemecahan Masalah Terstruktur & Analisis Akar Masalah' },
+        { tag: 'Productivity 02', en: 'Priority Mastery & High-Leverage Execution', id: 'Penguasaan Prioritas & Eksekusi Berdampak Tinggi' },
+        { tag: 'Productivity 03', en: 'Analytical Thinking for Operational Excellence', id: 'Berpikir Analitis untuk Keunggulan Operasional' }
+      ],
+      cx: [
+        { tag: 'Service 01', en: 'High-Trust Executive Service Architecture', id: 'Arsitektur Layanan Eksekutif Berkepercayaan Tinggi' },
+        { tag: 'Service 02', en: 'De-Escalating Complex Client Complaints', id: 'Penanganan Keluhan Klien Kompleks secara Elegan' },
+        { tag: 'Service 03', en: 'Turning Service Moments into Long-Term Retention', id: 'Mengubah Momen Layanan Menjadi Retensi Jangka Panjang' }
+      ],
+      comm: [
+        { tag: 'Communication 01', en: 'Executive Storytelling & Boardroom Presentation', id: 'Storytelling Eksekutif & Presentasi Ruang Direksi' },
+        { tag: 'Communication 02', en: 'Influencing Across Silos Without Direct Authority', id: 'Mempengaruhi Lintas Divisi Tanpa Otoritas Langsung' },
+        { tag: 'Communication 03', en: 'Candid Feedback & High-Stakes Conversations', id: 'Umpan Balik Tegas & Percakapan Berisiko Tinggi' }
+      ],
+      ai: [
+        { tag: 'AI & Learning 01', en: 'Practical AI Workflows for Managers & Analysts', id: 'Alur Kerja AI Praktis untuk Manajer & Analis' },
+        { tag: 'AI & Learning 02', en: 'Train-the-Trainer: Internal Corporate Academy Design', id: 'Train-the-Trainer: Desain Akademi Internal Korporat' },
+        { tag: 'AI & Learning 03', en: 'Digital Facilitation & Hybrid Team Engagement', id: 'Fasilitasi Digital & Keterlibatan Tim Hibrida' }
+      ]
+    };
+
+    let lang = 'en';
+    let currentPractice = 'academy';
+    let currentCat = 'lead';
+
+    function renderPractice(key) {
+      currentPractice = key;
+      const p = PRACTICES[key];
+      const media = document.getElementById('dossier-media');
+      media.classList.add('swapping');
+      setTimeout(() => {
+        document.getElementById('dossier-img').src = p.img;
+        document.getElementById('dossier-img').alt = p.title[lang];
+        document.getElementById('dossier-badge').textContent = p.badge[lang];
+        document.getElementById('dossier-kicker').textContent = p.kicker[lang];
+        document.getElementById('dossier-title').textContent = p.title[lang];
+        document.getElementById('dossier-desc').textContent = p.desc[lang];
+        document.getElementById('dossier-horizon').textContent = p.horizon[lang];
+        document.getElementById('dossier-artifact').textContent = p.artifact[lang];
+        media.classList.remove('swapping');
+      }, 140);
+    }
+
+    function renderCompendium(cat) {
+      currentCat = cat;
+      const grid = document.getElementById('comp-grid');
+      grid.innerHTML = COMPENDIUM[cat].map(item => `
+        <div class="comp-item">
+          <small>${item.tag}</small>
+          <strong>${item[lang]}</strong>
+        </div>
+      `).join('');
+    }
+
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = next;
+      const d = DICT[next];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (d[key] !== undefined) el.innerHTML = d[key];
+      });
+      document.getElementById('btn-en').classList.toggle('active', next === 'en');
+      document.getElementById('btn-id').classList.toggle('active', next === 'id');
+      document.getElementById('btn-en').setAttribute('aria-pressed', next === 'en');
+      document.getElementById('btn-id').setAttribute('aria-pressed', next === 'id');
+
+      // Update thousand separator on 40,000 / 40.000
+      document.querySelectorAll('.count-num[data-format="thousands"]').forEach(el => {
+        el.textContent = next === 'id' ? '40.000' : '40,000';
+      });
+
+      renderPractice(currentPractice);
+      renderCompendium(currentCat);
+      document.getElementById('sim-note').classList.remove('show');
+      document.querySelectorAll('.sim-choice').forEach(b => b.classList.remove('selected'));
+    }
+
+    document.getElementById('btn-en').addEventListener('click', () => applyLang('en'));
+    document.getElementById('btn-id').addEventListener('click', () => applyLang('id'));
+
+    // Practice directory interaction (hover on desktop + click)
+    document.querySelectorAll('.practice-row').forEach(btn => {
+      const activate = () => {
+        if (btn.dataset.key === currentPractice) return;
+        document.querySelectorAll('.practice-row').forEach(r => {
+          r.classList.remove('active');
+          r.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderPractice(btn.dataset.key);
+      };
+      btn.addEventListener('click', activate);
+      btn.addEventListener('mouseenter', () => {
+        if (window.matchMedia('(hover: hover)').matches) activate();
+      });
+    });
+
+    // Compendium tabs
+    document.querySelectorAll('.c-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.c-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        renderCompendium(pill.dataset.cat);
+      });
+    });
+
+    // Mobile drawer
+    const drawer = document.getElementById('mobile-drawer');
+    const openDrawerBtn = document.getElementById('open-drawer');
+    function setDrawer(open) {
+      drawer.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      openDrawerBtn.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    openDrawerBtn.addEventListener('click', () => setDrawer(true));
+    document.getElementById('close-drawer').addEventListener('click', () => setDrawer(false));
+    document.querySelectorAll('.drawer-link').forEach(a => a.addEventListener('click', () => setDrawer(false)));
+
+    // Simulation Modal
+    const simModal = document.getElementById('sim-modal');
+    function openSim() {
+      simModal.classList.add('open');
+      simModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSim() {
+      simModal.classList.remove('open');
+      simModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('open-sim-hero').addEventListener('click', openSim);
+    document.getElementById('open-sim-journey').addEventListener('click', openSim);
+    document.getElementById('close-sim').addEventListener('click', closeSim);
+    simModal.addEventListener('click', e => { if (e.target === simModal) closeSim(); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSim(); setDrawer(false); } });
+
+    document.querySelectorAll('.sim-choice').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sim-choice').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        const fb = DICT[lang].simFb[Number(btn.dataset.idx)];
+        const note = document.getElementById('sim-note');
+        note.className = `sim-note show ${fb.type}`;
+        note.textContent = fb.text;
+      });
+    });
+
+    // Private Mandate Form
+    function buildBriefText() {
+      const goal = document.getElementById('m-goal').value;
+      const team = document.getElementById('m-team').value.trim() || (lang === 'id' ? 'Tim pimpinan / penjualan' : 'Leadership / sales team');
+      const shift = document.getElementById('m-shift').value.trim() || (lang === 'id' ? 'Peningkatan eksekusi lapangan' : 'Stronger field execution');
+      return lang === 'id'
+        ? `Halo EKSELENSI, kami ingin mendiskusikan mandat pelatihan:\n1. Prioritas: ${goal}\n2. Peserta: ${team}\n3. Perubahan yang diharapkan: ${shift}`
+        : `Hello EKSELENSI, we would like to discuss a capability mandate:\n1. Priority: ${goal}\n2. Audience: ${team}\n3. Desired workplace shift: ${shift}`;
+    }
+
+    document.getElementById('mandate-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const url = `https://wa.me/6281310092248?text=${encodeURIComponent(buildBriefText())}`;
+      document.getElementById('mandate-status').textContent = lang === 'id' ? 'Membuka WhatsApp Concierge...' : 'Opening WhatsApp Concierge...';
+      window.open(url, '_blank', 'noopener');
+    });
+
+    document.getElementById('copy-brief').addEventListener('click', async () => {
+      const status = document.getElementById('mandate-status');
+      try {
+        await navigator.clipboard.writeText(buildBriefText());
+        status.textContent = lang === 'id' ? 'Dossier brief berhasil disalin.' : 'Brief dossier copied to clipboard.';
+      } catch {
+        status.textContent = lang === 'id' ? 'Siap dikirim via WhatsApp.' : 'Ready to dispatch via WhatsApp.';
+      }
+    });
+
+    // Scroll choreography: header state, top hairline, hero parallax, 5-stage spine progress
+    const header = document.getElementById('site-header');
+    const hairline = document.getElementById('scroll-hairline');
+    const heroBgImg = document.querySelector('#hero-backdrop img');
+    const spineWrap = document.getElementById('spine-wrap');
+    const spineFill = document.getElementById('spine-fill');
+    const stageRows = Array.from(document.querySelectorAll('.stage-row'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function onScroll() {
+      const y = window.scrollY;
+      header.classList.toggle('scrolled', y > 36);
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      hairline.style.transform = `scaleX(${Math.min(1, y / maxScroll)})`;
+
+      if (!reducedMotion && heroBgImg && y < window.innerHeight * 1.1) {
+        heroBgImg.style.animation = 'none';
+        heroBgImg.style.transform = `scale(${1.06 + y * 0.00012}) translate3d(0, ${y * 0.16}px, 0)`;
+      }
+
+      // Live 5-stage vertical champagne progress spine
+      if (spineWrap && spineFill) {
+        const rect = spineWrap.getBoundingClientRect();
+        const triggerY = window.innerHeight * 0.56;
+        const progress = Math.max(0, Math.min(1, (triggerY - rect.top) / Math.max(1, rect.height - 60)));
+        spineFill.style.height = `${progress * 100}%`;
+
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        stageRows.forEach((row, i) => {
+          const r = row.getBoundingClientRect();
+          const dist = Math.abs(r.top + r.height * 0.35 - triggerY);
+          if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+        });
+        stageRows.forEach((row, i) => row.classList.toggle('active-stage', i === bestIdx));
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // IntersectionObserver for editorial reveals + curtain unveils + stat count-up
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal, .curtain-frame').forEach(el => observer.observe(el));
+
+    // Smooth stat counter
+    if (!reducedMotion) {
+      document.querySelectorAll('.count-num').forEach(el => {
+        const target = Number(el.dataset.target);
+        const fmt = el.dataset.format;
+        const start = performance.now();
+        const dur = 1350;
+        function tick(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = Math.round(target * eased);
+          el.textContent = fmt === 'thousands'
+            ? val.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US')
+            : String(val);
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    // Spotlight cursor tracking on Pedigree cards
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+
+    // Custom tactile champagne cursor & magnetic buttons (desktop fine pointer only)
+    if (!reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const cursor = document.getElementById('luxe-cursor');
+      const cursorLabel = document.getElementById('cursor-label');
+      let cx = -100, cy = -100, tx = -100, ty = -100;
+
+      window.addEventListener('pointermove', e => {
+        tx = e.clientX;
+        ty = e.clientY;
+        cursor.classList.add('active');
+      });
+
+      document.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+
+      function animateCursor() {
+        cx += (tx - cx) * 0.15;
+        cy += (ty - cy) * 0.15;
+        const w = cursor.offsetWidth / 2;
+        cursor.style.transform = `translate3d(${cx - w}px, ${cy - w}px, 0)`;
+        requestAnimationFrame(animateCursor);
+      }
+      requestAnimationFrame(animateCursor);
+
+      document.querySelectorAll('[data-cursor]').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursorLabel.textContent = el.dataset.cursor;
+          cursor.classList.add('labeled');
+        });
+        el.addEventListener('mouseleave', () => cursor.classList.remove('labeled'));
+      });
+
+      document.querySelectorAll('a:not([data-cursor]), button:not([data-cursor])').forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('soft-hover'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('soft-hover'));
+      });
+
+      // Magnetic pull on primary buttons
+      document.querySelectorAll('.magnetic').forEach(btn => {
+        btn.addEventListener('pointermove', e => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.14;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+          btn.style.transform = `translate3d(${Math.max(-7, Math.min(7, dx))}px, ${Math.max(-5, Math.min(5, dy))}px, 0)`;
+        });
+        btn.addEventListener('pointerleave', () => {
+          btn.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+    }
+
+    // Initial render
+    renderCompendium('lead');
+  </script>
+</body>
+</html>
