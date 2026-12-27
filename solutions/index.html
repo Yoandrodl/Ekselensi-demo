@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Solutions — EKSELENSI Training &amp; Consulting Indonesia</title>
+  <meta name="description" content="Leadership, sales performance, and cross-functional team execution solutions grounded in real business cases and workplace coaching." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071B30'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F25B24' font-family='Arial,sans-serif' font-weight='800' font-size='38'%3Ee%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <style>
+    .track-tabs-wrap {
+      position: relative;
+      border-bottom: 1px solid var(--hairline);
+      margin-top: 32px;
+      margin-bottom: 36px;
+    }
+    .track-tabs {
+      display: flex;
+      gap: 28px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .track-tabs::-webkit-scrollbar { display: none; }
+    .track-tab {
+      background: transparent;
+      border: 0;
+      padding: 14px 2px 16px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color 200ms ease;
+    }
+    .track-tab:hover { color: var(--navy); }
+    .track-tab.active { color: var(--navy); }
+    .track-indicator {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 3px;
+      background: var(--orange);
+      border-radius: 3px 3px 0 0;
+      transition: transform 340ms var(--ease-expo), width 340ms var(--ease-expo);
+    }
+
+    .track-stage {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(28px, 4.5vw, 56px);
+      align-items: center;
+      transition: opacity 220ms ease, transform 240ms var(--ease-expo);
+    }
+    .track-stage.switching { opacity: 0.25; transform: translateY(8px); }
+
+    .track-photo {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10.8;
+      background: var(--navy);
+      box-shadow: 0 24px 52px rgba(7, 27, 48, 0.14);
+    }
+    .track-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 600ms var(--ease-expo);
+    }
+    .track-photo:hover img { transform: scale(1.04); }
+    .track-caption {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(7, 27, 48, 0.78);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .track-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .track-copy h3 {
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      line-height: 1.18;
+      letter-spacing: -0.024em;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .track-copy > p {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .detail-grid {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .detail-box {
+      padding: 15px 18px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--orange);
+    }
+    .detail-box.blue { border-left-color: var(--blue); }
+    .detail-box small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .detail-box span { font-size: 0.92rem; color: var(--muted); }
+
+    /* Embedded Live Decision Simulator */
+    .sim-embed-grid {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: clamp(28px, 5vw, 60px);
+      align-items: start;
+    }
+    .sim-embed-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 22px 48px rgba(7, 27, 48, 0.06);
+    }
+    .sim-disclaimer {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* 3-Track Quick Overview Matrix */
+    .overview-cards {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .ov-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+    .ov-card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 8px; }
+    .ov-card p { font-size: 0.94rem; color: var(--muted); margin-bottom: 16px; line-height: 1.62; }
+    .ov-meta {
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.84rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    @media (max-width: 960px) {
+      .track-stage, .sim-embed-grid { grid-template-columns: 1fr; }
+      .overview-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand-link" aria-label="EKSELENSI Home">
+        <img src="../assets/logo-ekselensi-hd.png" alt="EKSELENSI — unleash the excellence within you" class="brand-logo" />
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-desktop">
+          <li><a href="./" class="active" data-i18n="navSol">Solutions</a></li>
+          <li><a href="../services/" data-i18n="navSvc">Services</a></li>
+          <li><a href="../approach/" data-i18n="navApp">Approach</a></li>
+          <li><a href="../experience/" data-i18n="navExp">Experience</a></li>
+          <li><a href="../insights/" data-i18n="navIns">Insights</a></li>
+          <li><a href="../about/" data-i18n="navAbout">About</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btn-id" aria-pressed="false">ID</button>
+          <span class="lang-sep" aria-hidden="true"></span>
+          <button type="button" class="lang-btn active" id="btn-en" aria-pressed="true">EN</button>
+        </div>
+        <a href="../contact/" class="btn btn-primary header-cta" data-i18n="navContact">Contact Us</a>
+        <button type="button" class="menu-btn" id="open-drawer" aria-label="Open menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div>
+      <div class="drawer-top">
+        <img src="../assets/logo-ekselensi-hd.png" alt="EKSELENSI" style="height:34px; width:auto;" />
+        <button type="button" class="drawer-close" id="close-drawer" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="./" class="drawer-link active"><span data-i18n="navSol">Solutions</span><span>&#8594;</span></a></li>
+        <li><a href="../services/" class="drawer-link"><span data-i18n="navSvc">Services</span><span>&#8594;</span></a></li>
+        <li><a href="../approach/" class="drawer-link"><span data-i18n="navApp">Approach</span><span>&#8594;</span></a></li>
+        <li><a href="../experience/" class="drawer-link"><span data-i18n="navExp">Experience</span><span>&#8594;</span></a></li>
+        <li><a href="../insights/" class="drawer-link"><span data-i18n="navIns">Insights</span><span>&#8594;</span></a></li>
+        <li><a href="../about/" class="drawer-link"><span data-i18n="navAbout">About</span><span>&#8594;</span></a></li>
+      </ul>
+    </div>
+    <a href="../contact/" class="btn btn-primary drawer-link" style="width:100%;" data-i18n="navContact">Contact Us</a>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-bg">
+        <img src="../assets/tab-leadership.jpg" alt="EKSELENSI corporate leadership and sales facilitation session" />
+      </div>
+      <div class="container page-hero-inner">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="../" data-i18n="crumbHome">Home</a> / <span data-i18n="navSol">Solutions</span></div>
+          <div class="hero-eyebrow" data-i18n="eyebrow">One situation, one decision</div>
+          <h1 data-i18n-html="heroH1">Start with the <em>decision</em> slowing your team down.</h1>
+          <p class="page-hero-lead" data-i18n="heroLead">
+            We frame every programme in the language of live business tension — showing exactly what participants practise, what job aids they carry back, and what managers observe on Monday.
+          </p>
+          <div class="page-hero-actions">
+            <a href="#embedded-sim" class="btn btn-primary" data-i18n="heroBtn1">Try the 10% discount case</a>
+            <a href="../services/" class="btn btn-ghost-dark" data-i18n="heroBtn2">Compare six services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3-Track Deep Explorer -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow" data-i18n="trkEyebrow">Three Performance Tracks</div>
+          <h2 class="section-title" data-i18n="trkTitle">Choose the bottleneck you recognise most.</h2>
+        </div>
+
+        <div class="track-tabs-wrap reveal reveal-delay-1">
+          <div class="track-tabs" role="tablist">
+            <button type="button" class="track-tab active" data-track="leadership" role="tab" aria-selected="true" data-i18n="tLead">Leadership</button>
+            <button type="button" class="track-tab" data-track="sales" role="tab" aria-selected="false" data-i18n="tSales">Sales &amp; Negotiation</button>
+            <button type="button" class="track-tab" data-track="execution" role="tab" aria-selected="false" data-i18n="tExec">Team Execution</button>
+          </div>
+          <div class="track-indicator" id="track-indicator" aria-hidden="true"></div>
+        </div>
+
+        <div class="track-stage reveal reveal-delay-2" id="track-stage">
+          <div class="track-photo">
+            <img id="tr-img" src="../assets/tab-leadership.jpg" alt="EKSELENSI workshop" />
+            <div class="track-caption" id="tr-caption"></div>
+          </div>
+          <div class="track-copy">
+            <div class="track-kicker" id="tr-kicker"></div>
+            <h3 id="tr-heading"></h3>
+            <p id="tr-desc"></p>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <small data-i18n="lblPractise">In-Room Practice &amp; Workplace Tool</small>
+                <span id="tr-tool"></span>
+              </div>
+              <div class="detail-box blue">
+                <small data-i18n="lblManager">What Line Managers Observe on Monday</small>
+                <span id="tr-mgr"></span>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+              <a href="../contact/?service=academy" id="tr-contact" class="btn btn-primary btn-sm" data-i18n="btnDiscuss">Discuss this pathway</a>
+              <a href="../services/" class="editorial-link" data-i18n="lnkServices">View matching formats &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Live Decision Simulator (No Form Required) -->
+    <section class="section" id="embedded-sim">
+      <div class="container">
+        <div class="sim-embed-grid">
+          <div class="reveal">
+            <div class="eyebrow" data-i18n="simSecEye">Live Interaction Preview</div>
+            <h2 class="section-title" data-i18n-html="simSecTitle">Test a real commercial <em>decision</em> right now.</h2>
+            <p class="section-lead" data-i18n="simSecLead">
+              Instead of passive lectures, EKSELENSI rooms put managers and sales leads inside realistic trade-offs. Select any response on the right to see the immediate coaching lens — no form required.
+            </p>
+            <div style="margin-top:26px;">
+              <a href="../insights/" class="editorial-link" data-i18n="simOpenGuide">Open printable practice guides &rarr;</a>
+            </div>
+          </div>
+
+          <div class="sim-embed-panel reveal reveal-delay-1">
+            <div class="sim-topics" id="inline-sim-tabs">
+              <button type="button" class="sim-topic-btn active" data-isim="sales" data-i18n="simTabSales">Sales &amp; Margin</button>
+              <button type="button" class="sim-topic-btn" data-isim="lead" data-i18n="simTabLead">Leadership</button>
+              <button type="button" class="sim-topic-btn" data-isim="exec" data-i18n="simTabExec">Team Execution</button>
+            </div>
+            <div class="sim-scenario">
+              <div class="sim-scenario-label" id="isim-label"></div>
+              <div class="sim-scenario-text" id="isim-text"></div>
+            </div>
+            <div class="sim-options" id="isim-options"></div>
+            <div class="sim-feedback" id="isim-feedback" aria-live="polite"></div>
+            <p class="sim-disclaimer" data-i18n="simDisc">Note: The 10% figure is an illustrative training simulation scenario, not a claimed client financial outcome.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who Benefits Most (Decision-Maker Perspective from DOCX) -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow" data-i18n="dmEye">Built for Business Sponsors</div>
+          <h2 class="section-title" data-i18n="dmTitle">What each decision-maker can inspect before committing.</h2>
+        </div>
+
+        <div class="overview-cards">
+          <article class="card-clean ov-card reveal">
+            <div class="ov-num">01 &middot; HR &amp; L&amp;D</div>
+            <h3 data-i18n="dm1T">Clear deliverables &amp; follow-through</h3>
+            <p data-i18n="dm1D">Inspect exact participant job aids, manager observation checklists, and post-session progress reviews before budgets lock.</p>
+            <div class="ov-meta"><a href="../services/" class="editorial-link" data-i18n="dm1L">Compare deliverables &rarr;</a></div>
+          </article>
+          <article class="card-clean ov-card reveal reveal-delay-1">
+            <div class="ov-num">02 &middot; SALES DIRECTORS</div>
+            <h3 data-i18n="dm2T">Defending commercial margin</h3>
+            <p data-i18n="dm2D">Rehearse real price-pushback conversations and verify buyer downtime costs before teams step back into key negotiations.</p>
+            <div class="ov-meta"><a href="../approach/" class="editorial-link" data-i18n="dm2L">Follow a full sales case &rarr;</a></div>
+          </article>
+          <article class="card-clean ov-card reveal reveal-delay-2">
+            <div class="ov-num">03 &middot; UNIT HEADS</div>
+            <h3 data-i18n="dm3T">Faster daily decisions &amp; handovers</h3>
+            <p data-i18n="dm3D">Review authority limits, escalation discipline, and cross-unit handover commitments that free directors from routine firefighting.</p>
+            <div class="ov-meta"><a href="../insights/" class="editorial-link" data-i18n="dm3L">Use delegation &amp; handover tools &rarr;</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band-inner reveal">
+        <div>
+          <h2 data-i18n="ctaH">Which decision needs to improve first?</h2>
+          <p data-i18n="ctaP">Share one real workplace situation and we will map the right simulation, manager role, and format.</p>
+        </div>
+        <a href="../contact/" class="btn btn-primary" data-i18n="ctaBtn">Build a 3-question brief</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="../assets/logo-ekselensi-hd.png" alt="EKSELENSI" class="footer-logo" />
+          <p class="footer-addr">EKSELENSI Training &amp; Consulting<br/>Gading Serpong, Tangerang, Indonesia</p>
+        </div>
+        <div class="footer-col">
+          <ul>
+            <li><a href="./" data-i18n="navSol">Solutions</a></li>
+            <li><a href="../services/" data-i18n="navSvc">Services</a></li>
+            <li><a href="../approach/" data-i18n="navApp">Approach</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <ul>
+            <li><a href="../experience/" data-i18n="navExp">Experience</a></li>
+            <li><a href="../insights/" data-i18n="navIns">Insights</a></li>
+            <li><a href="../about/" data-i18n="navAbout">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact-list">
+          <a href="mailto:info@ekselensi.id" class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>info@ekselensi.id</span>
+          </a>
+          <a href="tel:+6281310092248" class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c1.03.36 1.91.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+62 813 1009 2248</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 EKSELENSI Training &amp; Consulting. <span data-i18n="rights">All rights reserved.</span></span>
+        <span data-i18n="demoNote">Demo Preview &mdash; ekselensi.id</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    var TRACKS = {
+      leadership: {
+        img: '../assets/tab-leadership.jpg',
+        svc: 'academy',
+        en: {
+          caption: 'Executive Leadership Facilitation · EKSELENSI',
+          kicker: 'TRACK 01 · DECISION AUTONOMY',
+          heading: 'Every decision still lands on the manager’s desk.',
+          desc: 'Map clear decision limits with supervisors, rehearse high-accountability delegation talks, and train emerging leaders to bring structured recommendations with explicit risk analysis.',
+          tool: 'Delegation authority matrix + 1-on-1 weekly coaching question sheet.',
+          mgr: 'Whether supervisors bring two structured options and clear risk trade-offs instead of raw escalations.'
+        },
+        id: {
+          caption: 'Fasilitasi Kepemimpinan Eksekutif · EKSELENSI',
+          kicker: 'JALUR 01 · OTONOMI KEPUTUSAN',
+          heading: 'Semua keputusan masih menunggu atasan.',
+          desc: 'Petakan batas kewenangan bersama supervisor, latih percakapan delegasi yang tegas, dan biasakan pimpinan lini membawa rekomendasi solusi lengkap beserta penjelasan risikonya.',
+          tool: 'Matriks batas kewenangan delegasi + lembar pertanyaan coaching mingguan.',
+          mgr: 'Apakah supervisor mulai membawa dua opsi solusi beserta risikonya alih-alih sekadar melempar masalah.'
+        }
+      },
+      sales: {
+        img: '../assets/tab-sales.jpg',
+        svc: 'workshop',
+        en: {
+          caption: 'Commercial Negotiation Workshop · EKSELENSI',
+          kicker: 'TRACK 02 · MARGIN & VALUE DEFENCE',
+          heading: 'Too many deals come down to a discount.',
+          desc: 'Train commercial teams to verify what competitor pricing truly covers, quantify operational downtime cost with the buyer, and structure value trade-offs before conceding margin.',
+          tool: 'Pre-negotiation preparation sheet + scope & downtime cost discovery guide.',
+          mgr: 'Whether live customer proposals document verified business impact before any discount is requested.'
+        },
+        id: {
+          caption: 'Lokakarya Negosiasi Komersial · EKSELENSI',
+          kicker: 'JALUR 02 · MENJAGA MARGIN & NILAI',
+          heading: 'Penawaran terlalu cepat berujung pada diskon.',
+          desc: 'Latih tim komersial memperjelas cakupan perbandingan harga kompetitor, menghitung dampak biaya masalah bagi pembeli, dan menyusun pertukaran nilai sebelum menawarkan konsesi.',
+          tool: 'Lembar persiapan negosiasi + panduan gali biaya gangguan operasional pembeli.',
+          mgr: 'Apakah proposal pelanggan yang baru sudah memuat dampak bisnis terverifikasi sebelum pengajuan diskon.'
+        }
+      },
+      execution: {
+        img: '../assets/tab-execution.jpg',
+        svc: 'alignment',
+        en: {
+          caption: 'Cross-Unit Alignment Lab · EKSELENSI',
+          kicker: 'TRACK 03 · CROSS-UNIT EXECUTION',
+          heading: 'Meetings end, but the work still stalls.',
+          desc: 'Surface friction points between sales, operations, and delivery teams — agreeing on who confirms capacity, exact handover criteria, and when the customer hears back.',
+          tool: '5-point cross-unit handover checklist + single-owner accountability charter.',
+          mgr: 'Whether completed handovers arrive with verified specifications and named owners on time.'
+        },
+        id: {
+          caption: 'Laboratorium Penyelarasan Lintas Unit · EKSELENSI',
+          kicker: 'JALUR 03 · EKSEKUSI LINTAS FUNGSI',
+          heading: 'Rapat selesai, tetapi pekerjaan masih tersendat.',
+          desc: 'Urai titik hambatan antara tim penjualan, operasional, dan layanan — sepakati siapa yang memastikan kapasitas, syarat serah terima, dan kapan pelanggan menerima kepastian.',
+          tool: 'Daftar periksa serah terima 5 poin + piagam penanggung jawab tunggal.',
+          mgr: 'Apakah berkas serah terima antar-divisi tiba lengkap beserta pemilik tugas yang jelas dan tepat waktu.'
+        }
+      }
+    };
+
+    var activeTrack = 'leadership';
+    var activeISim = 'sales';
+
+    function moveInd(btn) {
+      var ind = document.getElementById('track-indicator');
+      if (!ind || !btn) return;
+      ind.style.width = btn.offsetWidth + 'px';
+      ind.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
+    }
+
+    function renderTrack(key, animate) {
+      activeTrack = key;
+      var stage = document.getElementById('track-stage');
+      var t = TRACKS[key];
+      var c = t[window.EKSELENSI.lang];
+      var apply = function () {
+        document.getElementById('tr-img').src = t.img;
+        document.getElementById('tr-caption').textContent = c.caption;
+        document.getElementById('tr-kicker').textContent = c.kicker;
+        document.getElementById('tr-heading').textContent = c.heading;
+        document.getElementById('tr-desc').textContent = c.desc;
+        document.getElementById('tr-tool').textContent = c.tool;
+        document.getElementById('tr-mgr').textContent = c.mgr;
+        document.getElementById('tr-contact').href = '../contact/?service=' + t.svc;
+      };
+      if (animate) {
+        stage.classList.add('switching');
+        setTimeout(function () { apply(); stage.classList.remove('switching'); }, 150);
+      } else { apply(); }
+      document.querySelectorAll('.track-tab').forEach(function (b) {
+        var on = b.dataset.track === key;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+        if (on) moveInd(b);
+      });
+    }
+
+    function renderInlineSim(key) {
+      activeISim = key;
+      var data = window.EKSELENSI.SIM_DATA[key][window.EKSELENSI.lang];
+      document.getElementById('isim-label').textContent = data.label;
+      document.getElementById('isim-text').textContent = data.text;
+      var fb = document.getElementById('isim-feedback');
+      fb.className = 'sim-feedback';
+      fb.innerHTML = '';
+      var wrap = document.getElementById('isim-options');
+      wrap.innerHTML = '';
+      data.opts.forEach(function (opt) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sim-opt';
+        b.textContent = opt.text;
+        b.addEventListener('click', function () {
+          wrap.querySelectorAll('.sim-opt').forEach(function (o) { o.classList.remove('selected'); });
+          b.classList.add('selected');
+          var lnkTxt = window.EKSELENSI.lang === 'id' ? 'Buka panduan praktik →' : 'Open the practice guide →';
+          fb.className = 'sim-feedback show ' + (opt.good ? 'good' : 'warn');
+          fb.innerHTML = '<strong>' + opt.head + '</strong>' + opt.body +
+            '<div style="margin-top:10px;"><a href="../insights/" class="editorial-link" style="font-size:0.86rem;">' + lnkTxt + '</a></div>';
+        });
+        wrap.appendChild(b);
+      });
+      document.querySelectorAll('#inline-sim-tabs .sim-topic-btn').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.isim === key);
+      });
+    }
+
+    document.querySelectorAll('.track-tab').forEach(function (b) {
+      b.addEventListener('click', function () { renderTrack(b.dataset.track, true); });
+    });
+    document.querySelectorAll('#inline-sim-tabs .sim-topic-btn').forEach(function (b) {
+      b.addEventListener('click', function () { renderInlineSim(b.dataset.isim); });
+    });
+    window.addEventListener('resize', function () {
+      var act = document.querySelector('.track-tab.active');
+      if (act) moveInd(act);
+    });
+
+    window.EKSELENSI.init({
+      i18n: {
+        en: {
+          eyebrow: 'One situation, one decision',
+          heroH1: 'Start with the <em>decision</em> slowing your team down.',
+          heroLead: 'We frame every programme in the language of live business tension — showing exactly what participants practise, what job aids they carry back, and what managers observe on Monday.',
+          heroBtn1: 'Try the 10% discount case',
+          heroBtn2: 'Compare six services',
+          trkEyebrow: 'Three Performance Tracks',
+          trkTitle: 'Choose the bottleneck you recognise most.',
+          tLead: 'Leadership',
+          tSales: 'Sales & Negotiation',
+          tExec: 'Team Execution',
+          lblPractise: 'In-Room Practice & Workplace Tool',
+          lblManager: 'What Line Managers Observe on Monday',
+          btnDiscuss: 'Discuss this pathway',
+          lnkServices: 'View matching formats →',
+          simSecEye: 'Live Interaction Preview',
+          simSecTitle: 'Test a real commercial <em>decision</em> right now.',
+          simSecLead: 'Instead of passive lectures, EKSELENSI rooms put managers and sales leads inside realistic trade-offs. Select any response on the right to see the immediate coaching lens — no form required.',
+          simOpenGuide: 'Open printable practice guides →',
+          simDisc: 'Note: The 10% figure is an illustrative training simulation scenario, not a claimed client financial outcome.',
+          dmEye: 'Built for Business Sponsors',
+          dmTitle: 'What each decision-maker can inspect before committing.',
+          dm1T: 'Clear deliverables & follow-through',
+          dm1D: 'Inspect exact participant job aids, manager observation checklists, and post-session progress reviews before budgets lock.',
+          dm1L: 'Compare deliverables →',
+          dm2T: 'Defending commercial margin',
+          dm2D: 'Rehearse real price-pushback conversations and verify buyer downtime costs before teams step back into key negotiations.',
+          dm2L: 'Follow a full sales case →',
+          dm3T: 'Faster daily decisions & handovers',
+          dm3D: 'Review authority limits, escalation discipline, and cross-unit handover commitments that free directors from routine firefighting.',
+          dm3L: 'Use delegation & handover tools →',
+          ctaH: 'Which decision needs to improve first?',
+          ctaP: 'Share one real workplace situation and we will map the right simulation, manager role, and format.',
+          ctaBtn: 'Build a 3-question brief'
+        },
+        id: {
+          eyebrow: 'Satu situasi, satu keputusan',
+          heroH1: 'Mulai dari <em>keputusan</em> yang paling menahan laju tim.',
+          heroLead: 'Kami menyusun program dalam bahasa tantangan kerja nyata — menampilkan dengan jelas latihan di kelas, alat kerja yang dibawa pulang, dan perilaku yang diamati atasan hari Senin.',
+          heroBtn1: 'Coba kasus diskon 10%',
+          heroBtn2: 'Bandingkan enam layanan',
+          trkEyebrow: 'Tiga Jalur Kinerja',
+          trkTitle: 'Pilih hambatan yang paling sering terjadi di tim Anda.',
+          tLead: 'Kepemimpinan',
+          tSales: 'Penjualan & Negosiasi',
+          tExec: 'Eksekusi Tim',
+          lblPractise: 'Latihan di Kelas & Alat Bantu Kerja',
+          lblManager: 'Yang Diamati Manajer di Tempat Kerja',
+          btnDiscuss: 'Bahas jalur ini',
+          lnkServices: 'Lihat format yang cocok →',
+          simSecEye: 'Pratinjau Interaksi Langsung',
+          simSecTitle: 'Uji <em>keputusan</em> komersial nyata sekarang.',
+          simSecLead: 'Alih-alih ceramah satu arah, sesi EKSELENSI menempatkan manajer dan tim penjualan di tengah pilihan nyata. Klik salah satu opsi untuk melihat umpan baliknya — tanpa perlu mengisi formulir.',
+          simOpenGuide: 'Buka panduan praktik siap cetak →',
+          simDisc: 'Catatan: Angka 10% merupakan bagian dari skenario simulasi pelatihan, bukan klaim hasil penjualan klien.',
+          dmEye: 'Dirancang untuk Sponsor Bisnis',
+          dmTitle: 'Bukti yang dapat diperiksa tiap pengambil keputusan.',
+          dm1T: 'Hasil kerja & tindak lanjut yang jelas',
+          dm1D: 'Periksa alat bantu peserta, panduan observasi atasan, dan tinjauan kemajuan sebelum anggaran pelatihan disahkan.',
+          dm1L: 'Bandingkan hasil kerja →',
+          dm2T: 'Menjaga margin penjualan',
+          dm2D: 'Latih respons saat pelanggan menekan harga dan hitung biaya gangguan operasional sebelum tim masuk meja negosiasi.',
+          dm2L: 'Ikuti studi kasus penjualan →',
+          dm3T: 'Keputusan harian & serah terima lebih cepat',
+          dm3D: 'Tinjau batas kewenangan, disiplin eskalasi, dan kesepakatan serah terima agar pimpinan tidak terus mengurus hal rutin.',
+          dm3L: 'Gunakan panduan delegasi & serah terima →',
+          ctaH: 'Keputusan mana yang perlu diperbaiki lebih dulu?',
+          ctaP: 'Bawa satu contoh situasi kerja nyata dan kami bantu petakan simulasi, peran manajer, serta format yang tepat.',
+          ctaBtn: 'Susun draf 3 pertanyaan'
+        }
+      },
+      onLangChange: function () {
+        renderTrack(activeTrack, false);
+        renderInlineSim(activeISim);
+      }
+    });
+  </script>
+</body>
+</html>

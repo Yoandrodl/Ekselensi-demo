@@ -1753,9 +1753,12 @@
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-desktop">
-          <li><a href="#solutions" data-i18n="navSol">Solutions</a></li>
-          <li><a href="#approach" data-i18n="navApp">Approach</a></li>
-          <li><a href="#experience" data-i18n="navExp">Experience</a></li>
+          <li><a href="./solutions/" data-i18n="navSol">Solutions</a></li>
+          <li><a href="./services/" data-i18n="navSvc">Services</a></li>
+          <li><a href="./approach/" data-i18n="navApp">Approach</a></li>
+          <li><a href="./experience/" data-i18n="navExp">Experience</a></li>
+          <li><a href="./insights/" data-i18n="navIns">Insights</a></li>
+          <li><a href="./about/" data-i18n="navAbout">About</a></li>
         </ul>
       </nav>
 
@@ -1766,7 +1769,7 @@
           <button type="button" class="lang-btn active" id="btn-en" aria-pressed="true">EN</button>
         </div>
 
-        <a href="#contact" class="btn btn-primary header-cta" data-i18n="navContact">Contact Us</a>
+        <a href="./contact/" class="btn btn-primary header-cta" data-i18n="navContact">Contact Us</a>
 
         <button type="button" class="menu-btn" id="open-drawer" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
@@ -1787,12 +1790,15 @@
         <button type="button" class="drawer-close" id="close-drawer" aria-label="Close menu">&times;</button>
       </div>
       <ul class="drawer-links">
-        <li><a href="#solutions" class="drawer-link"><span data-i18n="navSol">Solutions</span><span aria-hidden="true">&#8594;</span></a></li>
-        <li><a href="#approach" class="drawer-link"><span data-i18n="navApp">Approach</span><span aria-hidden="true">&#8594;</span></a></li>
-        <li><a href="#experience" class="drawer-link"><span data-i18n="navExp">Experience</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="./solutions/" class="drawer-link"><span data-i18n="navSol">Solutions</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="./services/" class="drawer-link"><span data-i18n="navSvc">Services</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="./approach/" class="drawer-link"><span data-i18n="navApp">Approach</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="./experience/" class="drawer-link"><span data-i18n="navExp">Experience</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="./insights/" class="drawer-link"><span data-i18n="navIns">Insights</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="./about/" class="drawer-link"><span data-i18n="navAbout">About</span><span aria-hidden="true">&#8594;</span></a></li>
       </ul>
     </div>
-    <a href="#contact" class="btn btn-primary drawer-link" style="width:100%;" data-i18n="navContact">Contact Us</a>
+    <a href="./contact/" class="btn btn-primary drawer-link" style="width:100%;" data-i18n="navContact">Contact Us</a>
   </div>
 
   <main id="top">
@@ -2061,15 +2067,17 @@
 
         <div class="footer-col">
           <ul>
-            <li><a href="#solutions" data-i18n="navSol">Solutions</a></li>
-            <li><a href="#approach" data-i18n="navApp">Approach</a></li>
+            <li><a href="./solutions/" data-i18n="navSol">Solutions</a></li>
+            <li><a href="./services/" data-i18n="navSvc">Services</a></li>
+            <li><a href="./approach/" data-i18n="navApp">Approach</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <ul>
-            <li><a href="#experience" data-i18n="navExp">Experience</a></li>
-            <li><a href="#contact" data-i18n="navContact">Contact Us</a></li>
+            <li><a href="./experience/" data-i18n="navExp">Experience</a></li>
+            <li><a href="./insights/" data-i18n="navIns">Insights</a></li>
+            <li><a href="./about/" data-i18n="navAbout">About</a></li>
           </ul>
         </div>
 
@@ -2694,10 +2702,11 @@
         return num.toLocaleString(lang === "id" ? "id-ID" : "en-US");
       }
 
-      /* ===== LANGUAGE SWITCHER ===== */
+      /* ===== LANGUAGE SWITCHER (PERSISTENT ACROSS PAGES) ===== */
       function applyLang(nextLang) {
         lang = nextLang;
         document.documentElement.lang = lang;
+        try { localStorage.setItem("ekselensi_lang", lang); } catch (e) {}
         var dict = i18n[lang];
         document.querySelectorAll("[data-i18n]").forEach(function (el) {
           var k = el.getAttribute("data-i18n");
@@ -2894,10 +2903,16 @@
         });
       }
 
-      /* Initial Render + Recalculate Sliding Indicator on Resize */
-      renderSolution("leadership", false);
-      renderTopics("lead");
-      renderSim("sales");
+      /* Initial Render + Restore Persisted Language + Recalculate Sliding Indicator on Resize */
+      var savedL = null;
+      try { savedL = localStorage.getItem("ekselensi_lang"); } catch (e) {}
+      if (savedL === "id" || savedL === "en") {
+        applyLang(savedL);
+      } else {
+        renderSolution("leadership", false);
+        renderTopics("lead");
+        renderSim("sales");
+      }
       window.addEventListener("resize", function () {
         var act = document.querySelector(".sol-tab.active");
         if (act) moveSolIndicator(act);

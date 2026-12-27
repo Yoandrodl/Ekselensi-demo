@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>About Us — EKSELENSI Training &amp; Consulting Indonesia</title>
+  <meta name="description" content="About EKSELENSI Training & Consulting Indonesia — our institutional footprint across Indonesia & ASEAN, accredited standards, and Managing Partner Putera Lengkong, MBA." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071B30'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F25B24' font-family='Arial,sans-serif' font-weight='800' font-size='38'%3Ee%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <style>
+    .firm-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(28px, 5vw, 60px);
+      align-items: start;
+    }
+    .firm-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .fm-box {
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 24px 22px;
+    }
+    .fm-num { font-size: 2rem; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.1; }
+    .fm-num span { color: var(--orange); }
+    .fm-lbl { margin-top: 6px; font-size: 0.86rem; color: var(--muted); }
+
+    .asean-bar {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .asean-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Separated Leadership & Principal Section */
+    .principal-grid {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+    .principal-card {
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 176px 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .principal-photo {
+      width: 176px;
+      height: 214px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #EEF3F8;
+    }
+    .principal-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .principal-name { font-size: 1.44rem; font-weight: 800; color: var(--navy); }
+    .principal-role { font-size: 0.92rem; font-weight: 700; color: var(--blue); margin: 4px 0 14px; }
+    .principal-bio { font-size: 0.95rem; color: var(--muted); line-height: 1.68; margin-bottom: 18px; }
+    .cred-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cred-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      padding: 5px 11px;
+      border-radius: 6px;
+    }
+
+    .olympic-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--navy);
+      color: #FFFFFF;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .olympic-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 650ms var(--ease-expo);
+    }
+    .olympic-card:hover img { transform: scale(1.04); }
+    .olympic-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 27, 48, 0.12) 10%, rgba(7, 27, 48, 0.88) 70%, rgba(7, 27, 48, 0.97) 100%);
+    }
+    .olympic-body { position: relative; z-index: 2; padding: 28px; }
+    .olympic-pill {
+      display: inline-block;
+      background: var(--orange);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .olympic-body h3 { font-size: 1.24rem; line-height: 1.3; margin-bottom: 8px; }
+    .olympic-body p { font-size: 0.9rem; color: rgba(241, 245, 249, 0.86); line-height: 1.58; }
+
+    @media (max-width: 960px) {
+      .firm-grid, .principal-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .principal-card { grid-template-columns: 1fr; padding: 24px; }
+      .principal-photo { width: 132px; height: 158px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand-link" aria-label="EKSELENSI Home">
+        <img src="../assets/logo-ekselensi-hd.png" alt="EKSELENSI — unleash the excellence within you" class="brand-logo" />
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-desktop">
+          <li><a href="../solutions/" data-i18n="navSol">Solutions</a></li>
+          <li><a href="../services/" data-i18n="navSvc">Services</a></li>
+          <li><a href="../approach/" data-i18n="navApp">Approach</a></li>
+          <li><a href="../experience/" data-i18n="navExp">Experience</a></li>
+          <li><a href="../insights/" data-i18n="navIns">Insights</a></li>
+          <li><a href="./" class="active" data-i18n="navAbout">About</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btn-id" aria-pressed="false">ID</button>
+          <span class="lang-sep" aria-hidden="true"></span>
+          <button type="button" class="lang-btn active" id="btn-en" aria-pressed="true">EN</button>
+        </div>
+        <a href="../contact/" class="btn btn-primary header-cta" data-i18n="navContact">Contact Us</a>
+        <button type="button" class="menu-btn" id="open-drawer" aria-label="Open menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div>
+      <div class="drawer-top">
+        <img src="../assets/logo-ekselensi-hd.png" alt="EKSELENSI" style="height:34px; width:auto;" />
+        <button type="button" class="drawer-close" id="close-drawer" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="../solutions/" class="drawer-link"><span data-i18n="navSol">Solutions</span><span>&#8594;</span></a></li>
+        <li><a href="../services/" class="drawer-link"><span data-i18n="navSvc">Services</span><span>&#8594;</span></a></li>
+        <li><a href="../approach/" class="drawer-link"><span data-i18n="navApp">Approach</span><span>&#8594;</span></a></li>
+        <li><a href="../experience/" class="drawer-link"><span data-i18n="navExp">Experience</span><span>&#8594;</span></a></li>
+        <li><a href="../insights/" class="drawer-link"><span data-i18n="navIns">Insights</span><span>&#8594;</span></a></li>
+        <li><a href="./" class="drawer-link active"><span data-i18n="navAbout">About</span><span>&#8594;</span></a></li>
+      </ul>
+    </div>
+    <a href="../contact/" class="btn btn-primary drawer-link" style="width:100%;" data-i18n="navContact">Contact Us</a>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-bg">
+        <img src="../assets/page-about.jpg" alt="EKSELENSI senior corporate consulting and facilitation faculty" />
+      </div>
+      <div class="container page-hero-inner">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="../" data-i18n="crumbHome">Home</a> / <span data-i18n="navAbout">About</span></div>
+          <div class="hero-eyebrow" data-i18n="eyebrow">About EKSELENSI</div>
+          <h1 data-i18n-html="heroH1">Unleashing measurable <em>excellence</em> across corporate teams.</h1>
+          <p class="page-hero-lead" data-i18n="heroLead">
+            EKSELENSI Training &amp; Consulting Indonesia is a corporate capability firm headquartered in Gading Serpong, Tangerang — partnering with enterprises across Indonesia and ASEAN.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Institutional Firm Track Record (Firm-First) -->
+    <section class="section section-surface">
+      <div class="container firm-grid">
+        <div class="reveal">
+          <div class="eyebrow" data-i18n="firmEye">The Institution</div>
+          <h2 class="section-title" data-i18n="firmTitle">A corporate capability partner built on practical business reality.</h2>
+          <p class="section-lead" data-i18n="firmP1">
+            EKSELENSI works with HR leaders, commercial directors, and operational unit heads to bridge the gap between classroom concepts and Monday-morning execution. Every engagement is structured around real internal cases and active line-manager reinforcement.
+          </p>
+          <p class="section-lead" data-i18n="firmP2">
+            Our bilingual facilitators deliver programmes in Bahasa Indonesia and English across five regional markets:
+          </p>
+          <div class="asean-bar">
+            <span class="asean-pill">Indonesia</span>
+            <span class="asean-pill">Malaysia</span>
+            <span class="asean-pill">Singapore</span>
+            <span class="asean-pill">Thailand</span>
+            <span class="asean-pill">Vietnam</span>
+          </div>
+        </div>
+
+        <div class="firm-metrics reveal reveal-delay-1">
+          <div class="fm-box">
+            <div class="fm-num">450<span>+</span></div>
+            <div class="fm-lbl" data-i18n="m1">Corporate &amp; institutional clients served</div>
+          </div>
+          <div class="fm-box">
+            <div class="fm-num" id="about-part">40,000<span>+</span></div>
+            <div class="fm-lbl" data-i18n="m2">Participants trained since 2014</div>
+          </div>
+          <div class="fm-box">
+            <div class="fm-num">80<span>+</span></div>
+            <div class="fm-lbl" data-i18n="m3">Training topics delivered per year</div>
+          </div>
+          <div class="fm-box">
+            <div class="fm-num">11</div>
+            <div class="fm-lbl" data-i18n="m4">Core industry sectors across ASEAN</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Separated Leadership & Principal Credentials -->
+    <section class="section">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow" data-i18n="leadEye">Managing Partner &amp; Principal Profile</div>
+          <h2 class="section-title" data-i18n="leadTitle">Executive P&amp;L background meets high-pressure mental discipline.</h2>
+          <p class="section-lead" data-i18n="leadSub">Presented separately from our institutional footprint so prospective clients can evaluate both firm scale and principal credentials transparently.</p>
+        </div>
+
+        <div class="principal-grid">
+          <div class="principal-card reveal">
+            <div class="principal-photo">
+              <img src="../assets/putera-portrait.jpg" alt="Putera Lengkong, MBA — Managing Partner of EKSELENSI" />
+            </div>
+            <div>
+              <div class="principal-name">Putera Lengkong, MBA</div>
+              <div class="principal-role" data-i18n="pRole">Managing Partner &middot; Principal Facilitator &amp; Executive Coach</div>
+              <p class="principal-bio" data-i18n="pBio">
+                Putera Lengkong, MBA, Managing Partner, led up to 500 people as a director in the banking and automotive sectors. He facilitates corporate leadership and sales programmes in English and Bahasa Indonesia across Indonesia, Malaysia, Singapore, Thailand, and Vietnam.
+              </p>
+              <div class="cred-row">
+                <span class="cred-tag">BNSP Certified</span>
+                <span class="cred-tag">HRD Corp Accredited</span>
+                <span class="cred-tag" data-i18n="cBooks">4 Best-Selling Books</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="olympic-card reveal reveal-delay-1">
+            <img src="../assets/rio-2016.jpg" alt="Tontowi Ahmad and Liliyana Natsir celebrating Rio 2016 Olympic Gold Medal" />
+            <div class="olympic-body">
+              <span class="olympic-pill" data-i18n="oBadge">High-Pressure Mental Preparation</span>
+              <h3 data-i18n="oTitle">Mental Readiness for Indonesia’s Rio 2016 Olympic Gold Champions</h3>
+              <p data-i18n="oDesc">
+                Putera supported the mental preparation of badminton gold medallists Tontowi Ahmad &amp; Liliyana Natsir across their All England hat-trick (2012&ndash;2014), Rio 2016 Olympic Gold Medal, and 2017 World Championship.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band-inner reveal">
+        <div>
+          <h2 data-i18n="ctaH">Ready to explore how EKSELENSI can support your organisation?</h2>
+          <p data-i18n="ctaP">Share your capability goals and audience — our team will reply with a concise diagnostic proposal.</p>
+        </div>
+        <a href="../contact/" class="btn btn-primary" data-i18n="ctaBtn">Contact EKSELENSI</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="../assets/logo-ekselensi-hd.png" alt="EKSELENSI" class="footer-logo" />
+          <p class="footer-addr">EKSELENSI Training &amp; Consulting<br/>Gading Serpong, Tangerang, Indonesia</p>
+        </div>
+        <div class="footer-col">
+          <ul>
+            <li><a href="../solutions/" data-i18n="navSol">Solutions</a></li>
+            <li><a href="../services/" data-i18n="navSvc">Services</a></li>
+            <li><a href="../approach/" data-i18n="navApp">Approach</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <ul>
+            <li><a href="../experience/" data-i18n="navExp">Experience</a></li>
+            <li><a href="../insights/" data-i18n="navIns">Insights</a></li>
+            <li><a href="./" data-i18n="navAbout">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact-list">
+          <a href="mailto:info@ekselensi.id" class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>info@ekselensi.id</span>
+          </a>
+          <a href="tel:+6281310092248" class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c1.03.36 1.91.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+62 813 1009 2248</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 EKSELENSI Training &amp; Consulting. <span data-i18n="rights">All rights reserved.</span></span>
+        <span data-i18n="demoNote">Demo Preview &mdash; ekselensi.id</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    window.EKSELENSI.init({
+      i18n: {
+        en: {
+          eyebrow: 'About EKSELENSI',
+          heroH1: 'Unleashing measurable <em>excellence</em> across corporate teams.',
+          heroLead: 'EKSELENSI Training & Consulting Indonesia is a corporate capability firm headquartered in Gading Serpong, Tangerang — partnering with enterprises across Indonesia and ASEAN.',
+          firmEye: 'The Institution',
+          firmTitle: 'A corporate capability partner built on practical business reality.',
+          firmP1: 'EKSELENSI works with HR leaders, commercial directors, and operational unit heads to bridge the gap between classroom concepts and Monday-morning execution. Every engagement is structured around real internal cases and active line-manager reinforcement.',
+          firmP2: 'Our bilingual facilitators deliver programmes in Bahasa Indonesia and English across five regional markets:',
+          m1: 'Corporate & institutional clients served',
+          m2: 'Participants trained since 2014',
+          m3: 'Training topics delivered per year',
+          m4: 'Core industry sectors across ASEAN',
+          leadEye: 'Managing Partner & Principal Profile',
+          leadTitle: 'Executive P&L background meets high-pressure mental discipline.',
+          leadSub: 'Presented separately from our institutional footprint so prospective clients can evaluate both firm scale and principal credentials transparently.',
+          pRole: 'Managing Partner · Principal Facilitator & Executive Coach',
+          pBio: 'Putera Lengkong, MBA, Managing Partner, led up to 500 people as a director in the banking and automotive sectors. He facilitates corporate leadership and sales programmes in English and Bahasa Indonesia across Indonesia, Malaysia, Singapore, Thailand, and Vietnam.',
+          cBooks: '4 Best-Selling Books',
+          oBadge: 'High-Pressure Mental Preparation',
+          oTitle: 'Mental Readiness for Indonesia’s Rio 2016 Olympic Gold Champions',
+          oDesc: 'Putera supported the mental preparation of badminton gold medallists Tontowi Ahmad & Liliyana Natsir across their All England hat-trick (2012–2014), Rio 2016 Olympic Gold Medal, and 2017 World Championship.',
+          ctaH: 'Ready to explore how EKSELENSI can support your organisation?',
+          ctaP: 'Share your capability goals and audience — our team will reply with a concise diagnostic proposal.',
+          ctaBtn: 'Contact EKSELENSI'
+        },
+        id: {
+          eyebrow: 'Tentang EKSELENSI',
+          heroH1: 'Membangun <em>keunggulan terukur</em> di dalam tim korporasi.',
+          heroLead: 'EKSELENSI Training & Consulting Indonesia adalah firma pengembangan kapabilitas korporat yang berbasis di Gading Serpong, Tangerang — melayani perusahaan lintas Indonesia dan ASEAN.',
+          firmEye: 'Profil Lembaga',
+          firmTitle: 'Mitra kapabilitas korporat yang berpijak pada realitas bisnis.',
+          firmP1: 'EKSELENSI bermitra dengan pimpinan HR, direktur komersial, dan kepala unit operasional untuk menjembatani teori kelas dengan eksekusi hari Senin. Setiap program dibangun di atas kasus internal nyata dan pendampingan aktif manajer lini.',
+          firmP2: 'Tim fasilitator dwibahasa kami menyelenggarakan program dalam Bahasa Indonesia dan Inggris di lima negara regional:',
+          m1: 'Klien korporat & institusi yang dilayani',
+          m2: 'Peserta pelatihan sejak 2014',
+          m3: 'Topik pelatihan per tahun',
+          m4: 'Sektor industri utama di ASEAN',
+          leadEye: 'Managing Partner & Kredensial Pimpinan',
+          leadTitle: 'Pengalaman direksi bertemu disiplin mental tekanan tinggi.',
+          leadSub: 'Dipisahkan secara jelas dari rekam jejak lembaga agar calon klien dapat menilai kapasitas perusahaan sekaligus kredensial pimpinan secara transparan.',
+          pRole: 'Managing Partner · Fasilitator Utama & Executive Coach',
+          pBio: 'Putera Lengkong, MBA, Managing Partner, pernah memimpin hingga 500 orang sebagai direktur di sektor perbankan dan otomotif. Ia memfasilitasi program dalam Bahasa Indonesia dan Inggris di Indonesia, Malaysia, Singapura, Thailand, dan Vietnam.',
+          cBooks: '4 Buku Best-Seller',
+          oBadge: 'Persiapan Mental Tekanan Tinggi',
+          oTitle: 'Persiapan Mental Peraih Emas Olimpiade Rio 2016 Indonesia',
+          oDesc: 'Putera berperan mendampingi persiapan mental peraih medali emas bulu tangkis Tontowi Ahmad & Liliyana Natsir menembus hat-trick All England (2012–2014), Emas Olimpiade Rio 2016, hingga Juara Dunia 2017.',
+          ctaH: 'Siap menjajaki kerja sama bersama EKSELENSI?',
+          ctaP: 'Bagikan sasaran kapabilitas dan profil peserta Anda — tim kami akan merespons dengan usulan langkah awal.',
+          ctaBtn: 'Hubungi EKSELENSI'
+        }
+      },
+      onLangChange: function (l) {
+        document.getElementById('about-part').innerHTML = (l === 'id' ? '40.000' : '40,000') + '<span>+</span>';
+      }
+    });
+  </script>
+</body>
+</html>

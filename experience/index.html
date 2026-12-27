@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Experience — EKSELENSI Training &amp; Consulting Indonesia</title>
+  <meta name="description" content="Trusted by 450+ organisations across 11 industry sectors in Indonesia and ASEAN — plus illustrative sector scenarios." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071B30'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F25B24' font-family='Arial,sans-serif' font-weight='800' font-size='38'%3Ee%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <style>
+    .stats-strip {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .stats-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .st-cell {
+      padding: 32px 16px;
+      text-align: center;
+      position: relative;
+    }
+    .st-cell + .st-cell::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 24%;
+      bottom: 24%;
+      width: 1px;
+      background: var(--hairline);
+    }
+    .st-val { font-size: clamp(1.6rem, 2.8vw, 2.35rem); font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
+    .st-val span { color: var(--orange); }
+    .st-lbl { margin-top: 6px; font-size: 0.84rem; color: var(--muted); }
+
+    .sector-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 26px 0 36px;
+    }
+    .sector-tag {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .logo-wall {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .logo-tile {
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      height: 82px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 240ms var(--ease-expo), box-shadow 240ms ease, border-color 220ms ease;
+    }
+    .logo-tile:hover {
+      transform: translateY(-3px);
+      border-color: #CBD5E1;
+      box-shadow: 0 12px 26px rgba(7, 27, 48, 0.06);
+    }
+    .logo-tile img {
+      max-height: 40px;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .sep-note {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: var(--surface);
+      border-left: 3px solid var(--blue);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .scenarios-grid {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .sc-badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #FFF7ED;
+      color: #9A3412;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .sc-card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 10px; line-height: 1.3; }
+    .sc-card p { font-size: 0.93rem; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+    .sc-adapt {
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.86rem;
+      color: var(--navy);
+      line-height: 1.55;
+    }
+    .sc-adapt strong { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
+
+    @media (max-width: 1024px) {
+      .logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .scenarios-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .stats-4 { grid-template-columns: repeat(2, 1fr); }
+      .st-cell:nth-child(3)::before { display: none; }
+      .st-cell:nth-child(3), .st-cell:nth-child(4) { border-top: 1px solid var(--hairline); }
+      .logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .logo-tile { height: 66px; padding: 10px; }
+      .logo-tile img { max-height: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand-link" aria-label="EKSELENSI Home">
+        <img src="../assets/logo-ekselensi-hd.png" alt="EKSELENSI — unleash the excellence within you" class="brand-logo" />
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-desktop">
+          <li><a href="../solutions/" data-i18n="navSol">Solutions</a></li>
+          <li><a href="../services/" data-i18n="navSvc">Services</a></li>
+          <li><a href="../approach/" data-i18n="navApp">Approach</a></li>
+          <li><a href="./" class="active" data-i18n="navExp">Experience</a></li>
+          <li><a href="../insights/" data-i18n="navIns">Insights</a></li>
+          <li><a href="../about/" data-i18n="navAbout">About</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btn-id" aria-pressed="false">ID</button>
+          <span class="lang-sep" aria-hidden="true"></span>
+          <button type="button" class="lang-btn active" id="btn-en" aria-pressed="true">EN</button>
+        </div>
+        <a href="../contact/" class="btn btn-primary header-cta" data-i18n="navContact">Contact Us</a>
+        <button type="button" class="menu-btn" id="open-drawer" aria-label="Open menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div>
+      <div class="drawer-top">
+        <img src="../assets/logo-ekselensi-hd.png" alt="EKSELENSI" style="height:34px; width:auto;" />
+        <button type="button" class="drawer-close" id="close-drawer" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="../solutions/" class="drawer-link"><span data-i18n="navSol">Solutions</span><span>&#8594;</span></a></li>
+        <li><a href="../services/" class="drawer-link"><span data-i18n="navSvc">Services</span><span>&#8594;</span></a></li>
+        <li><a href="../approach/" class="drawer-link"><span data-i18n="navApp">Approach</span><span>&#8594;</span></a></li>
+        <li><a href="./" class="drawer-link active"><span data-i18n="navExp">Experience</span><span>&#8594;</span></a></li>
+        <li><a href="../insights/" class="drawer-link"><span data-i18n="navIns">Insights</span><span>&#8594;</span></a></li>
+        <li><a href="../about/" class="drawer-link"><span data-i18n="navAbout">About</span><span>&#8594;</span></a></li>
+      </ul>
+    </div>
+    <a href="../contact/" class="btn btn-primary drawer-link" style="width:100%;" data-i18n="navContact">Contact Us</a>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-bg">
+        <img src="../assets/tab-execution.jpg" alt="EKSELENSI cross-industry corporate workshop" />
+      </div>
+      <div class="container page-hero-inner">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="../" data-i18n="crumbHome">Home</a> / <span data-i18n="navExp">Experience</span></div>
+          <div class="hero-eyebrow" data-i18n="eyebrow">Cross-Industry Track Record</div>
+          <h1 data-i18n-html="heroH1">Built across <em>11 industry sectors</em> in Indonesia &amp; ASEAN.</h1>
+          <p class="page-hero-lead" data-i18n="heroLead">
+            Assess relevance through our institutional client footprint and illustrative sector scenarios showing how EKSELENSI adapts practice cases to your operating reality.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="container stats-4">
+        <div class="st-cell reveal"><div class="st-val">450<span>+</span></div><div class="st-lbl" data-i18n="s1">Clients served</div></div>
+        <div class="st-cell reveal reveal-delay-1"><div class="st-val" id="stat-part">40,000<span>+</span></div><div class="st-lbl" data-i18n="s2">Participants since 2014</div></div>
+        <div class="st-cell reveal reveal-delay-2"><div class="st-val">11</div><div class="st-lbl" data-i18n="s3">Industry sectors</div></div>
+        <div class="st-cell reveal reveal-delay-3"><div class="st-val">5</div><div class="st-lbl" data-i18n="s4">ASEAN markets served</div></div>
+      </div>
+    </section>
+
+    <!-- Institutional Client Roster (Separated from Scenarios) -->
+    <section class="section">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow" data-i18n="clEye">Selected Corporate Clients</div>
+          <h2 class="section-title" data-i18n="clTitle">Organisations we have partnered with.</h2>
+        </div>
+
+        <div class="sector-pills reveal reveal-delay-1" id="sector-pills"></div>
+
+        <div class="logo-wall reveal reveal-delay-2">
+          <div class="logo-tile"><img src="../assets/logos/astra.png" alt="PT Astra International Tbk" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/bca.png" alt="Bank Central Asia" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/pertamina.png" alt="PT Pertamina" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/pfizer.png" alt="Pfizer" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/schneider.png" alt="Schneider Electric" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/telkomsel.png" alt="Telkomsel" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/mandiri.png" alt="Bank Mandiri" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/bri.png" alt="Bank BRI" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/bni.png" alt="Bank BNI" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/allianz.png" alt="Allianz" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/prudential.png" alt="Prudential" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/auto2000.png" alt="Auto2000" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/ahm.png" alt="Astra Honda Motor" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/samsung.png" alt="Samsung" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/lg.png" alt="LG Electronics" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/djarum.png" alt="Djarum" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/kemenkeu.png" alt="Kementerian Keuangan RI" loading="eager" /></div>
+          <div class="logo-tile"><img src="../assets/logos/binus.png" alt="BINUS University" loading="eager" /></div>
+        </div>
+
+        <div class="sep-note reveal" data-i18n="sepNote">
+          Client logos above represent selected institutions served by EKSELENSI across Indonesia &amp; ASEAN. They are strictly separate from the illustrative sector training scenarios below.
+        </div>
+      </div>
+    </section>
+
+    <!-- Illustrative Sector Scenarios (Banking, Manufacturing, Distribution) -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow" data-i18n="scEye">Illustrative Sector Adaptations</div>
+          <h2 class="section-title" data-i18n="scTitle">How simulations adapt to different operating contexts.</h2>
+          <p class="section-lead" data-i18n="scLead">Each example below illustrates typical decision tensions we design around — labelled explicitly as illustrative scenarios rather than client case claims.</p>
+        </div>
+
+        <div class="scenarios-grid">
+          <article class="card-clean sc-card reveal">
+            <span class="sc-badge" data-i18n="scBadge">Illustrative Scenario</span>
+            <h3 data-i18n="sc1T">Banking &amp; Financial Services</h3>
+            <p data-i18n="sc1D">Branch and relationship managers often face rate-matching pressure while balancing strict credit governance and cross-selling targets.</p>
+            <div class="sc-adapt">
+              <strong data-i18n="scLbl">How EKSELENSI Adapts Practice</strong>
+              <span data-i18n="sc1A">Simulates corporate relationship reviews focused on cash-flow impact, response reliability, and delegation clarity across branch supervisors.</span>
+            </div>
+          </article>
+
+          <article class="card-clean sc-card reveal reveal-delay-1">
+            <span class="sc-badge" data-i18n="scBadge">Illustrative Scenario</span>
+            <h3 data-i18n="sc2T">Manufacturing &amp; Industrial B2B</h3>
+            <p data-i18n="sc2D">Technical sales engineers present strong specifications, yet procurement pushes straight for a 10% price cut while plant handovers lag.</p>
+            <div class="sc-adapt">
+              <strong data-i18n="scLbl">How EKSELENSI Adapts Practice</strong>
+              <span data-i18n="sc2A">Trains account leads to quantify one hour of unplanned line downtime and aligns sales-to-production handover checklists.</span>
+            </div>
+          </article>
+
+          <article class="card-clean sc-card reveal reveal-delay-2">
+            <span class="sc-badge" data-i18n="scBadge">Illustrative Scenario</span>
+            <h3 data-i18n="sc3T">Distribution &amp; Automotive Retail</h3>
+            <p data-i18n="sc3D">Regional area heads spend most of their week approving routine exceptions instead of coaching branch managers on conversion discipline.</p>
+            <div class="sc-adapt">
+              <strong data-i18n="scLbl">How EKSELENSI Adapts Practice</strong>
+              <span data-i18n="sc3A">Establishes explicit approval thresholds and weekly 15-minute coaching cadences tested by area managers first.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band-inner reveal">
+        <div>
+          <h2 data-i18n="ctaH">Operate in another sector?</h2>
+          <p data-i18n="ctaP">Every EKSELENSI case is co-written from your real proposals and operating workflow during the Diagnose stage.</p>
+        </div>
+        <a href="../contact/" class="btn btn-primary" data-i18n="ctaBtn">Discuss your sector context</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="../assets/logo-ekselensi-hd.png" alt="EKSELENSI" class="footer-logo" />
+          <p class="footer-addr">EKSELENSI Training &amp; Consulting<br/>Gading Serpong, Tangerang, Indonesia</p>
+        </div>
+        <div class="footer-col">
+          <ul>
+            <li><a href="../solutions/" data-i18n="navSol">Solutions</a></li>
+            <li><a href="../services/" data-i18n="navSvc">Services</a></li>
+            <li><a href="../approach/" data-i18n="navApp">Approach</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <ul>
+            <li><a href="./" data-i18n="navExp">Experience</a></li>
+            <li><a href="../insights/" data-i18n="navIns">Insights</a></li>
+            <li><a href="../about/" data-i18n="navAbout">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact-list">
+          <a href="mailto:info@ekselensi.id" class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>info@ekselensi.id</span>
+          </a>
+          <a href="tel:+6281310092248" class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c1.03.36 1.91.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+62 813 1009 2248</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 EKSELENSI Training &amp; Consulting. <span data-i18n="rights">All rights reserved.</span></span>
+        <span data-i18n="demoNote">Demo Preview &mdash; ekselensi.id</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    var SECTORS = {
+      en: ['Banking & Finance', 'Insurance', 'Automotive & Mobility', 'Oil, Gas & Energy', 'Pharmaceutical & Healthcare', 'Telecommunications', 'Manufacturing & Industrial', 'FMCG & Consumer Goods', 'Technology & Electronics', 'Higher Education', 'Government & SOEs'],
+      id: ['Perbankan & Keuangan', 'Asuransi', 'Otomotif & Mobilitas', 'Energi & Migas', 'Farmasi & Kesehatan', 'Telekomunikasi', 'Manufaktur & Industri', 'FMCG & Barang Konsumsi', 'Teknologi & Elektronik', 'Pendidikan Tinggi', 'Pemerintahan & BUMN']
+    };
+
+    window.EKSELENSI.init({
+      i18n: {
+        en: {
+          eyebrow: 'Cross-Industry Track Record',
+          heroH1: 'Built across <em>11 industry sectors</em> in Indonesia &amp; ASEAN.',
+          heroLead: 'Assess relevance through our institutional client footprint and illustrative sector scenarios showing how EKSELENSI adapts practice cases to your operating reality.',
+          s1: 'Clients served',
+          s2: 'Participants since 2014',
+          s3: 'Industry sectors',
+          s4: 'ASEAN markets served',
+          clEye: 'Selected Corporate Clients',
+          clTitle: 'Organisations we have partnered with.',
+          sepNote: 'Client logos above represent selected institutions served by EKSELENSI across Indonesia & ASEAN. They are strictly separate from the illustrative sector training scenarios below.',
+          scEye: 'Illustrative Sector Adaptations',
+          scTitle: 'How simulations adapt to different operating contexts.',
+          scLead: 'Each example below illustrates typical decision tensions we design around — labelled explicitly as illustrative scenarios rather than client case claims.',
+          scBadge: 'Illustrative Scenario',
+          scLbl: 'How EKSELENSI Adapts Practice',
+          sc1T: 'Banking & Financial Services',
+          sc1D: 'Branch and relationship managers often face rate-matching pressure while balancing strict credit governance and cross-selling targets.',
+          sc1A: 'Simulates corporate relationship reviews focused on cash-flow impact, response reliability, and delegation clarity across branch supervisors.',
+          sc2T: 'Manufacturing & Industrial B2B',
+          sc2D: 'Technical sales engineers present strong specifications, yet procurement pushes straight for a 10% price cut while plant handovers lag.',
+          sc2A: 'Trains account leads to quantify one hour of unplanned line downtime and aligns sales-to-production handover checklists.',
+          sc3T: 'Distribution & Automotive Retail',
+          sc3D: 'Regional area heads spend most of their week approving routine exceptions instead of coaching branch managers on conversion discipline.',
+          sc3A: 'Establishes explicit approval thresholds and weekly 15-minute coaching cadences tested by area managers first.',
+          ctaH: 'Operate in another sector?',
+          ctaP: 'Every EKSELENSI case is co-written from your real proposals and operating workflow during the Diagnose stage.',
+          ctaBtn: 'Discuss your sector context'
+        },
+        id: {
+          eyebrow: 'Rekam Jejak Lintas Industri',
+          heroH1: 'Dipercaya lintas <em>11 sektor industri</em> di Indonesia &amp; ASEAN.',
+          heroLead: 'Nilai relevansi kami melalui cakupan klien institusional serta contoh ilustrasi sektor yang menggambarkan cara EKSELENSI menyesuaikan simulasi dengan konteks kerja Anda.',
+          s1: 'Klien yang dilayani',
+          s2: 'Peserta sejak 2014',
+          s3: 'Sektor industri',
+          s4: 'Negara ASEAN',
+          clEye: 'Klien Korporat Terpilih',
+          clTitle: 'Institusi yang telah bermitra bersama EKSELENSI.',
+          sepNote: 'Logo klien di atas merupakan sebagian institusi yang pernah bermitra dengan EKSELENSI lintas Indonesia & ASEAN, dan sepenuhnya terpisah dari contoh skenario ilustrasi di bawah ini.',
+          scEye: 'Ilustrasi Penyesuaian Sektor',
+          scTitle: 'Cara simulasi disesuaikan dengan karakter tiap industri.',
+          scLead: 'Tiga contoh di bawah diberi label ilustrasi untuk memperlihatkan bagaimana materi latihan disesuaikan — bukan klaim studi kasus atas logo tertentu di atas.',
+          scBadge: 'Contoh Ilustrasi',
+          scLbl: 'Cara EKSELENSI Menyesuaikan Latihan',
+          sc1T: 'Perbankan & Jasa Keuangan',
+          sc1D: 'Pimpinan cabang dan relationship manager sering menghadapi tekanan suku bunga sembari menjaga tata kelola kredit dan target lintas produk.',
+          sc1A: 'Mensimulasikan diskusi nilai arus kas klien, keandalan SLA respons, serta batas delegasi supervisor cabang.',
+          sc2T: 'Manufaktur & Industri B2B',
+          sc2D: 'Tim sales teknis memaparkan spesifikasi kuat, tetapi bagian pembelian langsung meminta potongan harga 10% sementara serah terima produksi melambat.',
+          sc2A: 'Melatih tim akun menghitung biaya satu jam downtime lini produksi dan menyepakati daftar periksa serah terima lintas divisi.',
+          sc3T: 'Distribusi & Ritel Otomotif',
+          sc3D: 'Kepala wilayah menghabiskan sebagian besar waktunya menyetujui pengecualian rutin alih-alih membina kepala cabang meningkatkan konversi.',
+          sc3A: 'Menetapkan matriks batas persetujuan yang tegas dan ritme coaching mingguan 15 menit yang diuji kepala wilayah lebih dulu.',
+          ctaH: 'Beroperasi di sektor industri lain?',
+          ctaP: 'Setiap kasus EKSELENSI disusun bersama dari proposal aktual dan alur kerja perusahaan Anda pada tahap Diagnosis.',
+          ctaBtn: 'Diskusikan konteks industri Anda'
+        }
+      },
+      onLangChange: function (l) {
+        document.getElementById('stat-part').innerHTML = (l === 'id' ? '40.000' : '40,000') + '<span>+</span>';
+        document.getElementById('sector-pills').innerHTML = SECTORS[l].map(function (s) {
+          return '<span class="sector-tag">' + s + '</span>';
+        }).join('');
+      }
+    });
+  </script>
+</body>
+</html>
