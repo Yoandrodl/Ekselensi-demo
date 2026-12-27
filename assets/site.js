@@ -26,10 +26,10 @@
       demoNote: 'Demo Preview — ekselensi.id',
       simKicker: 'Executive Decision Simulator',
       simTitle: 'Try how EKSELENSI trains real judgment',
-      simTabSales: 'Sales & Margin',
+      simTabSales: 'Sales',
       simTabLead: 'Leadership',
-      simTabExec: 'Team Execution',
-      simGuideLink: 'Open practice guide →'
+      simTabExec: 'Execution',
+      simGuideLink: 'Open the practice guide'
     },
     id: {
       navSol: 'Solusi',
@@ -44,160 +44,160 @@
       demoNote: 'Pratinjau Demo — ekselensi.id',
       simKicker: 'Simulasi Keputusan Eksekutif',
       simTitle: 'Coba cara EKSELENSI melatih ketajaman keputusan',
-      simTabSales: 'Penjualan & Margin',
+      simTabSales: 'Penjualan',
       simTabLead: 'Kepemimpinan',
-      simTabExec: 'Eksekusi Tim',
-      simGuideLink: 'Buka panduan praktik →'
+      simTabExec: 'Eksekusi',
+      simGuideLink: 'Buka panduan praktik'
     }
   };
 
   window.EKSELENSI.SIM_DATA = {
     sales: {
       en: {
-        label: 'SCENARIO 01 · SALES & MARGIN NEGOTIATION',
+        label: 'The buyer wants you to match a competitor’s price. What would you say first?',
         text: '“Your competitor is 10% cheaper.”',
         opts: [
           {
-            text: 'Match the 10% discount immediately to secure the deal',
+            text: '“We can match that if you order today.”',
             good: false,
             head: 'Risk: Margin Erosion',
-            body: 'The deal may close faster, yet your team still has not verified whether the competitor’s scope, response SLA, and warranty actually match yours.'
+            body: 'You may close faster, yet you offered a concession before verifying whether their scope, SLA, and warranty actually match.'
           },
           {
-            text: 'Claim our product quality is higher without specifics',
+            text: '“Our price is higher because our quality is better.”',
             good: false,
             head: 'Risk: Unverified Pitch',
-            body: 'Ask how the buyer actually measures quality. What happens to their operation if delivery or support is delayed?'
+            body: 'Ask how the buyer measures quality. What happens to their operation if delivery or repair is delayed?'
           },
           {
-            text: 'Compare service scope & quantify cost of downtime first',
+            text: '“What does that offer include, especially if a machine breaks down?”',
             good: true,
             head: 'EKSELENSI Approach: Defend Value Before Price',
-            body: 'Compare response times and lost production cost. Bring those verified numbers into the next negotiation table before discussing any concession.'
+            body: 'Comparing response SLA and lost production cost reframes a 10% price gap into verified risk protection.'
           }
         ]
       },
       id: {
-        label: 'SKENARIO 01 · NEGOSIASI PENJUALAN & MARGIN',
+        label: 'Pembeli meminta Anda menyamai harga pesaing. Apa yang Anda ucapkan lebih dulu?',
         text: '“Pesaing Anda 10% lebih murah.”',
         opts: [
           {
-            text: 'Langsung menyamai diskon 10% agar transaksi cepat selesai',
+            text: '“Kami samakan harganya jika Bapak pesan hari ini.”',
             good: false,
             head: 'Risiko: Margin Langsung Tergerus',
-            body: 'Transaksi mungkin lebih cepat, tetapi penjual belum mengetahui apakah lingkup penawaran, SLA respons, dan garansi kompetitor benar-benar setara.'
+            body: 'Transaksi mungkin lebih cepat, namun Anda memberi konsesi sebelum memeriksa apakah lingkup dan SLA kompetitor setara.'
           },
           {
-            text: 'Menyebut kualitas produk kita lebih baik secara umum',
+            text: '“Harga kami lebih tinggi karena kualitas kami lebih baik.”',
             good: false,
             head: 'Risiko: Klaim Tanpa Bukti Terukur',
-            body: 'Tanyakan bagaimana pelanggan menilai kualitas. Apa akibatnya pada operasional mereka jika perbaikan atau pengiriman terlambat?'
+            body: 'Tanyakan cara pembeli mengukur kualitas. Apa dampak operasionalnya jika pengiriman atau perbaikan terlambat?'
           },
           {
-            text: 'Memeriksa cakupan layanan & menghitung biaya gangguan operasional dulu',
+            text: '“Penawaran itu mencakup apa saja, terutama jika terjadi gangguan?”',
             good: true,
             head: 'Pendekatan EKSELENSI: Kunci Nilai Sebelum Harga',
-            body: 'Bandingkan waktu respons dan biaya produksi yang hilang. Bawa pertanyaan dan angka terverifikasi ini ke pertemuan negosiasi berikutnya.'
+            body: 'Membandingkan waktu respons dan biaya operasional yang terhenti mengubah selisih 10% menjadi proteksi risiko.'
           }
         ]
       }
     },
     lead: {
       en: {
-        label: 'SCENARIO 02 · DELEGATION & OWNERSHIP',
-        text: 'A supervisor escalates a routine client complaint straight to your desk again.',
+        label: 'A supervisor escalates a routine client complaint straight to your desk again. What do you say?',
+        text: '“Can you handle this client call for me?”',
         opts: [
           {
-            text: 'Take over the call yourself so the client gets an instant fix',
+            text: '“Give me the number — I’ll settle it right now.”',
             good: false,
             head: 'Risk: Permanent Bottleneck',
-            body: 'You solve today’s fire, but reinforce the habit that escalations bypass ownership and always land back on your calendar.'
+            body: 'You fix today’s fire, but reinforce the habit that routine escalations always return to your desk.'
           },
           {
-            text: 'Tell them to figure it out without structured guidance',
+            text: '“Just figure it out yourself and update me later.”',
             good: false,
-            head: 'Risk: Inconsistent Client Experience',
-            body: 'Delegating without clear authority boundaries creates hesitation or avoidable errors with important clients.'
+            head: 'Risk: Inconsistent Execution',
+            body: 'Delegating without explicit authority limits triggers hesitation or avoidable mistakes with key clients.'
           },
           {
-            text: 'Ask for two options, confirm authority limits, and let them execute',
+            text: '“Bring two options within your limit — which one do you recommend?”',
             good: true,
             head: 'EKSELENSI Approach: Coach Decision Judgment',
-            body: 'Mapping decision boundaries and asking supervisors to bring recommendations builds real ownership while keeping commercial risk controlled.'
+            body: 'Asking for options and confirming boundaries builds supervisor ownership while keeping commercial risk controlled.'
           }
         ]
       },
       id: {
-        label: 'SKENARIO 02 · DELEGASI & KEPEMILIKAN',
-        text: 'Supervisor kembali melempar keluhan rutin klien langsung ke meja Anda.',
+        label: 'Supervisor kembali melempar keluhan rutin klien ke meja Anda. Apa respons pertama Anda?',
+        text: '“Bisa bantu tangani telepon klien ini?”',
         opts: [
           {
-            text: 'Ambil alih teleponnya sendiri agar klien cepat beres',
+            text: '“Kirim nomornya — biar saya bereskan sekarang.”',
             good: false,
             head: 'Risiko: Penumpukan Keputusan Permanen',
-            body: 'Masalah hari ini selesai, tetapi Anda memperkuat kebiasaan bahwa setiap masalah selalu kembali ke meja atasan.'
+            body: 'Masalah hari ini selesai, namun Anda memperkuat kebiasaan bahwa eskalasi rutin selalu kembali ke atasan.'
           },
           {
-            text: 'Suruh mereka menyelesaikan sendiri tanpa panduan batas',
+            text: '“Selesaikan sendiri dulu, nanti kabari hasilnya.”',
             good: false,
-            head: 'Risiko: Kualitas Penanganan Tidak Konsisten',
-            body: 'Mendelegasikan tanpa batas wewenang yang jelas memicu keraguan atau kesalahan di hadapan klien penting.'
+            head: 'Risiko: Kualitas Tidak Konsisten',
+            body: 'Mendelegasikan tanpa batas wewenang jelas memicu keraguan atau kesalahan di hadapan klien penting.'
           },
           {
-            text: 'Minta dua opsi solusi, tegaskan batas wewenang, lalu biarkan mereka eksekusi',
+            text: '“Siapkan dua opsi sesuai batasmu — mana yang kamu rekomendasikan?”',
             good: true,
             head: 'Pendekatan EKSELENSI: Latih Ketajaman Keputusan',
-            body: 'Meminta rekomendasi sambil menegaskan batas kewenangan menumbuhkan keberanian supervisor tanpa kehilangan kendali risiko.'
+            body: 'Meminta opsi dan menegaskan batas kewenangan menumbuhkan kemandirian supervisor tanpa kehilangan kendali risiko.'
           }
         ]
       }
     },
     exec: {
       en: {
-        label: 'SCENARIO 03 · CROSS-UNIT HANDOVER',
-        text: 'Sales closed a priority order, but Operations says specifications arrived incomplete.',
+        label: 'Sales closed a priority order, but Operations says specifications arrived incomplete. Your first step?',
+        text: '“Specs are missing — we can’t process this.”',
         opts: [
           {
-            text: 'Escalate blame in a group email so everyone takes it seriously',
+            text: 'Escalate blame in a group email so everyone takes it seriously.',
             good: false,
             head: 'Risk: Defensive Silos',
-            body: 'Public blame slows future handovers and pushes teams to protect themselves rather than serve the customer.'
+            body: 'Public blame slows future handovers and pushes units to protect themselves instead of the customer.'
           },
           {
-            text: 'Let both teams negotiate informally over chat each time',
+            text: 'Ask both sides to sort it out informally over chat each time.',
             good: false,
             head: 'Risk: Repeated Silent Delays',
-            body: 'Ad-hoc chats fix one order yet guarantee the exact same missing details on next month’s deals.'
+            body: 'Ad-hoc chats patch one order yet guarantee the exact same missing details next month.'
           },
           {
-            text: 'Agree on a 5-item handover checklist & single owner before sign-off',
+            text: '“Let’s lock a 5-item handover checklist and one named owner before sign-off.”',
             good: true,
             head: 'EKSELENSI Approach: Fix the Handover System',
-            body: 'Defining one crisp handover checklist, capacity confirmation, and a single named owner eliminates silent delays across future orders.'
+            body: 'One crisp checklist, capacity confirmation, and a single owner remove friction across every future order.'
           }
         ]
       },
       id: {
-        label: 'SKENARIO 03 · SERAH TERIMA LINTAS DIVISI',
-        text: 'Tim sales menutup pesanan prioritas, tetapi operasional mengeluh spesifikasi tidak lengkap.',
+        label: 'Sales menutup pesanan prioritas, tetapi Operasional mengeluh spesifikasi tidak lengkap. Langkah pertama?',
+        text: '“Spesifikasinya kurang — belum bisa diproses.”',
         opts: [
           {
-            text: 'Tegur keras di grup email agar semua pihak lebih serius',
+            text: 'Tegur keras di grup email agar semua pihak lebih serius.',
             good: false,
             head: 'Risiko: Silo Semakin Defensif',
-            body: 'Menyalahkan di forum terbuka membuat tim saling bertahan alih-alih fokus mempercepat layanan ke pelanggan.'
+            body: 'Menyalahkan di forum terbuka membuat tiap unit saling bertahan alih-alih mempercepat layanan pelanggan.'
           },
           {
-            text: 'Biarkan kedua tim berkoordinasi lewat chat tiap ada pesanan',
+            text: 'Minta kedua tim berkoordinasi lewat chat setiap ada pesanan.',
             good: false,
             head: 'Risiko: Keterlambatan Berulang',
-            body: 'Koordinasi dadakan menyelesaikan satu pesanan, tetapi masalah yang sama akan terulang bulan depan.'
+            body: 'Koordinasi dadakan menambal satu pesanan, tetapi masalah yang sama akan terulang bulan depan.'
           },
           {
-            text: 'Sepakati daftar periksa 5 poin & satu penanggung jawab sebelum serah terima',
+            text: '“Mari kunci checklist 5 poin dan satu penanggung jawab sebelum serah terima.”',
             good: true,
             head: 'Pendekatan EKSELENSI: Perbaiki Sistem Serah Terima',
-            body: 'Checklist singkat, konfirmasi kapasitas, dan satu pemilik tugas menghilangkan jeda senyap pada seluruh pesanan berikutnya.'
+            body: 'Checklist singkat dan satu pemilik tugas menghilangkan jeda senyap pada seluruh pesanan berikutnya.'
           }
         ]
       }

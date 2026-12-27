@@ -414,22 +414,16 @@
   <!-- Shared Simulator Modal -->
   <div class="modal-backdrop" id="sim-modal" data-guide-href="../insights/" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <div class="modal-top">
-        <div>
-          <div class="modal-kicker" data-i18n="simKicker">Executive Decision Simulator</div>
-          <h3 data-i18n="simTitle">Try how EKSELENSI trains real judgment</h3>
+      <div class="modal-bar">
+        <div class="sim-topics">
+          <button type="button" class="sim-topic-btn active" data-sim="sales" data-i18n="simTabSales">Sales</button>
+          <button type="button" class="sim-topic-btn" data-sim="lead" data-i18n="simTabLead">Leadership</button>
+          <button type="button" class="sim-topic-btn" data-sim="exec" data-i18n="simTabExec">Execution</button>
         </div>
         <button type="button" class="modal-close" id="close-sim" aria-label="Close">&times;</button>
       </div>
-      <div class="sim-topics">
-        <button type="button" class="sim-topic-btn active" data-sim="sales" data-i18n="simTabSales">Sales &amp; Margin</button>
-        <button type="button" class="sim-topic-btn" data-sim="lead" data-i18n="simTabLead">Leadership</button>
-        <button type="button" class="sim-topic-btn" data-sim="exec" data-i18n="simTabExec">Team Execution</button>
-      </div>
-      <div class="sim-scenario">
-        <div class="sim-scenario-label" id="sim-sc-label"></div>
-        <div class="sim-scenario-text" id="sim-sc-text"></div>
-      </div>
+      <h3 class="sim-head-title" id="sim-sc-text"></h3>
+      <p class="sim-head-sub" id="sim-sc-label"></p>
       <div class="sim-options" id="sim-options"></div>
       <div class="sim-feedback" id="sim-feedback"></div>
     </div>
