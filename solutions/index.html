@@ -130,27 +130,6 @@
     }
     .detail-box span { font-size: 0.92rem; color: var(--muted); }
 
-    /* Embedded Live Decision Simulator */
-    .sim-embed-grid {
-      margin-top: 38px;
-      display: grid;
-      grid-template-columns: 0.88fr 1.12fr;
-      gap: clamp(28px, 5vw, 60px);
-      align-items: start;
-    }
-    .sim-embed-panel {
-      background: #FFFFFF;
-      border: 1px solid var(--hairline);
-      border-radius: 16px;
-      padding: 30px;
-      box-shadow: 0 22px 48px rgba(7, 27, 48, 0.06);
-    }
-    .sim-disclaimer {
-      margin-top: 14px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
     /* 3-Track Quick Overview Matrix */
     .overview-cards {
       margin-top: 36px;
@@ -288,8 +267,9 @@
                 <span id="tr-mgr"></span>
               </div>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
               <a href="../contact/?service=academy" id="tr-contact" class="btn btn-primary btn-sm" data-i18n="btnDiscuss">Discuss this pathway</a>
+              <button type="button" id="tr-sim-btn" class="btn btn-outline btn-sm" data-open-sim="lead" data-i18n="btnTryTrack">Try this simulation</button>
               <a href="../services/" class="editorial-link" data-i18n="lnkServices">View matching formats &rarr;</a>
             </div>
           </div>
@@ -297,41 +277,8 @@
       </div>
     </section>
 
-    <!-- Embedded Live Decision Simulator (No Form Required) -->
-    <section class="section" id="embedded-sim">
-      <div class="container">
-        <div class="sim-embed-grid">
-          <div class="reveal">
-            <div class="eyebrow" data-i18n="simSecEye">Live Interaction Preview</div>
-            <h2 class="section-title" data-i18n-html="simSecTitle">Test a real commercial <em>decision</em> right now.</h2>
-            <p class="section-lead" data-i18n="simSecLead">
-              Instead of passive lectures, EKSELENSI rooms put managers and sales leads inside realistic trade-offs. Select any response on the right to see the immediate coaching lens — no form required.
-            </p>
-            <div style="margin-top:26px;">
-              <a href="../insights/" class="editorial-link" data-i18n="simOpenGuide">Open printable practice guides &rarr;</a>
-            </div>
-          </div>
-
-          <div class="sim-embed-panel reveal reveal-delay-1">
-            <div class="sim-topics" id="inline-sim-tabs">
-              <button type="button" class="sim-topic-btn active" data-isim="sales" data-i18n="simTabSales">Sales &amp; Margin</button>
-              <button type="button" class="sim-topic-btn" data-isim="lead" data-i18n="simTabLead">Leadership</button>
-              <button type="button" class="sim-topic-btn" data-isim="exec" data-i18n="simTabExec">Team Execution</button>
-            </div>
-            <div class="sim-scenario">
-              <div class="sim-scenario-label" id="isim-label"></div>
-              <div class="sim-scenario-text" id="isim-text"></div>
-            </div>
-            <div class="sim-options" id="isim-options"></div>
-            <div class="sim-feedback" id="isim-feedback" aria-live="polite"></div>
-            <p class="sim-disclaimer" data-i18n="simDisc">Note: The 10% figure is an illustrative training simulation scenario, not a claimed client financial outcome.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Who Benefits Most (Decision-Maker Perspective from DOCX) -->
-    <section class="section section-surface">
+    <section class="section">
       <div class="container">
         <div class="reveal">
           <div class="eyebrow" data-i18n="dmEye">Built for Business Sponsors</div>
@@ -435,6 +382,7 @@
       leadership: {
         img: '../assets/tab-leadership.jpg',
         svc: 'academy',
+        sim: 'lead',
         en: {
           caption: 'Executive Leadership Facilitation · EKSELENSI',
           kicker: 'TRACK 01 · DECISION AUTONOMY',
@@ -455,6 +403,7 @@
       sales: {
         img: '../assets/tab-sales.jpg',
         svc: 'workshop',
+        sim: 'sales',
         en: {
           caption: 'Commercial Negotiation Workshop · EKSELENSI',
           kicker: 'TRACK 02 · MARGIN & VALUE DEFENCE',
@@ -475,6 +424,7 @@
       execution: {
         img: '../assets/tab-execution.jpg',
         svc: 'alignment',
+        sim: 'exec',
         en: {
           caption: 'Cross-Unit Alignment Lab · EKSELENSI',
           kicker: 'TRACK 03 · CROSS-UNIT EXECUTION',
@@ -495,7 +445,6 @@
     };
 
     var activeTrack = 'leadership';
-    var activeISim = 'sales';
 
     function moveInd(btn) {
       var ind = document.getElementById('track-indicator');
@@ -518,6 +467,7 @@
         document.getElementById('tr-tool').textContent = c.tool;
         document.getElementById('tr-mgr').textContent = c.mgr;
         document.getElementById('tr-contact').href = '../contact/?service=' + t.svc;
+        document.getElementById('tr-sim-btn').dataset.openSim = t.sim;
       };
       if (animate) {
         stage.classList.add('switching');
@@ -531,41 +481,8 @@
       });
     }
 
-    function renderInlineSim(key) {
-      activeISim = key;
-      var data = window.EKSELENSI.SIM_DATA[key][window.EKSELENSI.lang];
-      document.getElementById('isim-label').textContent = data.label;
-      document.getElementById('isim-text').textContent = data.text;
-      var fb = document.getElementById('isim-feedback');
-      fb.className = 'sim-feedback';
-      fb.innerHTML = '';
-      var wrap = document.getElementById('isim-options');
-      wrap.innerHTML = '';
-      data.opts.forEach(function (opt) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'sim-opt';
-        b.textContent = opt.text;
-        b.addEventListener('click', function () {
-          wrap.querySelectorAll('.sim-opt').forEach(function (o) { o.classList.remove('selected'); });
-          b.classList.add('selected');
-          var lnkTxt = window.EKSELENSI.lang === 'id' ? 'Buka panduan praktik →' : 'Open the practice guide →';
-          fb.className = 'sim-feedback show ' + (opt.good ? 'good' : 'warn');
-          fb.innerHTML = '<strong>' + opt.head + '</strong>' + opt.body +
-            '<div style="margin-top:10px;"><a href="../insights/" class="editorial-link" style="font-size:0.86rem;">' + lnkTxt + '</a></div>';
-        });
-        wrap.appendChild(b);
-      });
-      document.querySelectorAll('#inline-sim-tabs .sim-topic-btn').forEach(function (b) {
-        b.classList.toggle('active', b.dataset.isim === key);
-      });
-    }
-
     document.querySelectorAll('.track-tab').forEach(function (b) {
       b.addEventListener('click', function () { renderTrack(b.dataset.track, true); });
-    });
-    document.querySelectorAll('#inline-sim-tabs .sim-topic-btn').forEach(function (b) {
-      b.addEventListener('click', function () { renderInlineSim(b.dataset.isim); });
     });
     window.addEventListener('resize', function () {
       var act = document.querySelector('.track-tab.active');
@@ -588,6 +505,7 @@
           lblPractise: 'In-Room Practice & Workplace Tool',
           lblManager: 'What Line Managers Observe on Monday',
           btnDiscuss: 'Discuss this pathway',
+          btnTryTrack: 'Try this simulation',
           lnkServices: 'View matching formats →',
           simSecEye: 'Live Interaction Preview',
           simSecTitle: 'Test a real commercial <em>decision</em> right now.',
@@ -623,6 +541,7 @@
           lblPractise: 'Latihan di Kelas & Alat Bantu Kerja',
           lblManager: 'Yang Diamati Manajer di Tempat Kerja',
           btnDiscuss: 'Bahas jalur ini',
+          btnTryTrack: 'Coba simulasi',
           lnkServices: 'Lihat format yang cocok →',
           simSecEye: 'Pratinjau Interaksi Langsung',
           simSecTitle: 'Uji <em>keputusan</em> komersial nyata sekarang.',
@@ -647,7 +566,6 @@
       },
       onLangChange: function () {
         renderTrack(activeTrack, false);
-        renderInlineSim(activeISim);
       }
     });
   </script>
