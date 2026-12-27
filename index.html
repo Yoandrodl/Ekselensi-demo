@@ -1710,8 +1710,9 @@
       .founder-card { grid-template-columns: 1fr; padding: 24px; }
       .founder-photo { width: 120px; height: 142px; }
       .brief-panel { padding: 22px 18px; max-width: 100%; }
-      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
-      .footer-nav-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 26px 20px; }
+      .footer-grid > :first-child,
+      .footer-grid > .footer-contact-list { grid-column: 1 / -1; }
       .modal-card { padding: 22px 18px; }
     }
 

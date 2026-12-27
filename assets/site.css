@@ -795,7 +795,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .brand-logo { height: 34px; }
   .page-hero { min-height: 360px; padding: 56px 0 48px; }
   .page-hero h1 { font-size: 2rem; }
-  .footer-grid { grid-template-columns: 1fr; gap: 26px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 26px 20px; }
+  .footer-grid > :first-child,
+  .footer-grid > .footer-contact-list { grid-column: 1 / -1; }
   .modal-card { padding: 22px 18px; }
 }
 
