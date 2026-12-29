@@ -195,11 +195,60 @@
     }
     .cmp-table tr:last-child td { border-bottom: 0; }
     .cmp-name { font-weight: 800; color: var(--navy); }
+    .cmp-cell-lbl { display: none; }
 
     @media (max-width: 960px) {
       .dir-layout { grid-template-columns: 1fr; }
       .brief-sticky { position: static; }
       .topic-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .cmp-wrap { overflow-x: visible; border-radius: 12px; }
+      .cmp-table { min-width: 0; display: block; }
+      .cmp-table thead { display: none; }
+      .cmp-table tbody { display: block; }
+      .cmp-table tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 12px;
+        padding: 15px 16px;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .cmp-table tr:last-child { border-bottom: 0; }
+      .cmp-table td {
+        display: block;
+        padding: 0;
+        border: 0;
+        font-size: 0.86rem;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .cmp-table td.cmp-name {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 0.96rem;
+        color: var(--navy);
+        align-self: center;
+      }
+      .cmp-table td.cmp-act {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+      }
+      .cmp-table td.cmp-when,
+      .cmp-table td.cmp-deliv {
+        grid-column: 1 / -1;
+      }
+      .cmp-cell-lbl {
+        display: inline;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--navy);
+        margin-right: 6px;
+      }
     }
   </style>
 </head>
@@ -551,10 +600,17 @@
     function renderTable() {
       var l = window.EKSELENSI.lang;
       var btnTxt = l === 'id' ? 'Bahas →' : 'Discuss →';
+      var lblW = l === 'id' ? 'Kapan:' : 'When:';
+      var lblD = l === 'id' ? 'Hasil:' : 'Output:';
       var keys = ['academy', 'workshop', 'coaching', 'alignment', 'advisory', 'keynote'];
       document.getElementById('cmp-tbody').innerHTML = keys.map(function (k) {
         var c = SVCS[k][l];
-        return '<tr><td class="cmp-name">' + c.name + '</td><td>' + c.when + '</td><td>' + c.deliv + '</td><td><a href="../contact/?service=' + k + '" class="editorial-link" style="font-size:0.86rem;">' + btnTxt + '</a></td></tr>';
+        return '<tr>' +
+          '<td class="cmp-name">' + c.name + '</td>' +
+          '<td class="cmp-when"><span class="cmp-cell-lbl">' + lblW + '</span>' + c.when + '</td>' +
+          '<td class="cmp-deliv"><span class="cmp-cell-lbl">' + lblD + '</span>' + c.deliv + '</td>' +
+          '<td class="cmp-act"><a href="../contact/?service=' + k + '" class="editorial-link" style="font-size:0.84rem; white-space:nowrap;">' + btnTxt + '</a></td>' +
+          '</tr>';
       }).join('');
     }
 
