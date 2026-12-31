@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Solutions — EKSELENSI Training &amp; Consulting Indonesia</title>
-  <meta name="description" content="Leadership, sales performance, and cross-functional team execution solutions grounded in real business cases and workplace coaching." />
+  <meta name="description" content="Choose a challenge close to your team's work. Try the conversation and see how to practise and review it on the job." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071B30'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F25B24' font-family='Arial,sans-serif' font-weight='800' font-size='38'%3Ee%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400..600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/site.css?v=5" />
   <style>
+    /* Top Split Hero */
     .solutions-intro {
       background: #F2F6F9;
       padding: clamp(48px, 6.5vw, 84px) 0;
@@ -53,151 +54,156 @@
       aspect-ratio: 16 / 10.4;
     }
 
-    .track-tabs-wrap {
-      position: relative;
-      border-bottom: 1px solid var(--hairline);
-      margin-top: 32px;
-      margin-bottom: 36px;
-    }
-    .track-tabs {
-      display: flex;
-      gap: 28px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .track-tabs::-webkit-scrollbar { display: none; }
-    .track-tab {
-      background: transparent;
-      border: 0;
-      padding: 14px 2px 16px;
-      font-size: 1.04rem;
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
-      transition: color 200ms ease;
-    }
-    .track-tab:hover { color: var(--navy); }
-    .track-tab.active { color: var(--navy); }
-    .track-indicator {
-      position: absolute;
-      left: 0;
-      bottom: -1px;
-      height: 3px;
-      background: var(--orange);
-      border-radius: 3px 3px 0 0;
-      transition: transform 340ms var(--ease-expo), width 340ms var(--ease-expo);
-    }
-
-    .track-stage {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: clamp(28px, 4.5vw, 56px);
-      align-items: center;
-      transition: opacity 220ms ease, transform 240ms var(--ease-expo);
-    }
-    .track-stage.switching { opacity: 0.25; transform: translateY(8px); }
-
-    .track-photo {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      aspect-ratio: 16 / 10.8;
-      background: var(--navy);
-      box-shadow: 0 24px 52px rgba(7, 27, 48, 0.14);
-    }
-    .track-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 600ms var(--ease-expo);
-    }
-    .track-photo:hover img { transform: scale(1.04); }
-    .track-caption {
-      position: absolute;
-      left: 16px;
-      bottom: 14px;
-      padding: 6px 12px;
-      border-radius: 6px;
-      background: rgba(7, 27, 48, 0.78);
-      backdrop-filter: blur(8px);
-      color: #FFFFFF;
-      font-size: 0.76rem;
-      font-weight: 600;
-    }
-
-    .track-kicker {
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 10px;
-    }
-    .track-copy h3 {
-      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
-      line-height: 1.18;
-      letter-spacing: -0.024em;
-      color: var(--navy);
-      margin-bottom: 14px;
-    }
-    .track-copy > p {
-      font-size: 1rem;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 22px;
-    }
-
-    .detail-grid {
-      display: grid;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-    .detail-box {
-      padding: 15px 18px;
-      border-radius: 10px;
+    /* Quick Jump Bar */
+    .jumps-bar {
       background: #FFFFFF;
-      border: 1px solid var(--hairline);
-      border-left: 3px solid var(--orange);
+      border-bottom: 1px solid var(--hairline);
     }
-    .detail-box.blue { border-left-color: var(--blue); }
-    .detail-box small {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+    .jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 18px 0;
+    }
+    .jumps a {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #D5DFE7;
+      background: #FFFFFF;
       color: var(--navy);
-      margin-bottom: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 220ms var(--ease-expo);
     }
-    .detail-box span { font-size: 0.92rem; color: var(--muted); }
+    .jumps a:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
 
-    /* 3-Track Quick Overview Matrix */
-    .overview-cards {
-      margin-top: 36px;
+    /* 3 Track Sections (Alternating #F2F6F9 / #FFFFFF / #F2F6F9) */
+    .sol-band {
+      padding: clamp(56px, 7vw, 88px) 0;
+      scroll-margin-top: 84px;
+    }
+    .sol-band.pale { background: #F2F6F9; }
+    .sol-band.white { background: #FFFFFF; }
+
+    .sol-band-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: clamp(32px, 5vw, 68px);
+      align-items: start;
+    }
+
+    .sol-left .eyebrow { margin-bottom: 14px; }
+    .sol-left h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .sol-left p {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 48ch;
+      margin-bottom: 26px;
+    }
+
+    .sol-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 20px;
     }
-    .ov-num {
+
+    .btn-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(7, 27, 48, 0.16);
+    }
+    .btn-navy:hover {
+      background: #0F2E4D;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(7, 27, 48, 0.24);
+    }
+
+    /* Animated Colored-Accent Cards (Pic 2 Style) */
+    .sol-cards {
+      display: grid;
+      gap: 14px;
+    }
+
+    .sol-card {
+      --card-accent: var(--orange);
+      --card-hover-bg: #FFF9F6;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid var(--card-accent);
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 14px rgba(7, 27, 48, 0.03);
+      transition:
+        transform 320ms var(--ease-expo),
+        box-shadow 320ms var(--ease-expo),
+        background-color 260ms ease,
+        border-color 260ms ease;
+    }
+
+    .sol-card.c-orange { --card-accent: #F25B24; --card-hover-bg: #FFF8F5; }
+    .sol-card.c-blue   { --card-accent: #0E76BC; --card-hover-bg: #F4F9FF; }
+    .sol-card.c-teal   { --card-accent: #0D9488; --card-hover-bg: #F2FCFA; }
+
+    .sol-card:hover {
+      transform: translateX(6px);
+      background: var(--card-hover-bg);
+      box-shadow: 0 14px 32px rgba(7, 27, 48, 0.09);
+      border-color: #CBD5E1;
+      border-left-color: var(--card-accent);
+    }
+
+    .sol-card-kicker {
+      display: block;
       font-size: 0.76rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
-      color: var(--orange);
-      margin-bottom: 10px;
-    }
-    .ov-card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 8px; }
-    .ov-card p { font-size: 0.94rem; color: var(--muted); margin-bottom: 16px; line-height: 1.62; }
-    .ov-meta {
-      padding-top: 14px;
-      border-top: 1px solid var(--hairline);
-      font-size: 0.84rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
       color: var(--navy);
-      font-weight: 600;
+      margin-bottom: 6px;
+      transition: color 220ms ease;
+    }
+
+    .sol-card:hover .sol-card-kicker {
+      color: var(--card-accent);
+    }
+
+    .sol-card p {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--muted);
+      transition: color 220ms ease;
+    }
+
+    .sol-card:hover p {
+      color: var(--ink);
     }
 
     @media (max-width: 960px) {
-      .solutions-intro-grid, .track-stage, .sim-embed-grid { grid-template-columns: 1fr; }
-      .overview-cards { grid-template-columns: 1fr; }
+      .solutions-intro-grid,
+      .sol-band-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .sol-card:hover {
+        transform: translateX(3px);
+      }
     }
   </style>
 </head>
@@ -252,6 +258,7 @@
   </div>
 
   <main>
+    <!-- Top Split Hero -->
     <section class="solutions-intro">
       <div class="container solutions-intro-grid">
         <div class="reveal">
@@ -267,90 +274,131 @@
       </div>
     </section>
 
-    <!-- Interactive 3-Track Deep Explorer -->
-    <section class="section">
-      <div class="container">
-        <div class="reveal">
-          <div class="eyebrow" data-i18n="trkEyebrow">Three Performance Tracks</div>
-          <h2 class="section-title" data-i18n="trkTitle">Choose the bottleneck you recognise most.</h2>
+    <!-- Jump Links Bar -->
+    <div class="jumps-bar">
+      <div class="container jumps">
+        <a href="#lead" data-i18n="jLead">Leadership</a>
+        <a href="#sales" data-i18n="jSales">Sales</a>
+        <a href="#teams" data-i18n="jTeams">Team execution</a>
+      </div>
+    </div>
+
+    <!-- Track 1: Leadership -->
+    <section class="sol-band pale" id="lead">
+      <div class="container sol-band-grid">
+        <div class="sol-left reveal">
+          <div class="eyebrow" data-i18n="jLead">Leadership</div>
+          <h2 data-i18n="lTitle">Every decision still lands on the manager’s desk.</h2>
+          <p data-i18n="lDesc">Managers decide which calls their teams can make, what the limits are and when to ask for help.</p>
+          <div class="sol-actions">
+            <button type="button" class="btn btn-navy" data-open-sim="lead">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none" />
+              </svg>
+              <span data-i18n="btnSim">Try a scenario</span>
+            </button>
+            <a href="../services/" class="editorial-link" data-i18n="lLink">Coaching &amp; mentoring</a>
+          </div>
         </div>
 
-        <div class="track-tabs-wrap reveal reveal-delay-1">
-          <div class="track-tabs" role="tablist">
-            <button type="button" class="track-tab active" data-track="leadership" role="tab" aria-selected="true" data-i18n="tLead">Leadership</button>
-            <button type="button" class="track-tab" data-track="sales" role="tab" aria-selected="false" data-i18n="tSales">Sales &amp; Negotiation</button>
-            <button type="button" class="track-tab" data-track="execution" role="tab" aria-selected="false" data-i18n="tExec">Team Execution</button>
+        <div class="sol-cards">
+          <div class="sol-card c-orange reveal">
+            <span class="sol-card-kicker" data-i18n="lblEx">Practice example</span>
+            <p data-i18n="lEx">An urgent order arrives when capacity is full. The manager decides what the team can handle and when to step in.</p>
           </div>
-          <div class="track-indicator" id="track-indicator" aria-hidden="true"></div>
-        </div>
-
-        <div class="track-stage reveal reveal-delay-2" id="track-stage">
-          <div class="track-photo">
-            <img id="tr-img" src="../assets/tab-leadership.jpg" alt="EKSELENSI workshop" />
-            <div class="track-caption" id="tr-caption"></div>
+          <div class="sol-card c-blue reveal reveal-delay-1">
+            <span class="sol-card-kicker" data-i18n="lblTool">Tools for the team</span>
+            <p data-i18n="lTool">A decision guide and a one-to-one coaching agenda.</p>
           </div>
-          <div class="track-copy">
-            <div class="track-kicker" id="tr-kicker"></div>
-            <h3 id="tr-heading"></h3>
-            <p id="tr-desc"></p>
-            <div class="detail-grid">
-              <div class="detail-box">
-                <small data-i18n="lblPractise">In-Room Practice &amp; Workplace Tool</small>
-                <span id="tr-tool"></span>
-              </div>
-              <div class="detail-box blue">
-                <small data-i18n="lblManager">What Line Managers Observe on Monday</small>
-                <span id="tr-mgr"></span>
-              </div>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
-              <a href="../contact/?service=academy" id="tr-contact" class="btn btn-primary btn-sm" data-i18n="btnDiscuss">Discuss this pathway</a>
-              <button type="button" id="tr-sim-btn" class="btn btn-outline btn-sm" data-open-sim="lead" data-i18n="btnTryTrack">Try this simulation</button>
-              <a href="../services/" class="editorial-link" data-i18n="lnkServices">View matching formats &rarr;</a>
-            </div>
+          <div class="sol-card c-teal reveal reveal-delay-2">
+            <span class="sol-card-kicker" data-i18n="lblRev">What managers review</span>
+            <p data-i18n="lRev">Review the decisions that still reach the manager. Which ones actually needed approval?</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Who Benefits Most (Decision-Maker Perspective from DOCX) -->
-    <section class="section">
-      <div class="container">
-        <div class="reveal">
-          <div class="eyebrow" data-i18n="dmEye">Built for Business Sponsors</div>
-          <h2 class="section-title" data-i18n="dmTitle">What each decision-maker can inspect before committing.</h2>
+    <!-- Track 2: Sales -->
+    <section class="sol-band white" id="sales">
+      <div class="container sol-band-grid">
+        <div class="sol-left reveal">
+          <div class="eyebrow" data-i18n="jSales">Sales</div>
+          <h2 data-i18n="sTitle">Too many deals come down to a discount.</h2>
+          <p data-i18n="sDesc">Sales teams explore what a problem costs the customer before quoting a price. Managers review the quality of the conversation alongside the deal value.</p>
+          <div class="sol-actions">
+            <button type="button" class="btn btn-navy" data-open-sim="sales">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none" />
+              </svg>
+              <span data-i18n="btnSim">Try a scenario</span>
+            </button>
+            <a href="../services/" class="editorial-link" data-i18n="sLink">Capability academies</a>
+          </div>
         </div>
 
-        <div class="overview-cards">
-          <article class="card-clean ov-card reveal">
-            <div class="ov-num">01 &middot; HR &amp; L&amp;D</div>
-            <h3 data-i18n="dm1T">Clear deliverables &amp; follow-through</h3>
-            <p data-i18n="dm1D">Inspect exact participant job aids, manager observation checklists, and post-session progress reviews before budgets lock.</p>
-            <div class="ov-meta"><a href="../services/" class="editorial-link" data-i18n="dm1L">Compare deliverables &rarr;</a></div>
-          </article>
-          <article class="card-clean ov-card reveal reveal-delay-1">
-            <div class="ov-num">02 &middot; SALES DIRECTORS</div>
-            <h3 data-i18n="dm2T">Defending commercial margin</h3>
-            <p data-i18n="dm2D">Rehearse real price-pushback conversations and verify buyer downtime costs before teams step back into key negotiations.</p>
-            <div class="ov-meta"><a href="../approach/" class="editorial-link" data-i18n="dm2L">Follow a full sales case &rarr;</a></div>
-          </article>
-          <article class="card-clean ov-card reveal reveal-delay-2">
-            <div class="ov-num">03 &middot; UNIT HEADS</div>
-            <h3 data-i18n="dm3T">Faster daily decisions &amp; handovers</h3>
-            <p data-i18n="dm3D">Review authority limits, escalation discipline, and cross-unit handover commitments that free directors from routine firefighting.</p>
-            <div class="ov-meta"><a href="../insights/" class="editorial-link" data-i18n="dm3L">Use delegation &amp; handover tools &rarr;</a></div>
-          </article>
+        <div class="sol-cards">
+          <div class="sol-card c-orange reveal">
+            <span class="sol-card-kicker" data-i18n="lblEx">Practice example</span>
+            <p data-i18n="sEx">A buyer asks for 10% off. The team compares scope, calculates the cost of downtime and trades a concession for a volume commitment.</p>
+          </div>
+          <div class="sol-card c-blue reveal reveal-delay-1">
+            <span class="sol-card-kicker" data-i18n="lblTool">Tools for the team</span>
+            <p data-i18n="sTool">A discovery guide and a negotiation planning sheet.</p>
+          </div>
+          <div class="sol-card c-teal reveal reveal-delay-2">
+            <span class="sol-card-kicker" data-i18n="lblRev">What managers review</span>
+            <p data-i18n="sRev">Check whether proposals explain the value to the buyer and the reason behind each concession.</p>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Track 3: Team Execution -->
+    <section class="sol-band pale" id="teams">
+      <div class="container sol-band-grid">
+        <div class="sol-left reveal">
+          <div class="eyebrow" data-i18n="jTeams">Team execution</div>
+          <h2 data-i18n="tTitle">Meetings end but the work stalls.</h2>
+          <p data-i18n="tDesc">Teams agree who owns the work, when to hand it over and what the next person needs to proceed.</p>
+          <div class="sol-actions">
+            <button type="button" class="btn btn-navy" data-open-sim="exec">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none" />
+              </svg>
+              <span data-i18n="btnSim">Try a scenario</span>
+            </button>
+            <a href="../services/" class="editorial-link" data-i18n="tLink">Team alignment &amp; development</a>
+          </div>
+        </div>
+
+        <div class="sol-cards">
+          <div class="sol-card c-orange reveal">
+            <span class="sol-card-kicker" data-i18n="lblEx">Practice example</span>
+            <p data-i18n="tEx">Sales promises a delivery date before operations agrees. Both teams redesign the process for confirming dates with customers.</p>
+          </div>
+          <div class="sol-card c-blue reveal reveal-delay-1">
+            <span class="sol-card-kicker" data-i18n="lblTool">Tools for the team</span>
+            <p data-i18n="tTool">A handover agreement and a team decision log.</p>
+          </div>
+          <div class="sol-card c-teal reveal reveal-delay-2">
+            <span class="sol-card-kicker" data-i18n="lblRev">What managers review</span>
+            <p data-i18n="tRev">Review work that had to be repeated because information was missing or ownership was unclear.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Band -->
     <section class="cta-band">
       <div class="container cta-band-inner reveal">
         <div>
-          <h2 data-i18n="ctaH">Which decision needs to improve first?</h2>
-          <p data-i18n="ctaP">Share one real workplace situation and we will map the right simulation, manager role, and format.</p>
+          <h2 data-i18n="ctaH">What needs to change in your team?</h2>
+          <p data-i18n="ctaP">Bring one example from work. We’ll discuss what to practise and how to tell whether it’s working.</p>
         </div>
-        <a href="../contact/" class="btn btn-primary" data-i18n="ctaBtn">Build a 3-question brief</a>
+        <a href="../contact/" class="btn btn-primary" data-i18n="ctaBtn">Discuss your priorities</a>
       </div>
     </section>
   </main>
@@ -414,194 +462,74 @@
 
   <script src="../assets/site.js?v=3"></script>
   <script>
-    var TRACKS = {
-      leadership: {
-        img: '../assets/tab-leadership.jpg',
-        svc: 'academy',
-        sim: 'lead',
-        en: {
-          caption: 'Executive Leadership Facilitation · EKSELENSI',
-          kicker: 'TRACK 01 · DECISION AUTONOMY',
-          heading: 'Every decision still lands on the manager’s desk.',
-          desc: 'Map clear decision limits with supervisors, rehearse high-accountability delegation talks, and train emerging leaders to bring structured recommendations with explicit risk analysis.',
-          tool: 'Delegation authority matrix + 1-on-1 weekly coaching question sheet.',
-          mgr: 'Whether supervisors bring two structured options and clear risk trade-offs instead of raw escalations.'
-        },
-        id: {
-          caption: 'Fasilitasi Kepemimpinan Eksekutif · EKSELENSI',
-          kicker: 'JALUR 01 · OTONOMI KEPUTUSAN',
-          heading: 'Semua keputusan masih menunggu atasan.',
-          desc: 'Petakan batas kewenangan bersama supervisor, latih percakapan delegasi yang tegas, dan biasakan pimpinan lini membawa rekomendasi solusi lengkap beserta penjelasan risikonya.',
-          tool: 'Matriks batas kewenangan delegasi + lembar pertanyaan coaching mingguan.',
-          mgr: 'Apakah supervisor mulai membawa dua opsi solusi beserta risikonya alih-alih sekadar melempar masalah.'
-        }
-      },
-      sales: {
-        img: '../assets/tab-sales.jpg',
-        svc: 'workshop',
-        sim: 'sales',
-        en: {
-          caption: 'Commercial Negotiation Workshop · EKSELENSI',
-          kicker: 'TRACK 02 · MARGIN & VALUE DEFENCE',
-          heading: 'Too many deals come down to a discount.',
-          desc: 'Train commercial teams to verify what competitor pricing truly covers, quantify operational downtime cost with the buyer, and structure value trade-offs before conceding margin.',
-          tool: 'Pre-negotiation preparation sheet + scope & downtime cost discovery guide.',
-          mgr: 'Whether live customer proposals document verified business impact before any discount is requested.'
-        },
-        id: {
-          caption: 'Lokakarya Negosiasi Komersial · EKSELENSI',
-          kicker: 'JALUR 02 · MENJAGA MARGIN & NILAI',
-          heading: 'Penawaran terlalu cepat berujung pada diskon.',
-          desc: 'Latih tim komersial memperjelas cakupan perbandingan harga kompetitor, menghitung dampak biaya masalah bagi pembeli, dan menyusun pertukaran nilai sebelum menawarkan konsesi.',
-          tool: 'Lembar persiapan negosiasi + panduan gali biaya gangguan operasional pembeli.',
-          mgr: 'Apakah proposal pelanggan yang baru sudah memuat dampak bisnis terverifikasi sebelum pengajuan diskon.'
-        }
-      },
-      execution: {
-        img: '../assets/tab-execution.jpg',
-        svc: 'alignment',
-        sim: 'exec',
-        en: {
-          caption: 'Cross-Unit Alignment Lab · EKSELENSI',
-          kicker: 'TRACK 03 · CROSS-UNIT EXECUTION',
-          heading: 'Meetings end, but the work still stalls.',
-          desc: 'Surface friction points between sales, operations, and delivery teams — agreeing on who confirms capacity, exact handover criteria, and when the customer hears back.',
-          tool: '5-point cross-unit handover checklist + single-owner accountability charter.',
-          mgr: 'Whether completed handovers arrive with verified specifications and named owners on time.'
-        },
-        id: {
-          caption: 'Laboratorium Penyelarasan Lintas Unit · EKSELENSI',
-          kicker: 'JALUR 03 · EKSEKUSI LINTAS FUNGSI',
-          heading: 'Rapat selesai, tetapi pekerjaan masih tersendat.',
-          desc: 'Urai titik hambatan antara tim penjualan, operasional, dan layanan — sepakati siapa yang memastikan kapasitas, syarat serah terima, dan kapan pelanggan menerima kepastian.',
-          tool: 'Daftar periksa serah terima 5 poin + piagam penanggung jawab tunggal.',
-          mgr: 'Apakah berkas serah terima antar-divisi tiba lengkap beserta pemilik tugas yang jelas dan tepat waktu.'
-        }
-      }
-    };
-
-    var activeTrack = 'leadership';
-
-    function moveInd(btn) {
-      var ind = document.getElementById('track-indicator');
-      if (!ind || !btn) return;
-      ind.style.width = btn.offsetWidth + 'px';
-      ind.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
-    }
-
-    function renderTrack(key, animate) {
-      activeTrack = key;
-      var stage = document.getElementById('track-stage');
-      var t = TRACKS[key];
-      var c = t[window.EKSELENSI.lang];
-      var apply = function () {
-        document.getElementById('tr-img').src = t.img;
-        document.getElementById('tr-caption').textContent = c.caption;
-        document.getElementById('tr-kicker').textContent = c.kicker;
-        document.getElementById('tr-heading').textContent = c.heading;
-        document.getElementById('tr-desc').textContent = c.desc;
-        document.getElementById('tr-tool').textContent = c.tool;
-        document.getElementById('tr-mgr').textContent = c.mgr;
-        document.getElementById('tr-contact').href = '../contact/?service=' + t.svc;
-        document.getElementById('tr-sim-btn').dataset.openSim = t.sim;
-      };
-      if (animate) {
-        stage.classList.add('switching');
-        setTimeout(function () { apply(); stage.classList.remove('switching'); }, 150);
-      } else { apply(); }
-      document.querySelectorAll('.track-tab').forEach(function (b) {
-        var on = b.dataset.track === key;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-selected', String(on));
-        if (on) moveInd(b);
-      });
-    }
-
-    document.querySelectorAll('.track-tab').forEach(function (b) {
-      b.addEventListener('click', function () { renderTrack(b.dataset.track, true); });
-    });
-    window.addEventListener('resize', function () {
-      var act = document.querySelector('.track-tab.active');
-      if (act) moveInd(act);
-    });
-
     window.EKSELENSI.init({
       i18n: {
         en: {
           eyebrow: 'Solutions',
           heroH1: 'Which decisions need to change?',
           heroLead: 'Choose a challenge close to your team’s work. Try the conversation and see how to practise and review it on the job.',
-          heroBtn1: 'Try the 10% discount case',
-          heroBtn2: 'Compare six services',
-          trkEyebrow: 'Three Performance Tracks',
-          trkTitle: 'Choose the bottleneck you recognise most.',
-          tLead: 'Leadership',
-          tSales: 'Sales & Negotiation',
-          tExec: 'Team Execution',
-          lblPractise: 'In-Room Practice & Workplace Tool',
-          lblManager: 'What Line Managers Observe on Monday',
-          btnDiscuss: 'Discuss this pathway',
-          btnTryTrack: 'Try this simulation',
-          lnkServices: 'View matching formats →',
-          simSecEye: 'Live Interaction Preview',
-          simSecTitle: 'Test a real commercial <em>decision</em> right now.',
-          simSecLead: 'Instead of passive lectures, EKSELENSI rooms put managers and sales leads inside realistic trade-offs. Select any response on the right to see the immediate coaching lens — no form required.',
-          simOpenGuide: 'Open printable practice guides →',
-          simDisc: 'Note: The 10% figure is an illustrative training simulation scenario, not a claimed client financial outcome.',
-          dmEye: 'Built for Business Sponsors',
-          dmTitle: 'What each decision-maker can inspect before committing.',
-          dm1T: 'Clear deliverables & follow-through',
-          dm1D: 'Inspect exact participant job aids, manager observation checklists, and post-session progress reviews before budgets lock.',
-          dm1L: 'Compare deliverables →',
-          dm2T: 'Defending commercial margin',
-          dm2D: 'Rehearse real price-pushback conversations and verify buyer downtime costs before teams step back into key negotiations.',
-          dm2L: 'Follow a full sales case →',
-          dm3T: 'Faster daily decisions & handovers',
-          dm3D: 'Review authority limits, escalation discipline, and cross-unit handover commitments that free directors from routine firefighting.',
-          dm3L: 'Use delegation & handover tools →',
-          ctaH: 'Which decision needs to improve first?',
-          ctaP: 'Share one real workplace situation and we will map the right simulation, manager role, and format.',
-          ctaBtn: 'Build a 3-question brief'
+          jLead: 'Leadership',
+          jSales: 'Sales',
+          jTeams: 'Team execution',
+          btnSim: 'Try a scenario',
+          lblEx: 'Practice example',
+          lblTool: 'Tools for the team',
+          lblRev: 'What managers review',
+          lTitle: 'Every decision still lands on the manager’s desk.',
+          lDesc: 'Managers decide which calls their teams can make, what the limits are and when to ask for help.',
+          lLink: 'Coaching & mentoring',
+          lEx: 'An urgent order arrives when capacity is full. The manager decides what the team can handle and when to step in.',
+          lTool: 'A decision guide and a one-to-one coaching agenda.',
+          lRev: 'Review the decisions that still reach the manager. Which ones actually needed approval?',
+          sTitle: 'Too many deals come down to a discount.',
+          sDesc: 'Sales teams explore what a problem costs the customer before quoting a price. Managers review the quality of the conversation alongside the deal value.',
+          sLink: 'Capability academies',
+          sEx: 'A buyer asks for 10% off. The team compares scope, calculates the cost of downtime and trades a concession for a volume commitment.',
+          sTool: 'A discovery guide and a negotiation planning sheet.',
+          sRev: 'Check whether proposals explain the value to the buyer and the reason behind each concession.',
+          tTitle: 'Meetings end but the work stalls.',
+          tDesc: 'Teams agree who owns the work, when to hand it over and what the next person needs to proceed.',
+          tLink: 'Team alignment & development',
+          tEx: 'Sales promises a delivery date before operations agrees. Both teams redesign the process for confirming dates with customers.',
+          tTool: 'A handover agreement and a team decision log.',
+          tRev: 'Review work that had to be repeated because information was missing or ownership was unclear.',
+          ctaH: 'What needs to change in your team?',
+          ctaP: 'Bring one example from work. We’ll discuss what to practise and how to tell whether it’s working.',
+          ctaBtn: 'Discuss your priorities'
         },
         id: {
           eyebrow: 'Solusi',
           heroH1: 'Keputusan apa yang perlu diperbaiki?',
           heroLead: 'Pilih tantangan yang paling dekat dengan pekerjaan tim. Coba percakapannya, lalu lihat bentuk latihan dan cara menilai penerapannya.',
-          heroBtn1: 'Coba kasus diskon 10%',
-          heroBtn2: 'Bandingkan enam layanan',
-          trkEyebrow: 'Tiga Jalur Kinerja',
-          trkTitle: 'Pilih hambatan yang paling sering terjadi di tim Anda.',
-          tLead: 'Kepemimpinan',
-          tSales: 'Penjualan & Negosiasi',
-          tExec: 'Eksekusi Tim',
-          lblPractise: 'Latihan di Kelas & Alat Bantu Kerja',
-          lblManager: 'Yang Diamati Manajer di Tempat Kerja',
-          btnDiscuss: 'Bahas jalur ini',
-          btnTryTrack: 'Coba simulasi',
-          lnkServices: 'Lihat format yang cocok →',
-          simSecEye: 'Pratinjau Interaksi Langsung',
-          simSecTitle: 'Uji <em>keputusan</em> komersial nyata sekarang.',
-          simSecLead: 'Alih-alih ceramah satu arah, sesi EKSELENSI menempatkan manajer dan tim penjualan di tengah pilihan nyata. Klik salah satu opsi untuk melihat umpan baliknya — tanpa perlu mengisi formulir.',
-          simOpenGuide: 'Buka panduan praktik siap cetak →',
-          simDisc: 'Catatan: Angka 10% merupakan bagian dari skenario simulasi pelatihan, bukan klaim hasil penjualan klien.',
-          dmEye: 'Dirancang untuk Sponsor Bisnis',
-          dmTitle: 'Bukti yang dapat diperiksa tiap pengambil keputusan.',
-          dm1T: 'Hasil kerja & tindak lanjut yang jelas',
-          dm1D: 'Periksa alat bantu peserta, panduan observasi atasan, dan tinjauan kemajuan sebelum anggaran pelatihan disahkan.',
-          dm1L: 'Bandingkan hasil kerja →',
-          dm2T: 'Menjaga margin penjualan',
-          dm2D: 'Latih respons saat pelanggan menekan harga dan hitung biaya gangguan operasional sebelum tim masuk meja negosiasi.',
-          dm2L: 'Ikuti studi kasus penjualan →',
-          dm3T: 'Keputusan harian & serah terima lebih cepat',
-          dm3D: 'Tinjau batas kewenangan, disiplin eskalasi, dan kesepakatan serah terima agar pimpinan tidak terus mengurus hal rutin.',
-          dm3L: 'Gunakan panduan delegasi & serah terima →',
-          ctaH: 'Keputusan mana yang perlu diperbaiki lebih dulu?',
-          ctaP: 'Bawa satu contoh situasi kerja nyata dan kami bantu petakan simulasi, peran manajer, serta format yang tepat.',
-          ctaBtn: 'Susun draf 3 pertanyaan'
+          jLead: 'Kepemimpinan',
+          jSales: 'Penjualan',
+          jTeams: 'Eksekusi tim',
+          btnSim: 'Coba simulasi',
+          lblEx: 'Contoh latihan',
+          lblTool: 'Alat bantu',
+          lblRev: 'Yang ditinjau manajer',
+          lTitle: 'Semua keputusan masih menunggu atasan.',
+          lDesc: 'Manajer memetakan keputusan yang bisa diambil tim, batas kewenangan, dan kapan dukungan atasan diperlukan.',
+          lLink: 'Coaching dan mentoring',
+          lEx: 'Tim berlatih menangani pesanan mendesak saat kapasitas penuh. Atasan harus memutuskan bagian mana yang bisa didelegasikan.',
+          lTool: 'Peta kewenangan dan panduan percakapan empat mata.',
+          lRev: 'Tinjau keputusan yang masih naik ke atasan. Mana yang memang perlu persetujuan?',
+          sTitle: 'Penawaran terlalu cepat berujung pada diskon.',
+          sDesc: 'Tim penjualan menggali dampak masalah pelanggan sebelum membahas harga. Manajer meninjau kualitas percakapan, bukan hanya nilai penawaran.',
+          sLink: 'Akademi kepemimpinan dan penjualan',
+          sEx: 'Pelanggan meminta potongan 10%. Tim berlatih membandingkan lingkup, menghitung biaya waktu henti, dan menukar konsesi dengan komitmen volume.',
+          sTool: 'Panduan menggali kebutuhan dan lembar persiapan negosiasi.',
+          sRev: 'Periksa apakah penawaran menjelaskan nilai bagi pembeli dan alasan setiap konsesi.',
+          tTitle: 'Rapat selesai, tetapi pekerjaan masih tersendat.',
+          tDesc: 'Tim lintas fungsi menentukan siapa yang bertanggung jawab, kapan serah terima terjadi, dan apa yang harus lengkap sebelum pekerjaan diteruskan.',
+          tLink: 'Penyelarasan dan pengembangan tim',
+          tEx: 'Sales menjanjikan jadwal pengiriman yang belum disepakati operasi. Kedua tim menyusun ulang alur konfirmasi untuk pelanggan.',
+          tTool: 'Kesepakatan serah terima dan catatan keputusan tim.',
+          tRev: 'Tinjau pekerjaan yang harus diulang karena informasi kurang lengkap atau tanggung jawab tidak jelas.',
+          ctaH: 'Apa yang perlu berubah di tim Anda?',
+          ctaP: 'Bawa satu contoh dari pekerjaan sehari-hari. Kita bahas apa yang perlu dilatih dan bagaimana menilai hasilnya.',
+          ctaBtn: 'Diskusikan kebutuhan tim'
         }
-      },
-      onLangChange: function () {
-        renderTrack(activeTrack, false);
       }
     });
   </script>
