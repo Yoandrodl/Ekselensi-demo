@@ -63,35 +63,77 @@
       border-radius: 16px;
       padding: 32px;
       display: grid;
-      grid-template-columns: 176px 1fr;
-      gap: 26px;
-      align-items: center;
+      grid-template-columns: 186px 1fr;
+      gap: 28px;
+      align-items: start;
     }
     .principal-photo {
-      width: 176px;
-      height: 214px;
-      border-radius: 12px;
+      width: 186px;
+      height: 224px;
+      border-radius: 14px;
       overflow: hidden;
-      background: #EEF3F8;
+      background: radial-gradient(circle at 50% 42%, #FFFFFF 54%, #ECF2F8 100%);
+      border: 1px solid #E2E8F0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px 8px 0;
+      box-shadow: inset 0 -16px 22px rgba(7, 27, 48, 0.04);
     }
     .principal-photo img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center top;
+      object-fit: contain;
+      object-position: center bottom;
+      display: block;
     }
-    .principal-name { font-size: 1.44rem; font-weight: 800; color: var(--navy); }
-    .principal-role { font-size: 0.92rem; font-weight: 700; color: var(--blue); margin: 4px 0 14px; }
-    .principal-bio { font-size: 0.95rem; color: var(--muted); line-height: 1.68; margin-bottom: 18px; }
-    .cred-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .cred-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
+    .principal-name { font-size: 1.52rem; font-weight: 800; color: var(--navy); letter-spacing: -0.025em; }
+    .principal-role { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin-bottom: 6px; }
+    .principal-bio { font-size: 0.95rem; color: var(--muted); line-height: 1.66; margin-top: 12px; }
+    .cred-list {
+      list-style: none;
+      margin: 16px 0 20px;
+      display: grid;
+      gap: 7px;
+    }
+    .cred-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.91rem;
+      font-weight: 600;
       color: var(--navy);
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      padding: 5px 11px;
-      border-radius: 6px;
+      line-height: 1.5;
+    }
+    .cred-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--orange);
+    }
+    .olympic-book-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 16px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: background-color 200ms ease, border-color 200ms ease, transform 200ms var(--ease-expo);
+    }
+    .olympic-book-link:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      transform: translateY(-1px);
     }
 
     .olympic-card {
@@ -267,21 +309,27 @@
         <div class="principal-grid">
           <div class="principal-card reveal">
             <div class="principal-photo">
-              <img src="../assets/putera-portrait.jpg" alt="Putera Lengkong, MBA — Managing Partner of EKSELENSI" />
+              <img src="../assets/putera-studio.png" alt="Putera Lengkong, MBA — Managing Partner of EKSELENSI" />
             </div>
             <div>
+              <div class="principal-role" data-i18n="pRole">Managing Partner</div>
               <div class="principal-name">Putera Lengkong, MBA</div>
-              <div class="principal-role" data-i18n="pRole">Managing Partner &middot; Principal Facilitator &amp; Executive Coach</div>
-              <p class="principal-bio" data-i18n="pBio">
-                Putera Lengkong, MBA (University of Wolverhampton Business School, UK), Managing Partner, led up to 500 people as a director in the banking and automotive sectors. Working with international consulting partners from Sweden, France, and Malaysia, he facilitates bilingually across Indonesia, Malaysia (including 14 cohorts of Dynamic Leaders at Petronas Leadership Centre, 2024), Singapore, Thailand, and Vietnam.
+              <p class="principal-bio" data-i18n="pBio1">
+                As a director in the banking and automotive sectors, Putera led up to 500 people. He has trained frontline staff and senior leaders in 12 industries.
               </p>
-              <div class="cred-row">
-                <span class="cred-tag">MBA, Wolverhampton UK</span>
-                <span class="cred-tag">BNSP Master Instructor (2025)</span>
-                <span class="cred-tag">HRD Corp Accredited (2025)</span>
-                <span class="cred-tag">Paul Ekman (UK) &middot; Six Thinking Hats</span>
-                <span class="cred-tag" data-i18n="cBooks">4 Best-Selling Books</span>
-              </div>
+              <p class="principal-bio" data-i18n="pBio2">
+                Putera facilitates in English and Bahasa Indonesia across Indonesia, Malaysia, Singapore, Thailand and Vietnam. He also works with consulting partners from Sweden, France and Malaysia.
+              </p>
+              <p class="principal-bio" data-i18n="pBio3">
+                Ahead of Rio 2016, Putera supported the motivation and mental preparation of Tontowi Ahmad and Liliyana Natsir, Indonesia’s Olympic mixed doubles badminton gold medallists.
+              </p>
+              <ul class="cred-list">
+                <li>MBA, Wolverhampton Business School, UK</li>
+                <li>BNSP Certified Master Instructor, Indonesia</li>
+                <li>HRD Corp Accredited Trainer, Malaysia</li>
+                <li data-i18n="cBooks">Author of four best-selling books in Indonesia</li>
+              </ul>
+              <a href="../approach/" class="editorial-link" style="font-size:0.92rem;" data-i18n="pLink">Explore our approach &rarr;</a>
             </div>
           </div>
 
@@ -293,6 +341,9 @@
               <p data-i18n="oDesc">
                 Putera supported the mental preparation of badminton gold medallists Tontowi Ahmad &amp; Liliyana Natsir across their All England hat-trick (2012&ndash;2014), Rio 2016 Olympic Gold Medal, and 2017 World Championship.
               </p>
+              <a href="https://a.co/d/01oYpp8F" target="_blank" rel="noopener noreferrer" class="olympic-book-link" data-i18n="oBook">
+                Amazon Book: Badminton Winning Mindset &nearr;
+              </a>
             </div>
           </div>
         </div>
@@ -368,12 +419,16 @@
           leadEye: 'Managing Partner & Principal Profile',
           leadTitle: 'Executive P&L background meets high-pressure mental discipline.',
           leadSub: 'Presented separately from our institutional footprint so prospective clients can evaluate both firm scale and principal credentials transparently.',
-          pRole: 'Managing Partner · Principal Facilitator & Executive Coach',
-          pBio: 'Putera Lengkong, MBA (University of Wolverhampton Business School, UK), Managing Partner, led up to 500 people as a director in the banking and automotive sectors. Working with international consulting partners from Sweden, France, and Malaysia, he facilitates bilingually across Indonesia, Malaysia (including 14 cohorts of Dynamic Leaders at Petronas Leadership Centre, 2024), Singapore, Thailand, and Vietnam.',
-          cBooks: '4 Best-Selling Books',
+          pRole: 'Managing Partner',
+          pBio1: 'As a director in the banking and automotive sectors, Putera led up to 500 people. He has trained frontline staff and senior leaders in 12 industries.',
+          pBio2: 'Putera facilitates in English and Bahasa Indonesia across Indonesia, Malaysia, Singapore, Thailand and Vietnam. He also works with consulting partners from Sweden, France and Malaysia.',
+          pBio3: 'Ahead of Rio 2016, Putera supported the motivation and mental preparation of Tontowi Ahmad and Liliyana Natsir, Indonesia’s Olympic mixed doubles badminton gold medallists.',
+          cBooks: 'Author of four best-selling books in Indonesia',
+          pLink: 'Explore our approach →',
           oBadge: 'High-Pressure Mental Preparation',
           oTitle: 'Mental Readiness for Indonesia’s Rio 2016 Olympic Gold Champions',
           oDesc: 'Putera supported the mental preparation of badminton gold medallists Tontowi Ahmad & Liliyana Natsir across their All England hat-trick (2012–2014), Rio 2016 Olympic Gold Medal, and 2017 World Championship.',
+          oBook: 'Amazon Book: Badminton Winning Mindset ↗',
           ctaH: 'Ready to explore how EKSELENSI can support your organisation?',
           ctaP: 'Share your capability goals and audience — our team will reply with a concise diagnostic proposal.',
           ctaBtn: 'Contact EKSELENSI'
@@ -393,12 +448,16 @@
           leadEye: 'Managing Partner & Kredensial Pimpinan',
           leadTitle: 'Pengalaman direksi bertemu disiplin mental tekanan tinggi.',
           leadSub: 'Dipisahkan secara jelas dari rekam jejak lembaga agar calon klien dapat menilai kapasitas perusahaan sekaligus kredensial pimpinan secara transparan.',
-          pRole: 'Managing Partner · Fasilitator Utama & Executive Coach',
-          pBio: 'Putera Lengkong, MBA (University of Wolverhampton Business School, UK), Managing Partner, pernah memimpin hingga 500 orang sebagai direktur di sektor perbankan dan otomotif. Bekerja sama dengan mitra konsultan internasional dari Swedia, Prancis, dan Malaysia, ia memfasilitasi program dwibahasa di Indonesia, Malaysia (termasuk 14 cohort Dynamic Leaders di Petronas Leadership Centre, 2024), Singapura, Thailand, dan Vietnam.',
-          cBooks: '4 Buku Best-Seller',
+          pRole: 'Managing Partner',
+          pBio1: 'Sebagai direktur di sektor perbankan dan otomotif, Putera pernah memimpin hingga 500 orang. Kini ia mendampingi staf lini depan hingga pimpinan senior di 12 industri.',
+          pBio2: 'Putera memfasilitasi program dalam bahasa Indonesia dan Inggris di Indonesia, Malaysia, Singapura, Thailand, dan Vietnam. Ia juga bekerja dengan mitra konsultasi dari Swedia, Prancis, dan Malaysia.',
+          pBio3: 'Menjelang Olimpiade Rio 2016, Putera memberikan dukungan motivasi dan persiapan mental bagi Tontowi Ahmad dan Liliyana Natsir, peraih emas bulu tangkis ganda campuran Indonesia.',
+          cBooks: 'Penulis empat buku laris nasional',
+          pLink: 'Pelajari cara kerja kami →',
           oBadge: 'Persiapan Mental Tekanan Tinggi',
           oTitle: 'Persiapan Mental Peraih Emas Olimpiade Rio 2016 Indonesia',
           oDesc: 'Putera berperan mendampingi persiapan mental peraih medali emas bulu tangkis Tontowi Ahmad & Liliyana Natsir menembus hat-trick All England (2012–2014), Emas Olimpiade Rio 2016, hingga Juara Dunia 2017.',
+          oBook: 'Buku Amazon: Badminton Winning Mindset ↗',
           ctaH: 'Siap menjajaki kerja sama bersama EKSELENSI?',
           ctaP: 'Bagikan sasaran kapabilitas dan profil peserta Anda — tim kami akan merespons dengan usulan langkah awal.',
           ctaBtn: 'Hubungi EKSELENSI'
