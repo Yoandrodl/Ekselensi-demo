@@ -12,6 +12,49 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400..600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/site.css?v=5" />
   <style>
+    .experience-intro {
+      background: #F2F6F9;
+      padding: clamp(48px, 6.5vw, 84px) 0;
+      border-bottom: 1px solid #DDE5ED;
+    }
+    .experience-intro-grid {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: clamp(32px, 5vw, 68px);
+      align-items: center;
+    }
+    .experience-intro .eyebrow { margin-bottom: 16px; }
+    .experience-intro h1 {
+      font-size: clamp(2.25rem, 4.3vw, 3.65rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+    .experience-intro-lead {
+      font-size: clamp(1rem, 1.35vw, 1.12rem);
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+    .experience-intro-media {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(7, 27, 48, 0.10);
+      border: 1px solid rgba(7, 27, 48, 0.06);
+      background: #FFFFFF;
+    }
+    .experience-intro-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 16 / 10.4;
+    }
+    @media (max-width: 960px) {
+      .experience-intro-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
     .stats-strip {
       background: #FFFFFF;
       border-bottom: 1px solid var(--hairline);
@@ -187,18 +230,17 @@
   </div>
 
   <main>
-    <section class="page-hero">
-      <div class="page-hero-bg">
-        <img src="../assets/exp-ballroom.jpg" alt="EKSELENSI corporate leadership convention across Indonesia and ASEAN" />
-      </div>
-      <div class="container page-hero-inner">
-        <div class="page-hero-content">
-          <div class="breadcrumb"><a href="../" data-i18n="crumbHome">Home</a> / <span data-i18n="navExp">Experience</span></div>
-          <div class="hero-eyebrow" data-i18n="eyebrow">Cross-Industry Track Record</div>
-          <h1 data-i18n-html="heroH1">Built across <em>11 industry sectors</em> in Indonesia &amp; ASEAN.</h1>
-          <p class="page-hero-lead" data-i18n="heroLead">
-            Assess relevance through our institutional client footprint and illustrative sector scenarios showing how EKSELENSI adapts practice cases to your operating reality.
+    <section class="experience-intro">
+      <div class="container experience-intro-grid">
+        <div class="reveal">
+          <div class="eyebrow" data-i18n="eyebrow">Experience</div>
+          <h1 data-i18n="heroH1">Different workplaces call for different practice.</h1>
+          <p class="experience-intro-lead" data-i18n="heroLead">
+            A branch manager and a plant supervisor face different calls. We adapt the decision, language and measure of success to the role.
           </p>
+        </div>
+        <div class="experience-intro-media reveal reveal-delay-1">
+          <img src="../assets/experience-teams.webp" loading="eager" alt="Participants in a team development session with EKSELENSI" />
         </div>
       </div>
     </section>
@@ -358,9 +400,9 @@
     window.EKSELENSI.init({
       i18n: {
         en: {
-          eyebrow: 'Cross-Industry Track Record',
-          heroH1: 'Built across <em>11 industry sectors</em> in Indonesia &amp; ASEAN.',
-          heroLead: 'Assess relevance through our institutional client footprint and illustrative sector scenarios showing how EKSELENSI adapts practice cases to your operating reality.',
+          eyebrow: 'Experience',
+          heroH1: 'Different workplaces call for different practice.',
+          heroLead: 'A branch manager and a plant supervisor face different calls. We adapt the decision, language and measure of success to the role.',
           s1: 'Clients served',
           s2: 'Participants since 2014',
           s3: 'Industry sectors',
@@ -387,9 +429,9 @@
           ctaBtn: 'Discuss your sector context'
         },
         id: {
-          eyebrow: 'Rekam Jejak Lintas Industri',
-          heroH1: 'Dipercaya lintas <em>11 sektor industri</em> di Indonesia &amp; ASEAN.',
-          heroLead: 'Nilai relevansi kami melalui cakupan klien institusional serta contoh ilustrasi sektor yang menggambarkan cara EKSELENSI menyesuaikan simulasi dengan konteks kerja Anda.',
+          eyebrow: 'Pengalaman',
+          heroH1: 'Situasi berbeda, latihan pun berbeda.',
+          heroLead: 'Kasus yang relevan untuk manajer cabang berbeda dari kasus untuk supervisor pabrik. Kami menyesuaikan keputusan, bahasa, dan ukuran keberhasilannya.',
           s1: 'Klien yang dilayani',
           s2: 'Peserta sejak 2014',
           s3: 'Sektor industri',
