@@ -209,6 +209,33 @@
       border-color: #CBD5E1;
       box-shadow: 0 16px 34px rgba(7, 27, 48, 0.06);
     }
+    .topic-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .topic-course-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: #EEF6FC;
+      border: 1px solid #D4E6F5;
+      padding: 6px 11px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background-color 180ms ease, color 180ms ease, transform 200ms var(--ease-expo);
+    }
+    .topic-course-link:hover {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+      transform: translateY(-1px);
+    }
     .topic-tag {
       font-size: 0.72rem;
       font-weight: 800;
@@ -571,8 +598,28 @@
         { enT: 'Customer-Centric Journey Alignment', enD: 'Aligning back-office and frontline handovers around the customer clock.', idT: 'Perjalanan Pelanggan & Koordinasi Layanan', idD: 'Menyelaraskan serah terima back-office dan frontline mengikuti ritme pelanggan.' }
       ],
       comm: [
-        { enT: 'Difficult Conversations & Conflict', enD: 'Addressing missed commitments and tough feedback directly without creating defensive silos.', idT: 'Percakapan Sulit & Konflik', idD: 'Membahas komitmen yang meleset secara tegas tanpa memicu sikap defensif.' },
-        { enT: 'Building Stakeholder Buy-In', enD: 'Influencing peer departments and senior sponsors even without direct reporting authority.', idT: 'Membangun Dukungan Pemangku Kepentingan', idD: 'Mempengaruhi divisi sejawat dan pimpinan lintas unit meski tanpa otoritas struktural langsung.' },
+        {
+          enT: 'Difficult Conversations & Conflict',
+          enD: 'Addressing missed commitments and tough feedback directly without creating defensive silos.',
+          idT: 'Percakapan Sulit & Konflik',
+          idD: 'Membahas komitmen yang meleset secara tegas tanpa memicu sikap defensif.',
+          course: {
+            url: 'https://www.udemy.com/share/10fR9F/',
+            idLbl: 'Kursus online (Udemy): Manajemen Konflik ↗',
+            enLbl: 'Online course (Udemy): Conflict Management ↗'
+          }
+        },
+        {
+          enT: 'Building Stakeholder Buy-In',
+          enD: 'Influencing peer departments and senior sponsors even without direct reporting authority.',
+          idT: 'Membangun Dukungan Pemangku Kepentingan',
+          idD: 'Mempengaruhi divisi sejawat dan pimpinan lintas unit meski tanpa otoritas struktural langsung.',
+          course: {
+            url: 'https://www.udemy.com/course/strategi-dan-prinsip-persuasi/',
+            idLbl: 'Kursus online (Udemy): Strategi Persuasi ↗',
+            enLbl: 'Online course (Udemy): Persuasion Strategy ↗'
+          }
+        },
         { enT: 'Accountability & Psychological Safety', enD: 'Creating a team climate where people speak up early about risks and own commitments.', idT: 'Akuntabilitas & Rasa Aman untuk Berpendapat', idD: 'Membangun iklim tim agar anggota berani menyuarakan risiko lebih awal dan memegang komitmen.' }
       ],
       ai: [
@@ -618,7 +665,10 @@
       document.getElementById('topic-grid').innerHTML = TOPICS[cat].map(function (item, idx) {
         var title = l === 'id' ? item.idT : item.enT;
         var desc = l === 'id' ? item.idD : item.enD;
-        return '<article class="topic-card"><div><div class="topic-tag">' + catLbl + ' &middot; 0' + (idx + 1) + '</div><h3>' + title + '</h3><p>' + desc + '</p></div><div><a href="../contact/?service=workshop&topic=' + encodeURIComponent(title) + '" class="editorial-link" style="font-size:0.88rem;">' + ctaLbl + '</a></div></article>';
+        var courseHtml = item.course
+          ? '<a href="' + item.course.url + '" target="_blank" rel="noopener noreferrer" class="topic-course-link">' + (l === 'id' ? item.course.idLbl : item.course.enLbl) + '</a>'
+          : '';
+        return '<article class="topic-card"><div><div class="topic-tag">' + catLbl + ' &middot; 0' + (idx + 1) + '</div><h3>' + title + '</h3><p>' + desc + '</p></div><div class="topic-actions"><a href="../contact/?service=workshop&topic=' + encodeURIComponent(title) + '" class="editorial-link" style="font-size:0.88rem;">' + ctaLbl + '</a>' + courseHtml + '</div></article>';
       }).join('');
       document.querySelectorAll('.t-pill').forEach(function (p) {
         p.classList.toggle('active', p.dataset.cat === cat);
