@@ -76,39 +76,100 @@
       box-shadow: 0 20px 44px rgba(7, 27, 48, 0.06);
     }
     .guide-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--orange);
-      margin-bottom: 10px;
+      color: #B3370B;
+      margin-bottom: 12px;
     }
-    .guide-q {
-      font-family: 'Fraunces', Georgia, serif;
-      font-style: italic;
-      font-size: clamp(1.35rem, 2.2vw, 1.72rem);
-      line-height: 1.3;
+    .guide-tag::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--orange);
+    }
+    .guide-title {
+      font-size: clamp(1.45rem, 2.35vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.028em;
+      line-height: 1.18;
       color: var(--navy);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .guide-why { font-size: 0.96rem; color: var(--muted); line-height: 1.66; margin-bottom: 22px; }
+    .guide-why { font-size: 0.97rem; color: var(--muted); line-height: 1.66; margin-bottom: 16px; }
+    .guide-ol {
+      margin: 0 0 18px 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .guide-ol li {
+      font-size: 0.96rem;
+      line-height: 1.58;
+      color: var(--ink);
+      padding-left: 4px;
+    }
+    .guide-ol li::marker {
+      color: #B3370B;
+      font-weight: 800;
+    }
+    .guide-try {
+      font-size: 0.95rem;
+      line-height: 1.62;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+    .guide-try strong { color: var(--navy); }
 
     .guide-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      align-items: center;
+      gap: 18px;
     }
-    .copy-btn.copied {
-      background: #ECFDF5;
-      border-color: #16A34A;
-      color: #15803D;
+    .btn-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(7, 27, 48, 0.14);
+    }
+    .btn-navy:hover {
+      background: #0F2E4D;
+      transform: translateY(-1px);
+    }
+    .sim-play-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 0;
+      padding: 4px 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #B3370B;
+      cursor: pointer;
+    }
+    .sim-play-link span {
+      border-bottom: 1.5px solid rgba(179, 55, 11, 0.45);
+      padding-bottom: 2px;
+      transition: border-color 180ms ease;
+    }
+    .sim-play-link:hover span { border-color: #B3370B; }
+
+    .copy-btn.copied, .copy-chk-btn.copied {
+      background: #ECFDF5 !important;
+      border-color: #16A34A !important;
+      color: #15803D !important;
     }
 
     .checklist-box {
       background: var(--surface);
       border: 1px solid var(--hairline);
       border-radius: 12px;
-      padding: 22px 24px;
+      padding: 24px 24px;
     }
     .checklist-box h4 {
       font-size: 0.76rem;
@@ -116,12 +177,13 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--blue);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .checklist-box ul {
       list-style: none;
       display: grid;
-      gap: 10px;
+      gap: 11px;
+      margin-bottom: 18px;
     }
     .checklist-box li {
       position: relative;
@@ -139,6 +201,25 @@
       height: 9px;
       border-radius: 2px;
       border: 2px solid var(--orange);
+    }
+    .copy-chk-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+    .copy-chk-btn:hover {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #FFFFFF;
     }
 
     .upcoming-grid {
@@ -239,13 +320,22 @@
         <div class="guides-stack">
           <!-- Guide 1: Delegation -->
           <article class="guide-card reveal" id="guide-delegation">
-            <div>
-              <div class="guide-tag" data-i18n="g1Tag">Guide 01 &middot; Delegation</div>
-              <div class="guide-q" id="g1-q" data-i18n="g1Q">&ldquo;Which decision can you make without waiting for me?&rdquo;</div>
-              <p class="guide-why" data-i18n="g1Why">Stops routine escalations from piling up on the director’s desk by turning vague expectations into explicit authority limits.</p>
+            <div class="guide-left">
+              <div class="guide-tag" data-i18n="g1Tag">Delegation guide</div>
+              <h2 class="guide-title" data-i18n="g1Title">Which decisions still need you?</h2>
+              <p class="guide-why" data-i18n="g1Intro">Use these questions in your next one-to-one. Pick one recurring decision you want to hand over.</p>
+              <ol class="guide-ol">
+                <li data-i18n="g1q1">Which decision can you make without waiting for me?</li>
+                <li data-i18n="g1q2">What cost, timing or risk limits need to hold?</li>
+                <li data-i18n="g1q3">When should we discuss the decision together?</li>
+              </ol>
+              <p class="guide-try"><strong data-i18n="lblTry">Try it now:</strong> <span data-i18n="g1Try">Record one decision the team made without escalation this week. Review the reasoning together.</span></p>
               <div class="guide-actions no-print">
-                <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="g1" data-i18n="btnCopy">Copy guide</button>
-                <button type="button" class="btn btn-navy btn-sm" data-open-sim="lead" data-i18n="btnTrySim">Practise conversation</button>
+                <button type="button" class="btn btn-navy btn-sm copy-btn" data-copy="g1" data-i18n="btnCopy">Copy guide</button>
+                <button type="button" class="sim-play-link" data-open-sim="lead">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
+                  <span data-i18n="btnTrySim">Try a scenario</span>
+                </button>
               </div>
             </div>
             <div class="checklist-box">
@@ -255,18 +345,28 @@
                 <li data-i18n="g1c2">Define the exact ceiling (budget, SLA, or risk trigger) where escalation is still required.</li>
                 <li data-i18n="g1c3">Ask supervisors to bring two options and one recommendation before asking for sign-off.</li>
               </ul>
+              <button type="button" class="copy-chk-btn no-print" data-i18n="btnCopyChk">Copy checklist</button>
             </div>
           </article>
 
           <!-- Guide 2: Negotiation -->
           <article class="guide-card reveal" id="guide-negotiation">
-            <div>
-              <div class="guide-tag" data-i18n="g2Tag">Guide 02 &middot; Negotiation</div>
-              <div class="guide-q" id="g2-q" data-i18n="g2Q">&ldquo;What does one hour of downtime cost the buyer &mdash; and who can validate that?&rdquo;</div>
-              <p class="guide-why" data-i18n="g2Why">Moves B2B sales conversations away from reflexive price matching back to verified business risk and operational impact.</p>
+            <div class="guide-left">
+              <div class="guide-tag" data-i18n="g2Tag">Negotiation preparation</div>
+              <h2 class="guide-title" data-i18n="g2Title">Before you answer a discount request</h2>
+              <p class="guide-why" data-i18n="g2Intro">Ask the salesperson to bring one open proposal. Review the answers before deciding on a price.</p>
+              <ol class="guide-ol">
+                <li data-i18n="g2q1">Are the scope, response times and warranties comparable?</li>
+                <li data-i18n="g2q2">What does an hour of downtime cost the buyer? Who can validate that?</li>
+                <li data-i18n="g2q3">If the price changes, what can we agree on volume, scope or payment terms?</li>
+              </ol>
+              <p class="guide-try"><strong data-i18n="lblTry">Try it now:</strong> <span data-i18n="g2Try">Write down one question for the buyer and one concession limit that requires a manager’s approval.</span></p>
               <div class="guide-actions no-print">
-                <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="g2" data-i18n="btnCopy">Copy guide</button>
-                <button type="button" class="btn btn-navy btn-sm" data-open-sim="sales" data-i18n="btnTrySim">Practise conversation</button>
+                <button type="button" class="btn btn-navy btn-sm copy-btn" data-copy="g2" data-i18n="btnCopy">Copy guide</button>
+                <button type="button" class="sim-play-link" data-open-sim="sales">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
+                  <span data-i18n="btnTrySim">Try a scenario</span>
+                </button>
               </div>
             </div>
             <div class="checklist-box">
@@ -276,18 +376,28 @@
                 <li data-i18n="g2c2">Quantify one tangible operational cost of delay or rework with the buyer’s operations lead.</li>
                 <li data-i18n="g2c3">Never concede price without receiving a clear commercial trade-off (volume, term, or scope).</li>
               </ul>
+              <button type="button" class="copy-chk-btn no-print" data-i18n="btnCopyChk">Copy checklist</button>
             </div>
           </article>
 
           <!-- Guide 3: Handover -->
           <article class="guide-card reveal" id="guide-handover">
-            <div>
-              <div class="guide-tag" data-i18n="g3Tag">Guide 03 &middot; Handover</div>
-              <div class="guide-q" id="g3-q" data-i18n="g3Q">&ldquo;Who is responsible right now, and when will the next person receive it?&rdquo;</div>
-              <p class="guide-why" data-i18n="g3Why">Eliminates silent gaps between sales, operations, and customer delivery when projects cross departmental lines.</p>
+            <div class="guide-left">
+              <div class="guide-tag" data-i18n="g3Tag">Handover guide</div>
+              <h2 class="guide-title" data-i18n="g3Title">The meeting is over. Who owns the decision?</h2>
+              <p class="guide-why" data-i18n="g3Intro">Before closing a cross-functional meeting, ask the person taking the work to confirm three things.</p>
+              <ol class="guide-ol">
+                <li data-i18n="g3q1">What needs to be delivered and what counts as done?</li>
+                <li data-i18n="g3q2">Who is responsible and when will the next person receive it?</li>
+                <li data-i18n="g3q3">Who needs to know immediately if the schedule slips?</li>
+              </ol>
+              <p class="guide-try"><strong data-i18n="lblTry">Try it now:</strong> <span data-i18n="g3Try">Use this format: “I will deliver ___ to ___ by ___. If something gets in the way, I will contact ___.”</span></p>
               <div class="guide-actions no-print">
-                <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="g3" data-i18n="btnCopy">Copy guide</button>
-                <button type="button" class="btn btn-navy btn-sm" data-open-sim="exec" data-i18n="btnTrySim">Practise conversation</button>
+                <button type="button" class="btn btn-navy btn-sm copy-btn" data-copy="g3" data-i18n="btnCopy">Copy guide</button>
+                <button type="button" class="sim-play-link" data-open-sim="exec">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
+                  <span data-i18n="btnTrySim">Try a scenario</span>
+                </button>
               </div>
             </div>
             <div class="checklist-box">
@@ -297,6 +407,7 @@
                 <li data-i18n="g3c2">Confirm five mandatory specification items before the next unit accepts the handover.</li>
                 <li data-i18n="g3c3">Agree on the exact timestamp when the external customer receives confirmation.</li>
               </ul>
+              <button type="button" class="copy-chk-btn no-print" data-i18n="btnCopyChk">Copy checklist</button>
             </div>
           </article>
         </div>
@@ -400,14 +511,18 @@
 
   <script src="../assets/site.js?v=3"></script>
   <script>
+    // Copy left guide (questions + try it now)
     document.querySelectorAll('.copy-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var card = btn.closest('.guide-card');
-        var q = card.querySelector('.guide-q').textContent.trim();
-        var items = Array.from(card.querySelectorAll('.checklist-box li')).map(function (li, i) {
+        var tag = card.querySelector('.guide-tag').textContent.trim();
+        var title = card.querySelector('.guide-title').textContent.trim();
+        var intro = card.querySelector('.guide-why').textContent.trim();
+        var qs = Array.from(card.querySelectorAll('.guide-ol li')).map(function (li, i) {
           return (i + 1) + '. ' + li.textContent.trim();
         }).join('\n');
-        var txt = q + '\n\n' + items + '\n— EKSELENSI Training & Consulting (ekselensi.id)';
+        var tryTxt = card.querySelector('.guide-try').textContent.trim();
+        var txt = tag + '\n' + title + '\n' + intro + '\n\n' + qs + '\n\n' + tryTxt + '\n— EKSELENSI Training & Consulting (ekselensi.id)';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).catch(function () {});
         }
@@ -421,31 +536,66 @@
       });
     });
 
+    // Copy right 3-step manager checklist
+    document.querySelectorAll('.copy-chk-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = btn.closest('.checklist-box');
+        var heading = box.querySelector('h4').textContent.trim();
+        var items = Array.from(box.querySelectorAll('li')).map(function (li) {
+          return '☐ ' + li.textContent.trim();
+        }).join('\n');
+        var txt = heading + '\n' + items + '\n— EKSELENSI Training & Consulting (ekselensi.id)';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(function () {});
+        }
+        var isId = window.EKSELENSI.lang === 'id';
+        btn.classList.add('copied');
+        btn.textContent = isId ? 'Daftar periksa tersalin ✓' : 'Checklist copied ✓';
+        setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = isId ? 'Salin daftar periksa' : 'Copy checklist';
+        }, 1900);
+      });
+    });
+
     window.EKSELENSI.init({
       i18n: {
         en: {
           eyebrow: 'Insights',
           heroH1: 'A better question for your next meeting.',
           heroLead: 'Three practical guides to use with your team. Open a guide, copy its questions or print it for your next conversation.',
-          btnPrintAll: 'Print all field guides',
           chkTitle: '3-Step Manager Checklist',
           btnCopy: 'Copy guide',
-          btnTrySim: 'Practise conversation',
-          g1Tag: 'Guide 01 · Delegation',
-          g1Q: '“Which decision can you make without waiting for me?”',
-          g1Why: 'Stops routine escalations from piling up on the director’s desk by turning vague expectations into explicit authority limits.',
+          btnCopyChk: 'Copy checklist',
+          btnTrySim: 'Try a scenario',
+          lblTry: 'Try it now:',
+          g1Tag: 'Delegation guide',
+          g1Title: 'Which decisions still need you?',
+          g1Intro: 'Use these questions in your next one-to-one. Pick one recurring decision you want to hand over.',
+          g1q1: 'Which decision can you make without waiting for me?',
+          g1q2: 'What cost, timing or risk limits need to hold?',
+          g1q3: 'When should we discuss the decision together?',
+          g1Try: 'Record one decision the team made without escalation this week. Review the reasoning together.',
           g1c1: 'List three recurring approvals from last week that a supervisor could safely own.',
           g1c2: 'Define the exact ceiling (budget, SLA, or risk trigger) where escalation is still required.',
           g1c3: 'Ask supervisors to bring two options and one recommendation before asking for sign-off.',
-          g2Tag: 'Guide 02 · Negotiation',
-          g2Q: '“What does one hour of downtime cost the buyer — and who can validate that?”',
-          g2Why: 'Moves B2B sales conversations away from reflexive price matching back to verified business risk and operational impact.',
+          g2Tag: 'Negotiation preparation',
+          g2Title: 'Before you answer a discount request',
+          g2Intro: 'Ask the salesperson to bring one open proposal. Review the answers before deciding on a price.',
+          g2q1: 'Are the scope, response times and warranties comparable?',
+          g2q2: 'What does an hour of downtime cost the buyer? Who can validate that?',
+          g2q3: 'If the price changes, what can we agree on volume, scope or payment terms?',
+          g2Try: 'Write down one question for the buyer and one concession limit that requires a manager’s approval.',
           g2c1: 'Verify whether the competing offer matches scope, warranty, and response time line by line.',
           g2c2: 'Quantify one tangible operational cost of delay or rework with the buyer’s operations lead.',
           g2c3: 'Never concede price without receiving a clear commercial trade-off (volume, term, or scope).',
-          g3Tag: 'Guide 03 · Handover',
-          g3Q: '“Who is responsible right now, and when will the next person receive it?”',
-          g3Why: 'Eliminates silent gaps between sales, operations, and customer delivery when projects cross departmental lines.',
+          g3Tag: 'Handover guide',
+          g3Title: 'The meeting is over. Who owns the decision?',
+          g3Intro: 'Before closing a cross-functional meeting, ask the person taking the work to confirm three things.',
+          g3q1: 'What needs to be delivered and what counts as done?',
+          g3q2: 'Who is responsible and when will the next person receive it?',
+          g3q3: 'Who needs to know immediately if the schedule slips?',
+          g3Try: 'Use this format: “I will deliver ___ to ___ by ___. If something gets in the way, I will contact ___.”',
           g3c1: 'Name a single owner for the current stage — never leave responsibility assigned to “the team”.',
           g3c2: 'Confirm five mandatory specification items before the next unit accepts the handover.',
           g3c3: 'Agree on the exact timestamp when the external customer receives confirmation.',
@@ -466,25 +616,38 @@
           eyebrow: 'Wawasan',
           heroH1: 'Bawa satu pertanyaan ke rapat berikutnya.',
           heroLead: 'Tiga panduan singkat untuk dipakai bersama tim. Buka panduan, salin pertanyaannya, atau cetak untuk diskusi.',
-          btnPrintAll: 'Cetak semua panduan',
           chkTitle: 'Daftar Periksa 3 Langkah Manajer',
           btnCopy: 'Salin panduan',
-          btnTrySim: 'Coba percakapan',
-          g1Tag: 'Panduan 01 · Delegasi',
-          g1Q: '“Keputusan apa yang boleh Anda ambil tanpa menunggu saya?”',
-          g1Why: 'Menghentikan penumpukan keputusan rutin di meja pimpinan dengan mengubah ekspektasi umum menjadi batas wewenang yang tegas.',
+          btnCopyChk: 'Salin daftar periksa',
+          btnTrySim: 'Coba simulasi',
+          lblTry: 'Coba sekarang:',
+          g1Tag: 'Panduan delegasi',
+          g1Title: 'Keputusan mana yang masih harus lewat Anda?',
+          g1Intro: 'Gunakan tiga pertanyaan ini di pertemuan empat mata berikutnya. Pilih satu keputusan berulang yang ingin Anda lepaskan.',
+          g1q1: 'Keputusan apa yang boleh Anda ambil tanpa menunggu saya?',
+          g1q2: 'Batas biaya, waktu, atau risiko apa yang tidak boleh dilewati?',
+          g1q3: 'Dalam situasi apa kita perlu membahasnya bersama?',
+          g1Try: 'Catat satu keputusan yang berhasil diambil tim tanpa eskalasi minggu ini. Tinjau alasannya bersama.',
           g1c1: 'Catat tiga persetujuan rutin minggu lalu yang sebenarnya aman diputuskan supervisor.',
           g1c2: 'Tentukan batas konkret (anggaran, SLA, atau risiko) kapan eskalasi tetap diperlukan.',
           g1c3: 'Biasakan supervisor membawa dua opsi dan satu rekomendasi sebelum meminta persetujuan.',
-          g2Tag: 'Panduan 02 · Negosiasi',
-          g2Q: '“Berapa biaya satu jam gangguan bagi pembeli — dan siapa yang bisa memvalidasinya?”',
-          g2Why: 'Menggeser percakapan penjualan B2B dari obral diskon kembali ke risiko operasional dan dampak bisnis yang terverifikasi.',
+          g2Tag: 'Persiapan negosiasi',
+          g2Title: 'Sebelum membalas permintaan diskon',
+          g2Intro: 'Minta penjual membawa satu penawaran yang masih terbuka. Tinjau jawabannya sebelum memutuskan harga.',
+          g2q1: 'Apakah lingkup, waktu respons, dan garansinya setara?',
+          g2q2: 'Berapa biaya satu jam gangguan bagi pembeli? Siapa yang bisa memvalidasinya?',
+          g2q3: 'Jika harga harus berubah, apa yang dapat disepakati terkait volume, lingkup, atau tempo pembayaran?',
+          g2Try: 'Tulis satu pertanyaan untuk pembeli dan satu batas konsesi yang perlu persetujuan manajer.',
           g2c1: 'Cocokkan lingkup layanan, garansi, dan waktu respons kompetitor baris demi baris.',
           g2c2: 'Hitung satu dampak biaya operasional dari keterlambatan bersama tim operasi pembeli.',
           g2c3: 'Jangan berikan potongan harga tanpa pertukaran nilai yang jelas (volume, tenor, atau lingkup).',
-          g3Tag: 'Panduan 03 · Serah Terima',
-          g3Q: '“Siapa yang bertanggung jawab saat ini, dan kapan pihak berikutnya menerimanya?”',
-          g3Why: 'Menghilangkan jeda senyap antara tim penjualan, operasional, dan layanan pelanggan saat proyek berpindah divisi.',
+          g3Tag: 'Panduan serah terima',
+          g3Title: 'Rapat usai. Siapa yang memegang keputusan?',
+          g3Intro: 'Sebelum menutup rapat lintas fungsi, minta penerima pekerjaan mengulang kembali tiga hal berikut.',
+          g3q1: 'Hasil apa yang harus tersedia dan seperti apa kriteria selesai?',
+          g3q2: 'Siapa yang bertanggung jawab dan kapan pihak berikutnya menerimanya?',
+          g3q3: 'Siapa yang harus segera diberi tahu jika jadwal berubah?',
+          g3Try: 'Gunakan format: “Saya akan menyerahkan ___ kepada ___ paling lambat ___. Jika ada hambatan, saya akan menghubungi ___.”',
           g3c1: 'Tetapkan satu penanggung jawab tunggal untuk tahap aktif — jangan sekadar menunjuk “tim”.',
           g3c2: 'Pastikan lima rincian spesifikasi wajib lengkap sebelum unit berikutnya menerima pekerjaan.',
           g3c3: 'Sepakati tenggat waktu pasti kapan pelanggan menerima jawaban konfirmasi.',
