@@ -12,6 +12,49 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400..600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/site.css?v=5" />
   <style>
+    .services-intro {
+      background: #F2F6F9;
+      padding: clamp(48px, 6.5vw, 84px) 0;
+      border-bottom: 1px solid #DDE5ED;
+    }
+    .services-intro-grid {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: clamp(32px, 5vw, 68px);
+      align-items: center;
+    }
+    .services-intro .eyebrow { margin-bottom: 16px; }
+    .services-intro h1 {
+      font-size: clamp(2.25rem, 4.3vw, 3.65rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+    .services-intro-lead {
+      font-size: clamp(1rem, 1.35vw, 1.12rem);
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+    .services-intro-media {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(7, 27, 48, 0.10);
+      border: 1px solid rgba(7, 27, 48, 0.06);
+      background: #FFFFFF;
+    }
+    .services-intro-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 16 / 10.4;
+    }
+    @media (max-width: 960px) {
+      .services-intro-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
     /* BTS-Inspired Oversized Dark Navy Interactive Service Directory */
     .dir-layout {
       margin-top: 40px;
@@ -303,22 +346,17 @@
   </div>
 
   <main>
-    <section class="page-hero">
-      <div class="page-hero-bg">
-        <img src="../assets/hero-keynote.jpg" alt="EKSELENSI corporate training and executive facilitation ballroom" />
-      </div>
-      <div class="container page-hero-inner">
-        <div class="page-hero-content">
-          <div class="breadcrumb"><a href="../" data-i18n="crumbHome">Home</a> / <span data-i18n="navSvc">Services</span></div>
-          <div class="hero-eyebrow" data-i18n="eyebrow">Six Collaboration Formats</div>
-          <h1 data-i18n-html="heroH1">Workshop, coaching, or <em>capability academy?</em></h1>
-          <p class="page-hero-lead" data-i18n="heroLead">
-            One difficult conversation can be sharpened in a focused workshop. Shifting how an entire division leads, sells, and executes takes a multi-month academy backed by manager coaching. Facilitated in English or Bahasa Indonesia.
+    <section class="services-intro">
+      <div class="container services-intro-grid">
+        <div class="reveal">
+          <div class="eyebrow" data-i18n="eyebrow">Services</div>
+          <h1 data-i18n="heroH1">Choose a format that fits the work.</h1>
+          <p class="services-intro-lead" data-i18n="heroLead">
+            Each programme reflects the roles, business challenge and time available. We facilitate in English or Bahasa Indonesia.
           </p>
-          <div class="page-hero-actions">
-            <a href="#directory" class="btn btn-primary" data-i18n="heroBtn1">Explore six formats</a>
-            <a href="#curriculum" class="btn btn-ghost-dark" data-i18n="heroBtn2">Browse 18 priority modules</a>
-          </div>
+        </div>
+        <div class="services-intro-media reveal reveal-delay-1">
+          <img src="../assets/services-keynote.webp" loading="eager" alt="A keynote session with EKSELENSI" />
         </div>
       </div>
     </section>
@@ -626,9 +664,9 @@
     window.EKSELENSI.init({
       i18n: {
         en: {
-          eyebrow: 'Six Collaboration Formats',
-          heroH1: 'Workshop, coaching, or <em>capability academy?</em>',
-          heroLead: 'One difficult conversation can be sharpened in a focused workshop. Shifting how an entire division leads, sells, and executes takes a multi-month academy backed by manager coaching. Facilitated in English or Bahasa Indonesia.',
+          eyebrow: 'Services',
+          heroH1: 'Choose a format that fits the work.',
+          heroLead: 'Each programme reflects the roles, business challenge and time available. We facilitate in English or Bahasa Indonesia.',
           heroBtn1: 'Explore six formats',
           heroBtn2: 'Browse 18 priority modules',
           dirEye: 'Interactive Format Directory',
@@ -662,9 +700,9 @@
           ctaBtn: 'Discuss with EKSELENSI'
         },
         id: {
-          eyebrow: 'Enam Pilihan Kerja Sama',
-          heroH1: 'Lokakarya, coaching, atau <em>akademi kapabilitas?</em>',
-          heroLead: 'Satu percakapan sulit dapat diasah dalam lokakarya terfokus. Mengubah cara satu divisi memimpin, menjual, dan mengeksekusi membutuhkan akademi multi-bulan yang didukung coaching atasan. Fasilitasi tersedia dalam Bahasa Indonesia atau Inggris.',
+          eyebrow: 'Layanan',
+          heroH1: 'Pilih format yang sesuai dengan tujuan tim.',
+          heroLead: 'Setiap program dirancang sesuai peran, tantangan, dan waktu yang tersedia. Fasilitasi dalam bahasa Indonesia atau Inggris.',
           heroBtn1: 'Jelajahi enam format',
           heroBtn2: 'Lihat 18 modul prioritas',
           dirEye: 'Direktori Layanan Interaktif',
