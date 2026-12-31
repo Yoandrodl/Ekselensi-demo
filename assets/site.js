@@ -26,9 +26,9 @@
       demoNote: 'Demo Preview — ekselensi.id',
       simKicker: 'Executive Decision Simulator',
       simTitle: 'Try how EKSELENSI trains real judgment',
-      simTabSales: 'Sales',
       simTabLead: 'Leadership',
-      simTabExec: 'Execution',
+      simTabSales: 'Sales',
+      simTabExec: 'Team execution',
       simGuideLink: 'Open the practice guide'
     },
     id: {
@@ -44,160 +44,142 @@
       demoNote: 'Pratinjau Demo — ekselensi.id',
       simKicker: 'Simulasi Keputusan Eksekutif',
       simTitle: 'Coba cara EKSELENSI melatih ketajaman keputusan',
-      simTabSales: 'Penjualan',
       simTabLead: 'Kepemimpinan',
-      simTabExec: 'Eksekusi',
+      simTabSales: 'Penjualan',
+      simTabExec: 'Eksekusi tim',
       simGuideLink: 'Buka panduan praktik'
     }
   };
 
   window.EKSELENSI.SIM_DATA = {
-    sales: {
+    lead: {
       en: {
-        label: 'The buyer wants you to match a competitor’s price. What would you say first?',
-        text: '“Your competitor is 10% cheaper.”',
+        text: '“Every decision comes back to me.”',
+        label: 'A supervisor asks you to choose the team schedule for the third time this week. What do you do?',
         opts: [
           {
-            text: '“We can match that if you order today.”',
+            text: 'Choose the schedule so work can start.',
             good: false,
-            head: 'Risk: Margin Erosion',
-            body: 'You may close faster, yet you offered a concession before verifying whether their scope, SLA, and warranty actually match.'
+            body: 'Fast today, but the decision may return tomorrow. Set limits within which the supervisor can make the call.'
           },
           {
-            text: '“Our price is higher because our quality is better.”',
-            good: false,
-            head: 'Risk: Unverified Pitch',
-            body: 'Ask how the buyer measures quality. What happens to their operation if delivery or repair is delayed?'
-          },
-          {
-            text: '“What does that offer include, especially if a machine breaks down?”',
+            text: 'Ask for two options and a recommendation, then agree on decision limits.',
             good: true,
-            head: 'EKSELENSI Approach: Defend Value Before Price',
-            body: 'Comparing response SLA and lost production cost reframes a 10% price gap into verified risk protection.'
+            body: 'The supervisor practises judgement. Agree on when to ask for help, for example when overtime costs would exceed a set limit.'
+          },
+          {
+            text: 'Give the supervisor full control from today.',
+            good: false,
+            body: 'Authority needs boundaries. Clarify the service standards and cost limits that must hold.'
           }
         ]
       },
       id: {
-        label: 'Pembeli meminta Anda menyamai harga pesaing. Apa yang Anda ucapkan lebih dulu?',
-        text: '“Pesaing Anda 10% lebih murah.”',
+        text: '“Semua keputusan harus lewat saya.”',
+        label: 'Seorang supervisor meminta Anda memilih jadwal kerja timnya untuk ketiga kalinya minggu ini. Bagaimana Anda merespons?',
         opts: [
           {
-            text: '“Kami samakan harganya jika Bapak pesan hari ini.”',
+            text: 'Saya pilihkan jadwal supaya pekerjaan segera jalan.',
             good: false,
-            head: 'Risiko: Margin Langsung Tergerus',
-            body: 'Transaksi mungkin lebih cepat, namun Anda memberi konsesi sebelum memeriksa apakah lingkup dan SLA kompetitor setara.'
+            body: 'Cepat untuk hari ini, tetapi keputusan serupa bisa kembali besok. Tetapkan batas yang memungkinkan supervisor memutuskan sendiri.'
           },
           {
-            text: '“Harga kami lebih tinggi karena kualitas kami lebih baik.”',
-            good: false,
-            head: 'Risiko: Klaim Tanpa Bukti Terukur',
-            body: 'Tanyakan cara pembeli mengukur kualitas. Apa dampak operasionalnya jika pengiriman atau perbaikan terlambat?'
-          },
-          {
-            text: '“Penawaran itu mencakup apa saja, terutama jika terjadi gangguan?”',
+            text: 'Saya minta dua opsi dan rekomendasinya, lalu sepakati batas kewenangannya.',
             good: true,
-            head: 'Pendekatan EKSELENSI: Kunci Nilai Sebelum Harga',
-            body: 'Membandingkan waktu respons dan biaya operasional yang terhenti mengubah selisih 10% menjadi proteksi risiko.'
+            body: 'Supervisor berlatih mengambil keputusan. Sepakati kapan ia perlu meminta bantuan, misalnya saat biaya lembur melewati batas.'
+          },
+          {
+            text: 'Saya serahkan semua keputusan kepadanya mulai hari ini.',
+            good: false,
+            body: 'Kewenangan perlu disertai batas. Jelaskan standar layanan dan batas biaya yang tidak boleh terlewati.'
           }
         ]
       }
     },
-    lead: {
+    sales: {
       en: {
-        label: 'A supervisor escalates a routine client complaint straight to your desk again. What do you say?',
-        text: '“Can you handle this client call for me?”',
+        text: '“Your competitor is 10% cheaper.”',
+        label: 'The buyer wants you to match a competitor’s price. What would you say first?',
         opts: [
           {
-            text: '“Give me the number — I’ll settle it right now.”',
+            text: '“We can match that if you order today.”',
             good: false,
-            head: 'Risk: Permanent Bottleneck',
-            body: 'You fix today’s fire, but reinforce the habit that routine escalations always return to your desk.'
+            body: 'You may close quickly, but you have offered a concession before understanding the comparison. Check the scope and consequences first.'
           },
           {
-            text: '“Just figure it out yourself and update me later.”',
+            text: '“Our price is higher because our quality is better.”',
             good: false,
-            head: 'Risk: Inconsistent Execution',
-            body: 'Delegating without explicit authority limits triggers hesitation or avoidable mistakes with key clients.'
+            body: 'Quality matters when the buyer can describe its impact. Ask what happens when service is delayed.'
           },
           {
-            text: '“Bring two options within your limit — which one do you recommend?”',
+            text: '“What does that offer include, especially if a machine breaks down?”',
             good: true,
-            head: 'EKSELENSI Approach: Coach Decision Judgment',
-            body: 'Asking for options and confirming boundaries builds supervisor ownership while keeping commercial risk controlled.'
+            body: 'Now you can compare like with like. Explore response times, the cost of lost production per hour and the risk the buyer can accept.'
           }
         ]
       },
       id: {
-        label: 'Supervisor kembali melempar keluhan rutin klien ke meja Anda. Apa respons pertama Anda?',
-        text: '“Bisa bantu tangani telepon klien ini?”',
+        text: '“Pesaing Anda 10% lebih murah.”',
+        label: 'Pembeli meminta harga yang sama dengan pesaing. Apa yang Anda katakan lebih dulu?',
         opts: [
           {
-            text: '“Kirim nomornya — biar saya bereskan sekarang.”',
+            text: '“Kami bisa menyamai harganya kalau Bapak pesan sekarang.”',
             good: false,
-            head: 'Risiko: Penumpukan Keputusan Permanen',
-            body: 'Masalah hari ini selesai, namun Anda memperkuat kebiasaan bahwa eskalasi rutin selalu kembali ke atasan.'
+            body: 'Anda mendapat peluang menutup transaksi cepat, tetapi memberi konsesi sebelum memahami syarat pembanding. Periksa dulu lingkup dan konsekuensinya.'
           },
           {
-            text: '“Selesaikan sendiri dulu, nanti kabari hasilnya.”',
+            text: '“Harga kami lebih tinggi karena kualitas kami lebih baik.”',
             good: false,
-            head: 'Risiko: Kualitas Tidak Konsisten',
-            body: 'Mendelegasikan tanpa batas wewenang jelas memicu keraguan atau kesalahan di hadapan klien penting.'
+            body: 'Kualitas baru bermakna jika pembeli bisa menjelaskan dampaknya. Tanyakan apa yang terjadi jika layanan terlambat.'
           },
           {
-            text: '“Siapkan dua opsi sesuai batasmu — mana yang kamu rekomendasikan?”',
+            text: '“Apa saja yang termasuk dalam penawaran itu, terutama saat mesin berhenti?”',
             good: true,
-            head: 'Pendekatan EKSELENSI: Latih Ketajaman Keputusan',
-            body: 'Meminta opsi dan menegaskan batas kewenangan menumbuhkan kemandirian supervisor tanpa kehilangan kendali risiko.'
+            body: 'Pertanyaan ini membuka perbandingan yang setara. Gali waktu respons, biaya produksi yang hilang per jam, dan toleransi pelanggan terhadap risiko.'
           }
         ]
       }
     },
     exec: {
       en: {
-        label: 'Sales closed a priority order, but Operations says specifications arrived incomplete. Your first step?',
-        text: '“Specs are missing — we can’t process this.”',
+        text: '“The customer needs a firm date.”',
+        label: 'Sales wants to promise Friday delivery. Operations has not confirmed capacity. What comes first?',
         opts: [
           {
-            text: 'Escalate blame in a group email so everyone takes it seriously.',
+            text: 'Promise Friday to reassure the customer.',
             good: false,
-            head: 'Risk: Defensive Silos',
-            body: 'Public blame slows future handovers and pushes units to protect themselves instead of the customer.'
+            body: 'The customer gets false certainty. Decide who will check capacity before committing to a date.'
           },
           {
-            text: 'Ask both sides to sort it out informally over chat each time.',
-            good: false,
-            head: 'Risk: Repeated Silent Delays',
-            body: 'Ad-hoc chats patch one order yet guarantee the exact same missing details next month.'
-          },
-          {
-            text: '“Let’s lock a 5-item handover checklist and one named owner before sign-off.”',
+            text: 'Assign someone to check capacity and give the customer a time for confirmation.',
             good: true,
-            head: 'EKSELENSI Approach: Fix the Handover System',
-            body: 'One crisp checklist, capacity confirmation, and a single owner remove friction across every future order.'
+            body: 'The customer knows when to expect an answer. The team has an owner, a deadline and one source of information.'
+          },
+          {
+            text: 'Forward the email to everyone in operations.',
+            good: false,
+            body: 'A longer recipient list can obscure responsibility. Ask one person to accept the task and confirm the deadline.'
           }
         ]
       },
       id: {
-        label: 'Sales menutup pesanan prioritas, tetapi Operasional mengeluh spesifikasi tidak lengkap. Langkah pertama?',
-        text: '“Spesifikasinya kurang — belum bisa diproses.”',
+        text: '“Pelanggan sudah minta tanggal pasti.”',
+        label: 'Tim penjualan ingin menjanjikan pengiriman hari Jumat. Operasi belum memastikan kapasitas. Apa langkah pertama?',
         opts: [
           {
-            text: 'Tegur keras di grup email agar semua pihak lebih serius.',
+            text: 'Menjanjikan Jumat agar pelanggan tenang.',
             good: false,
-            head: 'Risiko: Silo Semakin Defensif',
-            body: 'Menyalahkan di forum terbuka membuat tiap unit saling bertahan alih-alih mempercepat layanan pelanggan.'
+            body: 'Pelanggan mendapat kepastian semu. Sebelum menjanjikan tanggal, sepakati siapa yang memastikan kapasitas.'
           },
           {
-            text: 'Minta kedua tim berkoordinasi lewat chat setiap ada pesanan.',
-            good: false,
-            head: 'Risiko: Keterlambatan Berulang',
-            body: 'Koordinasi dadakan menambal satu pesanan, tetapi masalah yang sama akan terulang bulan depan.'
-          },
-          {
-            text: '“Mari kunci checklist 5 poin dan satu penanggung jawab sebelum serah terima.”',
+            text: 'Menunjuk satu orang untuk mengecek kapasitas dan menjanjikan waktu konfirmasi.',
             good: true,
-            head: 'Pendekatan EKSELENSI: Perbaiki Sistem Serah Terima',
-            body: 'Checklist singkat dan satu pemilik tugas menghilangkan jeda senyap pada seluruh pesanan berikutnya.'
+            body: 'Pelanggan tahu kapan akan menerima jawaban. Tim juga punya penanggung jawab, batas waktu, dan satu sumber informasi.'
+          },
+          {
+            text: 'Meneruskan email ke seluruh tim operasi.',
+            good: false,
+            body: 'Makin banyak penerima belum tentu memperjelas tanggung jawab. Minta satu orang menerima tugas dan mengonfirmasi tenggatnya.'
           }
         ]
       }
@@ -208,7 +190,7 @@
     opts = opts || {};
     var pageI18n = opts.i18n || { en: {}, id: {} };
     var onLangChange = opts.onLangChange || function () {};
-    var activeSim = 'sales';
+    var activeSim = 'lead';
 
     function applyLang(nextLang) {
       window.EKSELENSI.lang = nextLang;
@@ -289,10 +271,12 @@
         b.addEventListener('click', function () {
           wrap.querySelectorAll('.sim-opt').forEach(function (o) { o.classList.remove('selected'); });
           b.classList.add('selected');
-          var guideHref = modal.dataset.guideHref || '../insights/';
-          var guideTxt = SHARED_I18N[window.EKSELENSI.lang].simGuideLink;
+          var baseHref = modal.dataset.guideHref || '../insights/';
+          var gHash = key === 'lead' ? '#guide-delegation' : (key === 'sales' ? '#guide-negotiation' : '#guide-handover');
+          var guideHref = baseHref.indexOf('#') === 0 ? gHash : baseHref + gHash;
+          var guideTxt = SHARED_I18N[window.EKSELENSI.lang].simGuideLink + ' →';
           fb.className = 'sim-feedback show ' + (opt.good ? 'good' : 'warn');
-          fb.innerHTML = '<strong>' + opt.head + '</strong>' + opt.body +
+          fb.innerHTML = opt.body +
             '<div style="margin-top:10px;"><a href="' + guideHref + '" class="editorial-link" style="font-size:0.86rem;">' + guideTxt + '</a></div>';
         });
         wrap.appendChild(b);
@@ -305,7 +289,7 @@
 
     function openSim(key) {
       if (!modal) return;
-      renderSim(key || 'sales');
+      renderSim(key || 'lead');
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';

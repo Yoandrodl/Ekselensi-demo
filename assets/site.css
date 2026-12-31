@@ -804,7 +804,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   line-height: 1.52;
 }
 .sim-feedback.show { display: block; }
-.sim-feedback.warn { background: #FFF7ED; border-left: 4px solid var(--orange); color: #7C2D12; }
+.sim-feedback.warn { background: #FDF2F5; border-left: 4px solid #D96B8A; color: #6B1F38; }
 .sim-feedback.good { background: #ECFDF5; border-left: 4px solid #16A34A; color: #14532D; }
 .sim-feedback strong { display: block; margin-bottom: 4px; font-size: 0.98rem; letter-spacing: -0.01em; }
 
@@ -824,7 +824,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 26px 20px; }
   .footer-grid > :first-child,
   .footer-grid > .footer-contact-list { grid-column: 1 / -1; }
-  .modal-card { padding: 22px 18px; }
+  .modal-card { padding: 20px 16px; }
+  .modal-bar { gap: 8px; }
+  .sim-topics { gap: 4px; }
+  .sim-topic-btn { padding: 6px 8px; font-size: 0.72rem; }
+  .modal-close { width: 30px; height: 30px; font-size: 1.15rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
