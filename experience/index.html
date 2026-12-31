@@ -84,23 +84,42 @@
     .sector-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
-      margin: 26px 0 36px;
+      gap: 8px;
+      margin: 26px 0 30px;
     }
     .sector-tag {
-      padding: 7px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
       background: var(--surface);
-      border: 1px solid var(--hairline);
+      border: 1px solid #D8E2EC;
       font-size: 0.84rem;
       font-weight: 700;
       color: var(--navy);
+      cursor: pointer;
+      transition: all 200ms var(--ease-expo);
+    }
+    .sector-tag:hover {
+      border-color: var(--navy);
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .sector-tag.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(7, 27, 48, 0.14);
+    }
+    .sector-count {
+      opacity: 0.72;
+      font-weight: 600;
+      margin-left: 4px;
+      font-size: 0.78rem;
     }
 
     .logo-wall {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
     .logo-tile {
       background: #FFFFFF;
@@ -112,6 +131,11 @@
       align-items: center;
       justify-content: center;
       transition: transform 240ms var(--ease-expo), box-shadow 240ms ease, border-color 220ms ease;
+      animation: logoFadeIn 280ms var(--ease-expo);
+    }
+    @keyframes logoFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .logo-tile:hover {
       transform: translateY(-3px);
@@ -119,11 +143,36 @@
       box-shadow: 0 12px 26px rgba(7, 27, 48, 0.06);
     }
     .logo-tile img {
-      max-height: 40px;
+      max-height: 42px;
       max-width: 100%;
       width: auto;
       height: auto;
       object-fit: contain;
+    }
+
+    .logo-more-wrap {
+      margin-top: 26px;
+      text-align: center;
+    }
+    .btn-more-logos {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 220ms var(--ease-expo);
+    }
+    .btn-more-logos:hover {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #FFFFFF;
+      transform: translateY(-1px);
     }
 
     .sep-note {
@@ -262,33 +311,12 @@
           <h2 class="section-title" data-i18n="clTitle">Organisations we have partnered with.</h2>
         </div>
 
-        <div class="sector-pills reveal reveal-delay-1" id="sector-pills"></div>
+        <div class="sector-pills reveal reveal-delay-1" id="sector-pills" role="tablist" aria-label="Filter clients by sector"></div>
 
-        <div class="logo-wall reveal reveal-delay-2">
-          <div class="logo-tile"><img src="../assets/logos/astra.png" alt="PT Astra International Tbk" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/bca.png" alt="Bank Central Asia" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/pertamina.png" alt="PT Pertamina" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/pfizer.png" alt="Pfizer" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/schneider.png" alt="Schneider Electric" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/telkomsel.png" alt="Telkomsel" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/mandiri.png" alt="Bank Mandiri" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/bri.png" alt="Bank BRI" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/bni.png" alt="Bank BNI" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/allianz.png" alt="Allianz" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/prudential.png" alt="Prudential" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/auto2000.png" alt="Auto2000" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/ahm.png" alt="Astra Honda Motor" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/samsung.png" alt="Samsung" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/lg.png" alt="LG Electronics" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/djarum.png" alt="Djarum" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/kemenkeu.png" alt="Kementerian Keuangan RI" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/binus.png" alt="BINUS University" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/ojk.png" alt="Otoritas Jasa Keuangan (OJK)" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/cimb.png" alt="CIMB Niaga" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/petronas.png" alt="Petronas" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/totalenergies.png" alt="TotalEnergies" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/medco.png" alt="MedcoEnergi" loading="eager" /></div>
-          <div class="logo-tile"><img src="../assets/logos/adaro.png" alt="Adaro Indonesia" loading="eager" /></div>
+        <div class="logo-wall reveal reveal-delay-2" id="logo-wall" aria-live="polite"></div>
+
+        <div class="logo-more-wrap" id="logo-more-wrap">
+          <button type="button" class="btn-more-logos" id="btn-more-logos"></button>
         </div>
 
         <div class="sep-note reveal" data-i18n="sepNote">
@@ -392,10 +420,118 @@
 
   <script src="../assets/site.js?v=3"></script>
   <script>
-    var SECTORS = {
-      en: ['Banking & Finance', 'Insurance', 'Automotive & Mobility', 'Oil, Gas & Energy', 'Pharmaceutical & Healthcare', 'Telecommunications', 'Manufacturing & Industrial', 'FMCG & Consumer Goods', 'Technology & Electronics', 'Higher Education', 'Government & SOEs'],
-      id: ['Perbankan & Keuangan', 'Asuransi', 'Otomotif & Mobilitas', 'Energi & Migas', 'Farmasi & Kesehatan', 'Telekomunikasi', 'Manufaktur & Industri', 'FMCG & Barang Konsumsi', 'Teknologi & Elektronik', 'Pendidikan Tinggi', 'Pemerintahan & BUMN']
-    };
+    var CLIENTS = [
+      { file: 'astra.png', name: 'PT Astra International Tbk', sec: 'auto' },
+      { file: 'bca.png', name: 'Bank Central Asia (BCA)', sec: 'bank' },
+      { file: 'pertamina.png', name: 'PT Pertamina (Persero)', sec: 'energy' },
+      { file: 'pfizer.png', name: 'Pfizer Indonesia', sec: 'pharma' },
+      { file: 'schneider.png', name: 'Schneider Electric', sec: 'mfg' },
+      { file: 'telkomsel.png', name: 'Telkomsel', sec: 'telco' },
+      { file: 'mandiri.png', name: 'Bank Mandiri', sec: 'bank' },
+      { file: 'bri.png', name: 'Bank BRI', sec: 'bank' },
+      { file: 'bni.png', name: 'Bank BNI', sec: 'bank' },
+      { file: 'cimb.png', name: 'CIMB Niaga', sec: 'bank' },
+      { file: 'allianz.png', name: 'Allianz', sec: 'ins' },
+      { file: 'prudential.png', name: 'Prudential', sec: 'ins' },
+      { file: 'aia.png', name: 'AIA Indonesia', sec: 'ins' },
+      { file: 'auto2000.png', name: 'Auto2000', sec: 'auto' },
+      { file: 'ahm.png', name: 'PT Astra Honda Motor', sec: 'auto' },
+      { file: 'daihatsu.png', name: 'Daihatsu', sec: 'auto' },
+      { file: 'samsung.png', name: 'Samsung', sec: 'tech' },
+      { file: 'lg.png', name: 'LG Electronics', sec: 'tech' },
+      { file: 'petronas.png', name: 'Petronas', sec: 'energy' },
+      { file: 'totalenergies.png', name: 'TotalEnergies', sec: 'energy' },
+      { file: 'medco.png', name: 'MedcoEnergi', sec: 'energy' },
+      { file: 'adaro.png', name: 'Adaro Indonesia', sec: 'energy' },
+      { file: 'ojk.png', name: 'Otoritas Jasa Keuangan (OJK)', sec: 'gov' },
+      { file: 'kemenkeu.png', name: 'Kementerian Keuangan RI', sec: 'gov' },
+      { file: 'bcalife.png', name: 'BCA Life', sec: 'ins' },
+      { file: 'brilife.png', name: 'BRI Life', sec: 'ins' },
+      { file: 'asuransiastra.png', name: 'Asuransi Astra', sec: 'ins' },
+      { file: 'paninlife.png', name: 'Panin Dai-Ichi Life', sec: 'ins' },
+      { file: 'astraotoparts.png', name: 'Astra Otoparts', sec: 'auto' },
+      { file: 'trakindo.png', name: 'Trakindo Utama', sec: 'mfg' },
+      { file: 'pupukkaltim.png', name: 'Pupuk Kaltim', sec: 'mfg' },
+      { file: 'cnooc.png', name: 'CNOOC', sec: 'energy' },
+      { file: 'inpex.png', name: 'Inpex', sec: 'energy' },
+      { file: 'petrochina.png', name: 'PetroChina', sec: 'energy' },
+      { file: 'enseval.png', name: 'Enseval Putera Megatrading', sec: 'pharma' },
+      { file: 'galenium.png', name: 'Galenium Pharmasia', sec: 'pharma' },
+      { file: 'ioh.png', name: 'Indosat Ooredoo Hutchison', sec: 'telco' },
+      { file: 'linknet.png', name: 'LinkNet', sec: 'telco' },
+      { file: 'djarum.png', name: 'Djarum', sec: 'fmcg' },
+      { file: 'sunpride.png', name: 'Sunpride', sec: 'fmcg' },
+      { file: 'frisianflag.png', name: 'Frisian Flag Indonesia', sec: 'fmcg' },
+      { file: 'indolakto.png', name: 'Indolakto', sec: 'fmcg' },
+      { file: 'perfetti.png', name: 'Perfetti Van Melle', sec: 'fmcg' },
+      { file: 'datascrip.png', name: 'Datascrip', sec: 'tech' },
+      { file: 'bpjs.png', name: 'BPJS Kesehatan', sec: 'gov' },
+      { file: 'injourney.png', name: 'InJourney Airports', sec: 'gov' },
+      { file: 'binus.png', name: 'BINUS University', sec: 'edu' },
+      { file: 'unpar.png', name: 'Universitas Katolik Parahyangan (UNPAR)', sec: 'edu' }
+    ];
+
+    var SECTORS = [
+      { key: 'all',    en: 'All Sectors',                id: 'Semua Sektor' },
+      { key: 'bank',   en: 'Banking & Finance',          id: 'Perbankan & Keuangan' },
+      { key: 'ins',    en: 'Insurance',                  id: 'Asuransi' },
+      { key: 'auto',   en: 'Automotive & Mobility',      id: 'Otomotif & Mobilitas' },
+      { key: 'energy', en: 'Energy & Oil/Gas',           id: 'Energi & Migas' },
+      { key: 'pharma', en: 'Pharma & Healthcare',        id: 'Farmasi & Kesehatan' },
+      { key: 'telco',  en: 'Telecommunications',         id: 'Telekomunikasi' },
+      { key: 'mfg',    en: 'Manufacturing & Industrial', id: 'Manufaktur & Industri' },
+      { key: 'fmcg',   en: 'FMCG & Consumer Goods',      id: 'FMCG & Konsumsi' },
+      { key: 'tech',   en: 'Technology & Electronics',   id: 'Teknologi & Elektronik' },
+      { key: 'edu',    en: 'Higher Education',           id: 'Pendidikan Tinggi' },
+      { key: 'gov',    en: 'Government & SOE',           id: 'Pemerintahan & BUMN' }
+    ];
+
+    var activeSector = 'all';
+    var showAllLogos = false;
+
+    function renderClients() {
+      var l = window.EKSELENSI.lang;
+      var pillsWrap = document.getElementById('sector-pills');
+      pillsWrap.innerHTML = SECTORS.map(function (s) {
+        var count = s.key === 'all' ? CLIENTS.length : CLIENTS.filter(function (c) { return c.sec === s.key; }).length;
+        var act = s.key === activeSector ? ' active' : '';
+        return '<button type="button" class="sector-tag' + act + '" data-sec="' + s.key + '" role="tab" aria-selected="' + (s.key === activeSector) + '">' +
+          (l === 'id' ? s.id : s.en) + '<span class="sector-count">(' + count + ')</span></button>';
+      }).join('');
+
+      pillsWrap.querySelectorAll('.sector-tag').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeSector = btn.dataset.sec;
+          if (activeSector !== 'all') showAllLogos = false;
+          renderClients();
+        });
+      });
+
+      var filtered = activeSector === 'all'
+        ? CLIENTS
+        : CLIENTS.filter(function (c) { return c.sec === activeSector; });
+
+      var visible = (activeSector === 'all' && !showAllLogos) ? filtered.slice(0, 24) : filtered;
+      document.getElementById('logo-wall').innerHTML = visible.map(function (c, idx) {
+        return '<div class="logo-tile" title="' + c.name + '"><img src="../assets/logos/' + c.file + '" alt="' + c.name + '" loading="' + (idx < 12 ? 'eager' : 'lazy') + '" /></div>';
+      }).join('');
+
+      var moreWrap = document.getElementById('logo-more-wrap');
+      var moreBtn = document.getElementById('btn-more-logos');
+      if (activeSector === 'all' && filtered.length > 24) {
+        moreWrap.style.display = 'block';
+        moreBtn.textContent = showAllLogos
+          ? (l === 'id' ? 'Ringkas tampilan (24 logo) ↑' : 'Show fewer (24 logos) ↑')
+          : (l === 'id' ? 'Tampilkan semua ' + filtered.length + ' klien ↓' : 'Show all ' + filtered.length + ' clients ↓');
+      } else {
+        moreWrap.style.display = 'none';
+      }
+    }
+
+    document.getElementById('btn-more-logos').addEventListener('click', function () {
+      showAllLogos = !showAllLogos;
+      renderClients();
+    });
 
     window.EKSELENSI.init({
       i18n: {
@@ -460,9 +596,7 @@
       },
       onLangChange: function (l) {
         document.getElementById('stat-part').innerHTML = (l === 'id' ? '40.000' : '40,000') + '<span>+</span>';
-        document.getElementById('sector-pills').innerHTML = SECTORS[l].map(function (s) {
-          return '<span class="sector-tag">' + s + '</span>';
-        }).join('');
+        renderClients();
       }
     });
   </script>
