@@ -464,37 +464,13 @@
       </div>
     </section>
 
-    <!-- Quick Side-by-Side Table for HR & L&D -->
-    <section class="section">
-      <div class="container">
-        <div class="reveal">
-          <div class="eyebrow" data-i18n="tblEye">Quick Comparison for HR &amp; L&amp;D</div>
-          <h2 class="section-title" data-i18n="tblTitle">All six formats at a glance.</h2>
-        </div>
-
-        <div class="cmp-wrap reveal reveal-delay-1">
-          <table class="cmp-table">
-            <thead>
-              <tr>
-                <th data-i18n="thSvc">Service</th>
-                <th data-i18n="thWhen">When to Choose</th>
-                <th data-i18n="thDeliv">Deliverables</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="cmp-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
     <section class="cta-band">
       <div class="container cta-band-inner reveal">
         <div>
-          <h2 data-i18n="ctaH">Unsure whether to run a workshop or an academy?</h2>
-          <p data-i18n="ctaP">Share your target roles and business objective — we will recommend the leanest format that still drives measurable habits.</p>
+          <h2 data-i18n="ctaH">What needs to change in your team?</h2>
+          <p data-i18n="ctaP">Bring one example from work. We’ll discuss what to practise and how to tell whether it’s working.</p>
         </div>
-        <a href="../contact/" class="btn btn-primary" data-i18n="ctaBtn">Discuss with EKSELENSI</a>
+        <a href="../contact/" class="btn btn-primary" data-i18n="ctaBtn">Discuss your priorities</a>
       </div>
     </section>
   </main>
@@ -655,7 +631,9 @@
       var lblW = l === 'id' ? 'Kapan:' : 'When:';
       var lblD = l === 'id' ? 'Hasil:' : 'Output:';
       var keys = ['academy', 'workshop', 'coaching', 'alignment', 'advisory', 'keynote'];
-      document.getElementById('cmp-tbody').innerHTML = keys.map(function (k) {
+      var tbody = document.getElementById('cmp-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = keys.map(function (k) {
         var c = SVCS[k][l];
         return '<tr>' +
           '<td class="cmp-name">' + c.name + '</td>' +
@@ -709,9 +687,9 @@
           thSvc: 'Service',
           thWhen: 'When to Choose',
           thDeliv: 'Deliverables',
-          ctaH: 'Unsure whether to run a workshop or an academy?',
-          ctaP: 'Share your target roles and business objective — we will recommend the leanest format that still drives measurable habits.',
-          ctaBtn: 'Discuss with EKSELENSI'
+          ctaH: 'What needs to change in your team?',
+          ctaP: 'Bring one example from work. We’ll discuss what to practise and how to tell whether it’s working.',
+          ctaBtn: 'Discuss your priorities'
         },
         id: {
           eyebrow: 'Layanan',
@@ -745,9 +723,9 @@
           thSvc: 'Layanan',
           thWhen: 'Kapan Dipilih',
           thDeliv: 'Hasil Kerja',
-          ctaH: 'Masih menimbang antara lokakarya atau akademi?',
-          ctaP: 'Bagikan profil peserta dan target bisnis Anda — kami bantu rekomendasikan format paling efektif.',
-          ctaBtn: 'Diskusi bersama EKSELENSI'
+          ctaH: 'Apa yang perlu berubah di tim Anda?',
+          ctaP: 'Bawa satu contoh dari pekerjaan sehari-hari. Kita bahas apa yang perlu dilatih dan bagaimana menilai hasilnya.',
+          ctaBtn: 'Diskusikan kebutuhan tim'
         }
       },
       onLangChange: function () {
