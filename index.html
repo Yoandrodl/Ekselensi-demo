@@ -65,7 +65,7 @@
       --orange-soft: #FF7A48;
       --orange-hover: #D94814;
       --canvas: #FFFFFF;
-      --surface: #F6F8FB;
+      --surface: #F2F6F9;
       --ink: #0A1E33;
       --muted: #4C6178;
       --hairline: #E3EAF2;
@@ -1395,34 +1395,90 @@
     .copy-q-btn:hover { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
     .copy-q-btn.copied { background: #15803D; border-color: #15803D; color: #FFFFFF; }
 
-    /* ================= CLOSING CTA BAND (DEEP NAVY + BRIEF BUILDER) ================= */
+    /* ================= CLOSING DEEP NAVY BAND (SERVICES TEASER + CTA BAR) ================= */
     .closing-cta {
       background: var(--navy);
       color: #FFFFFF;
-      padding: clamp(72px, 8vw, 108px) 0;
+      padding: clamp(68px, 7.5vw, 96px) 0;
     }
 
-    .closing-grid {
+    .navy-svc-grid {
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: clamp(32px, 5vw, 72px);
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: clamp(32px, 5vw, 64px);
       align-items: center;
+      padding-bottom: clamp(52px, 6vw, 72px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .closing-copy h2 {
-      font-size: clamp(2.15rem, 4vw, 3.2rem);
+    .navy-svc-photo {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .navy-svc-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .navy-svc-copy .eyebrow {
+      color: var(--orange-soft);
+      margin-bottom: 14px;
+    }
+
+    .navy-svc-copy h2 {
+      font-size: clamp(2rem, 3.6vw, 3rem);
       line-height: 1.1;
       letter-spacing: -0.03em;
       font-weight: 800;
+      color: #FFFFFF;
       margin-bottom: 18px;
     }
 
-    .closing-copy p {
-      font-size: 1.08rem;
-      line-height: 1.7;
-      color: rgba(226, 232, 240, 0.85);
-      max-width: 44ch;
+    .navy-svc-copy p {
+      font-size: 1.05rem;
+      line-height: 1.68;
+      color: rgba(226, 232, 240, 0.86);
+      max-width: 48ch;
       margin-bottom: 28px;
+    }
+
+    .navy-cta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding-top: clamp(44px, 5vw, 60px);
+    }
+
+    .navy-cta-bar h2 {
+      font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .navy-cta-bar p {
+      font-size: 1.04rem;
+      line-height: 1.65;
+      color: rgba(226, 232, 240, 0.84);
+      max-width: 56ch;
+    }
+
+    .navy-cta-bar .btn {
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 920px) {
+      .navy-svc-grid { grid-template-columns: 1fr; gap: 28px; }
+      .navy-cta-bar { flex-direction: column; align-items: flex-start; }
     }
 
     .brief-panel {
@@ -1896,10 +1952,10 @@
             In integrated programmes, managers test the real business cases and coaching tools before their team enters the room. When everyone returns to work on Monday, leaders already know what to observe and ask.
           </p>
           <div class="journey-cta-row">
-            <button type="button" class="editorial-link" id="open-sim-approach">
-              <span data-i18n="appCta">Test the 10% discount case</span>
+            <a href="./approach/" class="editorial-link">
+              <span data-i18n="appCta">Explore the five stages</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </button>
+            </a>
           </div>
         </div>
 
@@ -1947,7 +2003,36 @@
       </div>
     </section>
 
-    <!-- ================= REAL CLIENT LOGOS (IMAGE ASSETS + MARQUEE) ================= -->
+    <!-- ================= DEEP NAVY SERVICES TEASER + CLOSING CTA (CLIENT LAYOUT) ================= -->
+    <section class="closing-cta" id="services">
+      <div class="container">
+        <div class="navy-svc-grid">
+          <div class="navy-svc-photo reveal">
+            <img src="./assets/exp-ballroom.jpg" alt="Putera Lengkong addressing a corporate leadership conference" loading="lazy" />
+          </div>
+          <div class="navy-svc-copy reveal reveal-delay-1">
+            <div class="eyebrow" data-i18n="svcEyebrow">Our services</div>
+            <h2 data-i18n="svcTitle">Workshop, coaching or academy?</h2>
+            <p data-i18n="svcLead">
+              A workshop can help someone tackle a difficult conversation. Changing how an entire division leads sales reviews takes repeated practice and coaching.
+            </p>
+            <a href="./services/" class="btn btn-white" data-i18n="svcBtn">Compare six services</a>
+          </div>
+        </div>
+
+        <div class="navy-cta-bar reveal" id="contact">
+          <div>
+            <h2 data-i18n="ctaTitle">What needs to change in your team?</h2>
+            <p data-i18n="ctaLead">
+              Bring one example from work. We’ll discuss what to practise and how to tell whether it’s working.
+            </p>
+          </div>
+          <a href="./contact/" class="btn btn-primary" data-i18n="ctaDirectBtn">Discuss your priorities</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REAL CLIENT LOGOS (PLACED AT BOTTOM ABOVE FOOTER) ================= -->
     <section class="clients-section" id="experience">
       <div class="container">
         <div class="clients-head reveal">
@@ -2021,44 +2106,6 @@
             <div class="marquee-logo" aria-hidden="true"><img src="./assets/logos/telkomsel.png" alt="" loading="eager" /></div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ================= CLOSING DEEP NAVY CTA + BRIEF BUILDER ================= -->
-    <section class="closing-cta" id="contact">
-      <div class="container closing-grid">
-        <div class="closing-copy reveal">
-          <h2 data-i18n="ctaTitle">What needs to change in your team?</h2>
-          <p data-i18n="ctaLead">
-            Bring one real example from everyday work. We will map what needs to be trained, how managers reinforce it, and how to evaluate measurable results.
-          </p>
-          <a href="https://wa.me/6281310092248" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="ctaDirectBtn">Discuss your team's needs</a>
-        </div>
-
-        <form class="brief-panel reveal reveal-delay-1" id="brief-form">
-          <div class="field">
-            <label for="q1" data-i18n="fQ1Label">1. Which business result matters most?</label>
-            <select id="q1">
-              <option value="Leadership ownership & faster decisions" data-i18n="fOpt1">Leadership ownership &amp; faster decisions</option>
-              <option value="Protecting sales margin & deal conversion" data-i18n="fOpt2">Protecting sales margin &amp; deal conversion</option>
-              <option value="Cross-functional teamwork & execution" data-i18n="fOpt3">Cross-functional teamwork &amp; execution</option>
-              <option value="Executive coaching or annual capability academy" data-i18n="fOpt4">Executive coaching or annual capability academy</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="q2" data-i18n="fQ2Label">2. Who needs to be involved?</label>
-            <input type="text" id="q2" placeholder="e.g., 25 sales managers &amp; regional heads" />
-          </div>
-          <div class="field">
-            <label for="q3" data-i18n="fQ3Label">3. What should people do differently at work?</label>
-            <input type="text" id="q3" placeholder="e.g., Quantify business value before giving discounts" />
-          </div>
-          <div class="brief-actions">
-            <button type="submit" class="btn btn-primary" data-i18n="fSendWa">Send brief via WhatsApp</button>
-            <button type="button" class="btn btn-ghost-dark" id="copy-brief-btn" data-i18n="fCopyDraft">Copy draft</button>
-          </div>
-          <div class="brief-status" id="brief-status" aria-live="polite"></div>
-        </form>
       </div>
     </section>
   </main>
@@ -2162,7 +2209,7 @@
           appEyebrow: "EKSELENSI Performance Journey",
           appTitle: "Managers learn first.",
           appLead: "In integrated programmes, managers test the real business cases and coaching tools before their team enters the room. When everyone returns to work on Monday, leaders already know what to observe and ask.",
-          appCta: "Test the 10% discount case",
+          appCta: "Explore the five stages",
           st1Name: "Diagnose",
           st1Desc: "Review real proposals, team bottlenecks, and leadership expectations before writing a single slide.",
           st1Art: "Output: Baseline & Training Needs Brief",
@@ -2180,9 +2227,9 @@
           st5Art: "Output: Progress Review & Next Actions",
           expEyebrow: "Cross-Industry Experience",
           expSub: "Trusted by 450+ organisations across 11 industry sectors in Indonesia & ASEAN",
-          svcEyebrow: "EKSELENSI Services",
-          svcTitle: "Workshop, coaching, or academy?",
-          svcLead: "One difficult conversation can be sharpened in a focused workshop. Shifting how an entire division leads, sells, and executes takes a multi-month capability academy backed by coaching.",
+          svcEyebrow: "Our services",
+          svcTitle: "Workshop, coaching or academy?",
+          svcLead: "A workshop can help someone tackle a difficult conversation. Changing how an entire division leads sales reviews takes repeated practice and coaching.",
           svcBtn: "Compare six services",
           s1Title: "Capability Academies",
           s1Desc: "Multi-month leadership and sales programmes aligned to business KPIs, workplace projects, and sponsor reviews.",
@@ -2227,8 +2274,8 @@
           copyBtn: "Copy question",
           copiedBtn: "Copied ✓",
           ctaTitle: "What needs to change in your team?",
-          ctaLead: "Bring one real example from everyday work. We will map what needs to be trained, how managers reinforce it, and how to evaluate measurable results.",
-          ctaDirectBtn: "Discuss your team's needs",
+          ctaLead: "Bring one example from work. We’ll discuss what to practise and how to tell whether it’s working.",
+          ctaDirectBtn: "Discuss your priorities",
           fQ1Label: "1. Which business result matters most?",
           fOpt1: "Leadership ownership & faster decisions",
           fOpt2: "Protecting sales margin & deal conversion",
@@ -2274,7 +2321,7 @@
           appEyebrow: "EKSELENSI Performance Journey",
           appTitle: "Manajer belajar lebih dulu.",
           appLead: "Dalam program terpadu, manajer mencoba kasus bisnis nyata dan alat coaching sebelum tim mengikuti pelatihan. Saat tim kembali bekerja, manajer sudah tahu apa yang perlu diamati dan ditanyakan.",
-          appCta: "Uji kasus diskon 10%",
+          appCta: "Lihat lima tahapnya",
           st1Name: "Diagnosis",
           st1Desc: "Meninjau proposal aktual, hambatan tim, dan ekspektasi pimpinan sebelum menyusun satu slide pun.",
           st1Art: "Hasil: Ringkasan Kebutuhan & Kondisi Awal",
@@ -2292,9 +2339,9 @@
           st5Art: "Hasil: Tinjauan Kemajuan & Tindak Lanjut",
           expEyebrow: "Pengalaman Lintas Industri",
           expSub: "Dipercaya 450+ perusahaan lintas 11 sektor industri di Indonesia & ASEAN",
-          svcEyebrow: "Layanan EKSELENSI",
+          svcEyebrow: "Layanan kami",
           svcTitle: "Lokakarya, coaching, atau akademi?",
-          svcLead: "Satu percakapan sulit bisa dilatih dalam lokakarya terfokus. Mengubah cara satu divisi memimpin, menjual, dan mengeksekusi membutuhkan akademi multi-bulan yang didukung coaching.",
+          svcLead: "Satu percakapan sulit bisa dilatih dalam lokakarya. Mengubah cara satu divisi memimpin rapat penjualan memerlukan praktik berulang dan coaching.",
           svcBtn: "Bandingkan enam layanan",
           s1Title: "Akademi Kepemimpinan & Penjualan",
           s1Desc: "Program pengembangan multi-bulan yang selaras dengan KPI bisnis, proyek lapangan, dan tinjauan sponsor.",
@@ -2339,7 +2386,7 @@
           copyBtn: "Salin pertanyaan",
           copiedBtn: "Tersalin ✓",
           ctaTitle: "Apa yang perlu berubah di tim Anda?",
-          ctaLead: "Bawa satu contoh nyata dari pekerjaan sehari-hari. Kita bahas apa yang perlu dilatih, bagaimana atasan mendampingi, dan bagaimana menilai hasilnya.",
+          ctaLead: "Bawa satu contoh dari pekerjaan sehari-hari. Kita bahas apa yang perlu dilatih dan bagaimana menilai hasilnya.",
           ctaDirectBtn: "Diskusikan kebutuhan tim",
           fQ1Label: "1. Hasil bisnis apa yang paling penting?",
           fOpt1: "Kepemilikan keputusan & kecepatan manajer",
@@ -2698,8 +2745,10 @@
           if (dict[k]) el.textContent = dict[k];
         });
         document.getElementById("hero-h1").innerHTML = dict.heroHtml;
-        document.getElementById("q2").placeholder = dict.fQ2Ph;
-        document.getElementById("q3").placeholder = dict.fQ3Ph;
+        var q2El = document.getElementById("q2");
+        var q3El = document.getElementById("q3");
+        if (q2El) q2El.placeholder = dict.fQ2Ph;
+        if (q3El) q3El.placeholder = dict.fQ3Ph;
 
         document.querySelectorAll(".count-num").forEach(function (el) {
           el.textContent = formatStat(parseInt(el.dataset.target, 10), el.dataset.format);
@@ -2742,7 +2791,8 @@
       }
 
       document.getElementById("open-sim-hero").addEventListener("click", function () { openSim("lead"); });
-      document.getElementById("open-sim-approach").addEventListener("click", function () { openSim("sales"); });
+      var openSimApp = document.getElementById("open-sim-approach");
+      if (openSimApp) openSimApp.addEventListener("click", function () { openSim("sales"); });
       document.getElementById("open-sim-inline").addEventListener("click", function () {
         openSim(this.dataset.sim || "lead");
       });
@@ -2801,18 +2851,24 @@
           : "Hello EKSELENSI team, we would like to discuss a capability programme:\n- Business priority: " + r1 + "\n- Audience: " + r2 + "\n- Desired workplace shift: " + r3);
       }
 
-      document.getElementById("brief-form").addEventListener("submit", function (e) {
-        e.preventDefault();
-        window.open("https://wa.me/6281310092248?text=" + encodeURIComponent(buildDraft()), "_blank", "noopener");
-      });
+      var briefForm = document.getElementById("brief-form");
+      if (briefForm) {
+        briefForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          window.open("https://wa.me/6281310092248?text=" + encodeURIComponent(buildDraft()), "_blank", "noopener");
+        });
+      }
 
-      document.getElementById("copy-brief-btn").addEventListener("click", function () {
-        var draft = buildDraft();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(draft).catch(function () {});
-        }
-        document.getElementById("brief-status").textContent = i18n[lang].draftCopied;
-      });
+      var copyBriefBtn = document.getElementById("copy-brief-btn");
+      if (copyBriefBtn) {
+        copyBriefBtn.addEventListener("click", function () {
+          var draft = buildDraft();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(draft).catch(function () {});
+          }
+          document.getElementById("brief-status").textContent = i18n[lang].draftCopied;
+        });
+      }
 
       /* ===== COOL BUT REFINED MOTION ENGINE ===== */
       var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
