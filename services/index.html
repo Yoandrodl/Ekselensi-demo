@@ -55,27 +55,33 @@
     @media (max-width: 960px) {
       .services-intro-grid { grid-template-columns: 1fr; gap: 28px; }
     }
-    /* BTS-Inspired Oversized Dark Navy Interactive Service Directory */
+    /* Light Editorial Interactive Service Directory (Client Header + White Canvas + Interactive Brief Card) */
     .dir-layout {
-      margin-top: 40px;
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: clamp(28px, 5vw, 64px);
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(32px, 5vw, 64px);
       align-items: start;
     }
-    .dir-list { border-top: 1px solid rgba(255, 255, 255, 0.14); }
+    .dir-head {
+      margin-bottom: 28px;
+    }
+    .dir-head .section-lead {
+      margin-top: 10px;
+      max-width: 46ch;
+    }
+    .dir-list { border-top: 1px solid #E2E8F0; }
     .dir-row {
       width: 100%;
       text-align: left;
       background: transparent;
       border: 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 22px 4px;
+      border-bottom: 1px solid #E2E8F0;
+      padding: 20px 4px;
       display: grid;
-      grid-template-columns: 38px 1fr auto;
+      grid-template-columns: 36px 1fr auto;
       align-items: center;
       gap: 14px;
-      color: #FFFFFF;
+      color: var(--navy);
       position: relative;
       transition: color 220ms ease;
     }
@@ -92,57 +98,63 @@
       transition: transform 420ms var(--ease-expo);
     }
     .dir-row:hover::after, .dir-row.active::after { transform: scaleX(1); }
-    .dir-num { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; color: var(--orange-soft); }
+    .dir-num { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; color: var(--orange); }
     .dir-name {
-      font-size: clamp(1.22rem, 2.05vw, 1.62rem);
+      font-size: clamp(1.16rem, 1.9vw, 1.48rem);
       font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.22;
+      line-height: 1.24;
+      color: var(--navy);
       transition: transform 340ms var(--ease-expo), color 220ms ease;
     }
     .dir-row:hover .dir-name, .dir-row.active .dir-name {
-      color: var(--orange-soft);
+      color: var(--orange);
       transform: translateX(10px);
     }
     .dir-arrow {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.45);
+      color: #94A3B8;
       transition: color 220ms ease, transform 300ms var(--ease-expo);
     }
     .dir-row:hover .dir-arrow, .dir-row.active .dir-arrow {
-      color: var(--orange-soft);
+      color: var(--orange);
       transform: translateX(4px);
     }
 
     .brief-sticky {
       position: sticky;
       top: 100px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #F2F6F9;
+      border: 1px solid #DDE5ED;
       border-radius: 16px;
       overflow: hidden;
+      box-shadow: 0 20px 44px rgba(7, 27, 48, 0.08);
       transition: opacity 220ms ease;
     }
     .brief-sticky.swapping { opacity: 0.35; }
-    .brief-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--navy-deep); }
-    .brief-media img { width: 100%; height: 100%; object-fit: cover; }
-    .brief-body { padding: 28px; }
+    .brief-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--navy); }
+    .brief-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brief-body { padding: 26px; }
     .brief-kicker {
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--orange-soft);
-      margin-bottom: 8px;
+      color: var(--orange);
+      margin-bottom: 6px;
     }
-    .brief-body h3 { font-size: 1.52rem; color: #FFFFFF; margin-bottom: 12px; line-height: 1.2; }
+    .brief-body h3 { font-size: 1.46rem; color: var(--navy); margin-bottom: 14px; line-height: 1.2; font-weight: 800; }
     .brief-pair { display: grid; gap: 12px; margin-bottom: 22px; }
     .brief-item {
-      padding: 13px 15px;
+      padding: 14px 16px;
       border-radius: 10px;
-      background: rgba(4, 18, 34, 0.52);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-left: 3.5px solid var(--orange);
+    }
+    .brief-item:nth-child(2) {
+      border-left-color: var(--blue);
     }
     .brief-item small {
       display: block;
@@ -150,10 +162,10 @@
       font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--orange-soft);
+      color: var(--navy);
       margin-bottom: 4px;
     }
-    .brief-item span { font-size: 0.92rem; color: rgba(241, 245, 249, 0.88); line-height: 1.55; }
+    .brief-item span { font-size: 0.92rem; color: var(--muted); line-height: 1.58; }
 
     /* 18-Module 2026-2027 Matrix */
     .topic-pills {
@@ -361,17 +373,18 @@
       </div>
     </section>
 
-    <!-- BTS-Inspired Oversized Interactive Directory (Dark Navy) -->
-    <section class="section section-dark" id="directory">
+    <!-- Light Editorial Interactive Directory (Client Left Header + Interactive Format Brief) -->
+    <section class="section" id="directory">
       <div class="container">
-        <div class="reveal">
-          <div class="eyebrow" data-i18n="dirEye">Interactive Format Directory</div>
-          <h2 class="section-title" data-i18n-html="dirTitle">Select a format to inspect <em>deliverables.</em></h2>
-          <p class="section-lead" data-i18n="dirLead">Clicking “Discuss this service” carries your chosen format straight into the Contact brief form.</p>
-        </div>
-
         <div class="dir-layout">
-          <div class="dir-list reveal" role="tablist" aria-label="Six EKSELENSI services">
+          <div class="dir-left">
+            <div class="dir-head reveal">
+              <div class="eyebrow" data-i18n="dirEye">Six service formats</div>
+              <h2 class="section-title" data-i18n="dirTitle">Which one fits?</h2>
+              <p class="section-lead" data-i18n="dirLead">Open each service to see when it fits and what your team takes away.</p>
+            </div>
+
+            <div class="dir-list reveal" role="tablist" aria-label="Six EKSELENSI services">
             <button type="button" class="dir-row active" data-svc="academy" role="tab" aria-selected="true">
               <span class="dir-num">01</span>
               <span class="dir-name" data-i18n="s1Name">Capability Academies</span>
@@ -402,6 +415,7 @@
               <span class="dir-name" data-i18n="s6Name">Keynotes &amp; Strategic Facilitation</span>
               <span class="dir-arrow">&rarr;</span>
             </button>
+            </div>
           </div>
 
           <aside class="brief-sticky reveal reveal-delay-1" id="brief-card" aria-live="polite">
@@ -669,9 +683,9 @@
           heroLead: 'Each programme reflects the roles, business challenge and time available. We facilitate in English or Bahasa Indonesia.',
           heroBtn1: 'Explore six formats',
           heroBtn2: 'Browse 18 priority modules',
-          dirEye: 'Interactive Format Directory',
-          dirTitle: 'Select a format to inspect <em>deliverables.</em>',
-          dirLead: 'Clicking “Discuss this service” carries your chosen format straight into the Contact brief form.',
+          dirEye: 'Six service formats',
+          dirTitle: 'Which one fits?',
+          dirLead: 'Open each service to see when it fits and what your team takes away.',
           s1Name: 'Capability Academies',
           s2Name: 'Applied Training & Workshops',
           s3Name: 'Coaching & Mentoring',
@@ -705,9 +719,9 @@
           heroLead: 'Setiap program dirancang sesuai peran, tantangan, dan waktu yang tersedia. Fasilitasi dalam bahasa Indonesia atau Inggris.',
           heroBtn1: 'Jelajahi enam format',
           heroBtn2: 'Lihat 18 modul prioritas',
-          dirEye: 'Direktori Layanan Interaktif',
-          dirTitle: 'Pilih format untuk melihat <em>hasil kerjanya.</em>',
-          dirLead: 'Tombol “Bahas layanan ini” otomatis membawa pilihan format Anda langsung ke formulir kontak.',
+          dirEye: 'Enam bentuk layanan',
+          dirTitle: 'Kapan memilihnya?',
+          dirLead: 'Buka setiap layanan untuk melihat kegunaan dan hasil kerja yang disiapkan.',
           s1Name: 'Akademi Kepemimpinan & Penjualan',
           s2Name: 'Pelatihan & Lokakarya Terapan',
           s3Name: 'Coaching & Mentoring',
