@@ -84,7 +84,7 @@
     }
     .principle-card p { font-size: 0.94rem; color: rgba(226, 232, 240, 0.84); line-height: 1.65; }
 
-    /* Interactive 5-Stage Reading Focus-Zoom Rows */
+    /* Interactive 5-Stage Reading Focus-Zoom Rows (Clean White Cards + Brand Typography Accents) */
     .longsteps-head {
       margin-bottom: clamp(28px, 4vw, 44px);
     }
@@ -96,14 +96,11 @@
     .longsteps {
       list-style: none;
       display: grid;
-      gap: 14px;
+      gap: 12px;
       margin-bottom: 34px;
     }
 
     .longstep-row {
-      --st-accent: #0E76BC;
-      --st-bg: #F0F7FF;
-      --st-badge-bg: rgba(14, 118, 188, 0.12);
       position: relative;
       display: grid;
       grid-template-columns: 0.78fr 1.22fr 1fr;
@@ -111,34 +108,25 @@
       padding: clamp(22px, 2.8vw, 30px) clamp(20px, 2.8vw, 28px);
       border-radius: 14px;
       background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-left: 4px solid var(--st-accent);
+      border: 1px solid #E5ECF3;
       align-items: start;
       transform: scale(0.99);
-      opacity: 0.76;
+      opacity: 0.72;
       transition:
         transform 380ms var(--ease-expo),
         opacity 320ms ease,
-        background-color 320ms ease,
         box-shadow 380ms var(--ease-expo),
         border-color 280ms ease;
       will-change: transform, opacity;
       cursor: default;
     }
 
-    .longstep-row[data-stage="1"] { --st-accent: #0E76BC; --st-bg: #F0F7FF; --st-badge-bg: rgba(14, 118, 188, 0.12); }
-    .longstep-row[data-stage="2"] { --st-accent: #D97706; --st-bg: #FFFBEB; --st-badge-bg: rgba(217, 119, 6, 0.13); }
-    .longstep-row[data-stage="3"] { --st-accent: #F25B24; --st-bg: #FFF5F0; --st-badge-bg: rgba(242, 91, 36, 0.13); }
-    .longstep-row[data-stage="4"] { --st-accent: #0D9488; --st-bg: #F0FDFA; --st-badge-bg: rgba(13, 148, 136, 0.13); }
-    .longstep-row[data-stage="5"] { --st-accent: #4F46E5; --st-bg: #EEF2FF; --st-badge-bg: rgba(79, 70, 229, 0.12); }
-
     .longstep-row.is-focused {
       transform: scale(1.028);
       opacity: 1;
-      background: var(--st-bg);
-      border-color: rgba(15, 23, 42, 0.08);
-      border-left-color: var(--st-accent);
-      box-shadow: 0 20px 42px rgba(7, 27, 48, 0.10);
+      background: #FFFFFF;
+      border-color: #CBD5E1;
+      box-shadow: 0 20px 44px rgba(7, 27, 48, 0.09);
       z-index: 2;
     }
 
@@ -152,22 +140,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 34px;
-      height: 30px;
+      min-width: 32px;
+      height: 28px;
       padding: 0 8px;
-      border-radius: 8px;
-      background: var(--st-badge-bg);
-      color: var(--st-accent);
-      font-size: 0.78rem;
+      border-radius: 7px;
+      background: rgba(242, 91, 36, 0.10);
+      color: var(--orange);
+      font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       transition: background-color 280ms ease, color 280ms ease, transform 320ms var(--ease-expo);
     }
 
     .longstep-row.is-focused .longstep-badge {
-      background: var(--st-accent);
+      background: var(--orange);
       color: #FFFFFF;
-      transform: scale(1.06);
+      transform: scale(1.05);
     }
 
     .longstep-row h3 {
@@ -175,7 +163,11 @@
       font-weight: 800;
       color: var(--navy);
       letter-spacing: -0.02em;
-      transition: color 240ms ease;
+      transition: color 260ms ease;
+    }
+
+    .longstep-row.is-focused h3 {
+      color: var(--blue);
     }
 
     .longstep-core p {
@@ -186,15 +178,12 @@
     }
 
     .longstep-output {
-      display: inline-block;
-      font-size: 0.9rem;
+      display: block;
+      font-size: 0.92rem;
       font-weight: 700;
-      color: var(--navy);
+      color: #C2410C;
       line-height: 1.5;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(7, 27, 48, 0.07);
+      transition: color 240ms ease;
     }
 
     .longstep-example {
@@ -305,25 +294,7 @@
       </div>
     </section>
 
-    <!-- Core Differentiator -->
-    <section class="section">
-      <div class="container principle-grid">
-        <div class="reveal">
-          <div class="eyebrow" data-i18n="prEye">Why Programmes Stick</div>
-          <h2 class="section-title" data-i18n="prTitle">Training fails when managers are left outside the room.</h2>
-          <p class="section-lead" data-i18n="prLead">
-            In integrated EKSELENSI programmes, line managers walk through the business cases and coaching checklists before their team enters training. When everyone returns to work on Monday, leaders already know which conversations to observe and how to evaluate progress.
-          </p>
-        </div>
-        <div class="principle-card reveal reveal-delay-1">
-          <div class="k" data-i18n="prCardK">THE CORE PRINCIPLE</div>
-          <blockquote data-i18n="prQuote">&ldquo;We start with a decision that affects your business. Your team practises with a case they recognise. Managers coach them as they apply it at work.&rdquo;</blockquote>
-          <p data-i18n="prCardP">Applicable to multi-month academies and integrated role development programmes.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5-Stage Reading Focus-Zoom Section (Client Copy + Color Accents + Hover/Scroll Magnify) -->
+    <!-- 5-Stage Reading Focus-Zoom Section (Client Copy + Brand Typography Accents) -->
     <section class="section">
       <div class="container">
         <div class="longsteps-head reveal">
