@@ -5,162 +5,160 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Approach — EKSELENSI Training &amp; Consulting Indonesia</title>
-  <meta name="description" content="Follow the 5-stage EKSELENSI Performance Journey end to end: Diagnose, Design, Practise, Apply, and Review — with managers learning first." />
+  <meta name="description" content="In integrated programmes, managers learn first. Follow the 5-stage EKSELENSI Performance Journey: Diagnose, Design, Practise, Apply, and Review." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071B30'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F25B24' font-family='Arial,sans-serif' font-weight='800' font-size='38'%3Ee%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400..600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/site.css?v=4" />
   <style>
-    .principle-grid {
+    /* Light Split Editorial Intro matching client reference */
+    .approach-intro {
+      background: #F2F6F9;
+      padding: clamp(48px, 6.5vw, 84px) 0;
+      border-bottom: 1px solid #DDE5ED;
+    }
+
+    .approach-intro-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: clamp(28px, 5vw, 60px);
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: clamp(32px, 5vw, 68px);
       align-items: center;
     }
-    .principle-card {
-      background: var(--navy);
-      color: #FFFFFF;
-      border-radius: 16px;
-      padding: 34px 32px;
-      box-shadow: 0 24px 54px rgba(7, 27, 48, 0.16);
+
+    .approach-intro .eyebrow {
+      margin-bottom: 16px;
     }
-    .principle-card .k {
-      font-size: 0.74rem;
+
+    .approach-intro h1 {
+      font-size: clamp(2.25rem, 4.3vw, 3.65rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
       font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--orange-soft);
-      margin-bottom: 12px;
-    }
-    .principle-card blockquote {
-      font-family: 'Fraunces', Georgia, serif;
-      font-style: italic;
-      font-size: 1.48rem;
-      line-height: 1.38;
-      margin-bottom: 18px;
-      color: #FFFFFF;
-    }
-    .principle-card p { font-size: 0.94rem; color: rgba(226, 232, 240, 0.84); line-height: 1.65; }
-
-    /* Live Scroll-Linked 5-Stage Walkthrough */
-    .walk-grid {
-      margin-top: 42px;
-      display: grid;
-      grid-template-columns: 0.82fr 1.18fr;
-      gap: clamp(28px, 5vw, 68px);
-      align-items: start;
-    }
-    .walk-sticky {
-      position: sticky;
-      top: 104px;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 16px;
-      padding: 28px;
-    }
-    .walk-case-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 8px;
-    }
-    .walk-sticky h3 { font-size: 1.35rem; color: var(--navy); line-height: 1.25; margin-bottom: 12px; }
-    .walk-sticky p { font-size: 0.94rem; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
-
-    .spine-wrap {
-      position: relative;
-      padding-left: 34px;
-    }
-    .spine-track {
-      position: absolute;
-      left: 7px;
-      top: 14px;
-      bottom: 14px;
-      width: 2px;
-      background: var(--hairline);
-    }
-    .spine-fill {
-      position: absolute;
-      left: 7px;
-      top: 14px;
-      width: 2px;
-      height: 0%;
-      background: linear-gradient(180deg, var(--orange), var(--blue));
-      transition: height 180ms linear;
-    }
-
-    .step-card {
-      position: relative;
-      background: #FFFFFF;
-      border: 1px solid var(--hairline);
-      border-radius: 14px;
-      padding: 26px 26px;
+      color: var(--navy);
       margin-bottom: 20px;
-      transition: border-color 280ms ease, box-shadow 300ms var(--ease-expo), transform 300ms var(--ease-expo);
     }
-    .step-card:last-child { margin-bottom: 0; }
-    .step-dot {
-      position: absolute;
-      left: -34px;
-      top: 30px;
-      width: 14px;
-      height: 14px;
-      border-radius: 999px;
+
+    .approach-intro-lead {
+      font-size: clamp(1rem, 1.35vw, 1.12rem);
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+
+    .approach-intro-media {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(7, 27, 48, 0.10);
+      border: 1px solid rgba(7, 27, 48, 0.06);
       background: #FFFFFF;
-      border: 2.5px solid #CBD5E1;
-      transition: all 280ms var(--ease-expo);
     }
-    .step-card.active-stage {
-      border-color: rgba(242, 91, 36, 0.45);
-      box-shadow: 0 18px 38px rgba(7, 27, 48, 0.08);
-      transform: translateX(4px);
+
+    .approach-intro-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 16 / 9.2;
     }
-    .step-card.active-stage .step-dot {
-      background: var(--orange);
-      border-color: var(--orange);
-      transform: scale(1.2);
-      box-shadow: 0 0 0 6px rgba(242, 91, 36, 0.14);
+
+    /* 5-Stage Editorial Rows (longsteps) */
+    .longsteps-head {
+      margin-bottom: clamp(32px, 4vw, 48px);
     }
-    .step-head {
+
+    .longsteps-head .section-lead {
+      margin-top: 12px;
+      max-width: 58ch;
+    }
+
+    .longsteps {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+      margin-bottom: 36px;
+    }
+
+    .longstep-row {
+      display: grid;
+      grid-template-columns: 0.72fr 1.2fr 1.08fr;
+      gap: clamp(18px, 3vw, 40px);
+      padding: clamp(24px, 3vw, 32px) 12px;
+      border-bottom: 1px solid var(--hairline);
+      align-items: start;
+      transition: background-color 220ms ease, padding-left 220ms var(--ease-expo);
+    }
+
+    .longstep-row:hover {
+      background: #F8FAFC;
+      padding-left: 18px;
+    }
+
+    .longstep-title {
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .longstep-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+    }
+
+    .longstep-row h3 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .longstep-core p {
+      font-size: 0.98rem;
+      line-height: 1.66;
+      color: var(--ink);
       margin-bottom: 10px;
     }
-    .step-num { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); }
-    .step-card h4 { font-size: 1.32rem; color: var(--navy); margin-bottom: 10px; }
-    .step-card > p { font-size: 0.96rem; color: var(--muted); line-height: 1.66; margin-bottom: 16px; }
 
-    .ev-bar {
-      padding: 12px 15px;
-      border-radius: 8px;
-      background: var(--surface);
-      border-left: 3px solid var(--blue);
-      font-size: 0.88rem;
+    .longstep-output {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
       color: var(--navy);
+      line-height: 1.5;
     }
-    .ev-bar strong { color: var(--blue); margin-right: 6px; }
 
-    .measure-box {
-      margin-top: 32px;
-      background: #FFFFFF;
-      border: 1px solid var(--hairline);
-      border-radius: 14px;
-      padding: 28px 30px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
+    .longstep-example {
+      font-size: 0.96rem;
+      line-height: 1.66;
+      color: var(--muted);
     }
-    .measure-box h3 { font-size: 1.18rem; color: var(--navy); margin-bottom: 8px; }
-    .measure-box p { font-size: 0.94rem; color: var(--muted); line-height: 1.65; }
 
-    @media (max-width: 960px) {
-      .principle-grid, .walk-grid, .measure-box { grid-template-columns: 1fr; }
-      .walk-sticky { position: static; }
+    .btn-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(7, 27, 48, 0.18);
+    }
+
+    .btn-navy:hover {
+      background: #0F2E4D;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(7, 27, 48, 0.24);
+    }
+
+    @media (max-width: 920px) {
+      .approach-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .longstep-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 22px 6px;
+      }
+      .longstep-row:hover {
+        padding-left: 10px;
+      }
     }
   </style>
 </head>
@@ -215,120 +213,101 @@
   </div>
 
   <main>
-    <section class="page-hero">
-      <div class="page-hero-bg">
-        <img src="../assets/page-approach.jpg" alt="Executive manager coaching a supervisor one-on-one in Jakarta" />
-      </div>
-      <div class="container page-hero-inner">
-        <div class="page-hero-content">
-          <div class="breadcrumb"><a href="../" data-i18n="crumbHome">Home</a> / <span data-i18n="navApp">Approach</span></div>
-          <div class="hero-eyebrow" data-i18n="eyebrow">EKSELENSI Performance Journey</div>
-          <h1 data-i18n-html="heroH1">Managers <em>learn first.</em></h1>
-          <p class="page-hero-lead" data-i18n="heroLead">
-            Follow one concrete sales problem from initial diagnosis through live workplace review — so you can see exactly what changes before, during, and after the workshop.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Core Differentiator -->
-    <section class="section section-surface">
-      <div class="container principle-grid">
+    <!-- Split Editorial Intro Hero -->
+    <section class="approach-intro">
+      <div class="container approach-intro-grid">
         <div class="reveal">
-          <div class="eyebrow" data-i18n="prEye">Why Programmes Stick</div>
-          <h2 class="section-title" data-i18n="prTitle">Training fails when managers are left outside the room.</h2>
-          <p class="section-lead" data-i18n="prLead">
-            In integrated EKSELENSI programmes, line managers walk through the business cases and coaching checklists before their team enters training. When everyone returns to work on Monday, leaders already know which conversations to observe and how to evaluate progress.
+          <div class="eyebrow" data-i18n="eyebrow">Approach</div>
+          <h1 data-i18n="heroH1">The real test comes back at work.</h1>
+          <p class="approach-intro-lead" data-i18n="heroLead">
+            In integrated programmes, managers learn first. They use the same tools to guide practice, observe work and discuss progress with their teams.
           </p>
         </div>
-        <div class="principle-card reveal reveal-delay-1">
-          <div class="k" data-i18n="prCardK">THE CORE PRINCIPLE</div>
-          <blockquote data-i18n="prQuote">&ldquo;We start with a decision that affects your business. Your team practises with a case they recognise. Managers coach them as they apply it at work.&rdquo;</blockquote>
-          <p data-i18n="prCardP">Applicable to multi-month academies and integrated role development programmes.</p>
+        <div class="approach-intro-media reveal reveal-delay-1">
+          <img src="../assets/approach-plan.jpg" loading="eager" alt="Colleagues reviewing a proposal and planning together" />
         </div>
       </div>
     </section>
 
-    <!-- End-to-End 5-Stage Walkthrough with Live Scroll Spine -->
+    <!-- 5 Stages, One Sales Example -->
     <section class="section">
       <div class="container">
+        <div class="longsteps-head reveal">
+          <div class="eyebrow" data-i18n="wkEye">EKSELENSI Performance Journey</div>
+          <h2 class="section-title" data-i18n="wkTitle">Five stages, one sales example.</h2>
+          <p class="section-lead" data-i18n="wkLead">This example shows how we might work with a team that brings up price too early.</p>
+        </div>
+
+        <ol class="longsteps">
+          <li class="longstep-row reveal">
+            <div class="longstep-title">
+              <span class="longstep-num">01</span>
+              <h3 data-i18n="st1T">Diagnose</h3>
+            </div>
+            <div class="longstep-core">
+              <p data-i18n="st1D">Identify the business result and observe the decisions that influence it.</p>
+              <strong class="longstep-output" data-i18n="st1O">Output: Needs brief and baseline.</strong>
+            </div>
+            <p class="longstep-example" data-i18n="st1E">The manager reviews recent proposals. At what point did the team bring up price?</p>
+          </li>
+
+          <li class="longstep-row reveal reveal-delay-1">
+            <div class="longstep-title">
+              <span class="longstep-num">02</span>
+              <h3 data-i18n="st2T">Design</h3>
+            </div>
+            <div class="longstep-core">
+              <p data-i18n="st2D">Agree with the sponsor on the target behaviour, cases and measures.</p>
+              <strong class="longstep-output" data-i18n="st2O">Output: A learning plan for each role.</strong>
+            </div>
+            <p class="longstep-example" data-i18n="st2E">Choose a relevant proposal. Build the simulation and observation criteria with the manager.</p>
+          </li>
+
+          <li class="longstep-row reveal reveal-delay-1">
+            <div class="longstep-title">
+              <span class="longstep-num">03</span>
+              <h3 data-i18n="st3T">Practise</h3>
+            </div>
+            <div class="longstep-core">
+              <p data-i18n="st3D">Participants rehearse the conversation, get feedback and try again.</p>
+              <strong class="longstep-output" data-i18n="st3O">Output: Simulation and feedback notes.</strong>
+            </div>
+            <p class="longstep-example" data-i18n="st3E">The buyer asks for a discount. The seller explores the cost of a delay before offering options.</p>
+          </li>
+
+          <li class="longstep-row reveal reveal-delay-2">
+            <div class="longstep-title">
+              <span class="longstep-num">04</span>
+              <h3 data-i18n="st4T">Apply</h3>
+            </div>
+            <div class="longstep-core">
+              <p data-i18n="st4D">Participants take a task back to work. Their manager observes and coaches.</p>
+              <strong class="longstep-output" data-i18n="st4O">Output: Field assignment and coaching guide.</strong>
+            </div>
+            <p class="longstep-example" data-i18n="st4E">At the next customer meeting, the team records the business consequences the buyer confirms.</p>
+          </li>
+
+          <li class="longstep-row reveal reveal-delay-2">
+            <div class="longstep-title">
+              <span class="longstep-num">05</span>
+              <h3 data-i18n="st5T">Review</h3>
+            </div>
+            <div class="longstep-core">
+              <p data-i18n="st5D">Compare what happened with the starting point and agree on the next step.</p>
+              <strong class="longstep-output" data-i18n="st5O">Output: Progress review and follow-up.</strong>
+            </div>
+            <p class="longstep-example" data-i18n="st5E">Review a sample of proposals with the manager. Do they reflect the value the customer described?</p>
+          </li>
+        </ol>
+
         <div class="reveal">
-          <div class="eyebrow" data-i18n="wkEye">End-to-End Case Walkthrough</div>
-          <h2 class="section-title" data-i18n="wkTitle">One sales challenge across all five stages.</h2>
-        </div>
-
-        <div class="walk-grid">
-          <aside class="walk-sticky reveal">
-            <div class="walk-case-tag" data-i18n="wkTag">EXAMPLE DESIGN CASE</div>
-            <h3 data-i18n="wkCaseT">The team proposes price before clarifying the cost of the buyer’s problem.</h3>
-            <p data-i18n="wkCaseP">Managers receive an observation checklist before the sales team enters practice — creating one shared standard from baseline proposals to follow-up reviews.</p>
-            <button type="button" class="btn btn-primary btn-sm" data-open-sim="sales" data-i18n="wkSimBtn">Test the 10% discount case</button>
-          </aside>
-
-          <div class="spine-wrap" id="spine-wrap">
-            <div class="spine-track" aria-hidden="true"></div>
-            <div class="spine-fill" id="spine-fill" aria-hidden="true"></div>
-
-            <article class="step-card active-stage reveal">
-              <span class="step-dot" aria-hidden="true"></span>
-              <div class="step-head"><span class="step-num">STAGE 01</span></div>
-              <h4 data-i18n="st1T">Diagnose</h4>
-              <p data-i18n="st1D">Managers and EKSELENSI review a sample of recent proposals together. Has the operational cost of the customer’s problem actually been discussed before pricing appears?</p>
-              <div class="ev-bar"><strong data-i18n="lblEv">Evidence:</strong><span data-i18n="st1E">Baseline findings and training needs brief.</span></div>
-            </article>
-
-            <article class="step-card reveal">
-              <span class="step-dot" aria-hidden="true"></span>
-              <div class="step-head"><span class="step-num">STAGE 02</span></div>
-              <h4 data-i18n="st2T">Design</h4>
-              <p data-i18n="st2D">Co-build realistic negotiation cases drawn directly from relevant client offers. Agree upfront on the exact observable behaviours managers will watch for.</p>
-              <div class="ev-bar"><strong data-i18n="lblEv">Evidence:</strong><span data-i18n="st2E">Role-specific learning plan and observation criteria.</span></div>
-            </article>
-
-            <article class="step-card reveal">
-              <span class="step-dot" aria-hidden="true"></span>
-              <div class="step-head"><span class="step-num">STAGE 03</span></div>
-              <h4 data-i18n="st3T">Practise</h4>
-              <p data-i18n="st3D">Simulate live discount pushback. Participants practise uncovering halted-operation costs, receive direct facilitator critique, and immediately rehearse a stronger second round.</p>
-              <div class="ev-bar"><strong data-i18n="lblEv">Evidence:</strong><span data-i18n="st3E">Simulation notes and structured feedback log.</span></div>
-            </article>
-
-            <article class="step-card reveal">
-              <span class="step-dot" aria-hidden="true"></span>
-              <div class="step-head"><span class="step-num">STAGE 04</span></div>
-              <h4 data-i18n="st4T">Apply</h4>
-              <p data-i18n="st4D">Back in live customer meetings, participants document the business impact confirmed by the buyer while their manager coaches them using the shared checklist.</p>
-              <div class="ev-bar"><strong data-i18n="lblEv">Evidence:</strong><span data-i18n="st4E">Completed field assignments and manager coaching notes.</span></div>
-            </article>
-
-            <article class="step-card reveal">
-              <span class="step-dot" aria-hidden="true"></span>
-              <div class="step-head"><span class="step-num">STAGE 05</span></div>
-              <h4 data-i18n="st5T">Review</h4>
-              <p data-i18n="st5D">Audit a fresh sample of post-training proposals against the exact same baseline criteria, identifying which habits held and what needs reinforcement next.</p>
-              <div class="ev-bar"><strong data-i18n="lblEv">Evidence:</strong><span data-i18n="st5E">Progress review summary and next-step actions.</span></div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Honest Measurement Standards -->
-    <section class="section section-surface">
-      <div class="container">
-        <div class="reveal">
-          <div class="eyebrow" data-i18n="msEye">Disciplined Measurement</div>
-          <h2 class="section-title" data-i18n="msTitle">How we evaluate progress without inflating claims.</h2>
-        </div>
-        <div class="measure-box reveal reveal-delay-1">
-          <div>
-            <h3 data-i18n="ms1T">Example Observable Indicator</h3>
-            <p data-i18n="ms1D">Share of reviewed proposals that explicitly document buyer-validated business impact — comparing matched periods, segments, and sample criteria. We stay rigorous: improving this indicator tracks behavioural adoption, not an automatic margin guarantee.</p>
-          </div>
-          <div>
-            <h3 data-i18n="ms2T">Built for Real Organisational Accountability</h3>
-            <p data-i18n="ms2D">When sponsors want deeper verification, reviews pair participant work samples with manager observation logs so L&amp;D and business directors see concrete operational shifts.</p>
-          </div>
+          <button type="button" class="btn btn-navy" data-open-sim="sales">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none" />
+            </svg>
+            <span data-i18n="simBtn">Try a scenario</span>
+          </button>
         </div>
       </div>
     </section>
@@ -336,10 +315,10 @@
     <section class="cta-band">
       <div class="container cta-band-inner reveal">
         <div>
-          <h2 data-i18n="ctaH">Want to map this 5-stage journey to your team?</h2>
-          <p data-i18n="ctaP">Bring one real proposal, delegation bottleneck, or team handover — we will outline the diagnostic step first.</p>
+          <h2 data-i18n="ctaH">What needs to change in your team?</h2>
+          <p data-i18n="ctaP">Bring one example from work. We’ll discuss what to practise and how to tell whether it’s working.</p>
         </div>
-        <a href="../contact/?service=academy" class="btn btn-primary" data-i18n="ctaBtn">Start a diagnostic conversation</a>
+        <a href="../contact/" class="btn btn-primary" data-i18n="ctaBtn">Discuss your priorities</a>
       </div>
     </section>
   </main>
@@ -403,113 +382,71 @@
 
   <script src="../assets/site.js?v=3"></script>
   <script>
-    // Live scroll-linked progress spine
-    var spineWrap = document.getElementById('spine-wrap');
-    var spineFill = document.getElementById('spine-fill');
-    var stepCards = Array.from(document.querySelectorAll('.step-card'));
-
-    function updateSpine() {
-      if (!spineWrap || !spineFill) return;
-      var r = spineWrap.getBoundingClientRect();
-      var trigger = window.innerHeight * 0.52;
-      var prog = Math.max(0, Math.min(1, (trigger - r.top) / Math.max(1, r.height - 80)));
-      spineFill.style.height = (prog * 100) + '%';
-      var best = 0, bestD = Infinity;
-      stepCards.forEach(function (c, i) {
-        var cr = c.getBoundingClientRect();
-        var d = Math.abs(cr.top + cr.height * 0.35 - trigger);
-        if (d < bestD) { bestD = d; best = i; }
-      });
-      stepCards.forEach(function (c, i) { c.classList.toggle('active-stage', i === best); });
-    }
-    window.addEventListener('scroll', updateSpine, { passive: true });
-    updateSpine();
-
-    window.EKSELENSI.init({
+    EKSELENSI.init({
       i18n: {
         en: {
-          eyebrow: 'EKSELENSI Performance Journey',
-          heroH1: 'Managers <em>learn first.</em>',
-          heroLead: 'Follow one concrete sales problem from initial diagnosis through live workplace review — so you can see exactly what changes before, during, and after the workshop.',
-          prEye: 'Why Programmes Stick',
-          prTitle: 'Training fails when managers are left outside the room.',
-          prLead: 'In integrated EKSELENSI programmes, line managers walk through the business cases and coaching checklists before their team enters training. When everyone returns to work on Monday, leaders already know which conversations to observe and how to evaluate progress.',
-          prCardK: 'THE CORE PRINCIPLE',
-          prQuote: '“We start with a decision that affects your business. Your team practises with a case they recognise. Managers coach them as they apply it at work.”',
-          prCardP: 'Applicable to multi-month academies and integrated role development programmes.',
-          wkEye: 'End-to-End Case Walkthrough',
-          wkTitle: 'One sales challenge across all five stages.',
-          wkTag: 'EXAMPLE DESIGN CASE',
-          wkCaseT: 'The team proposes price before clarifying the cost of the buyer’s problem.',
-          wkCaseP: 'Managers receive an observation checklist before the sales team enters practice — creating one shared standard from baseline proposals to follow-up reviews.',
-          wkSimBtn: 'Test the 10% discount case',
-          lblEv: 'Evidence:',
+          eyebrow: 'Approach',
+          heroH1: 'The real test comes back at work.',
+          heroLead: 'In integrated programmes, managers learn first. They use the same tools to guide practice, observe work and discuss progress with their teams.',
+          wkEye: 'EKSELENSI Performance Journey',
+          wkTitle: 'Five stages, one sales example.',
+          wkLead: 'This example shows how we might work with a team that brings up price too early.',
           st1T: 'Diagnose',
-          st1D: 'Managers and EKSELENSI review a sample of recent proposals together. Has the operational cost of the customer’s problem actually been discussed before pricing appears?',
-          st1E: 'Baseline findings and training needs brief.',
+          st1D: 'Identify the business result and observe the decisions that influence it.',
+          st1O: 'Output: Needs brief and baseline.',
+          st1E: 'The manager reviews recent proposals. At what point did the team bring up price?',
           st2T: 'Design',
-          st2D: 'Co-build realistic negotiation cases drawn directly from relevant client offers. Agree upfront on the exact observable behaviours managers will watch for.',
-          st2E: 'Role-specific learning plan and observation criteria.',
+          st2D: 'Agree with the sponsor on the target behaviour, cases and measures.',
+          st2O: 'Output: A learning plan for each role.',
+          st2E: 'Choose a relevant proposal. Build the simulation and observation criteria with the manager.',
           st3T: 'Practise',
-          st3D: 'Simulate live discount pushback. Participants practise uncovering halted-operation costs, receive direct facilitator critique, and immediately rehearse a stronger second round.',
-          st3E: 'Simulation notes and structured feedback log.',
+          st3D: 'Participants rehearse the conversation, get feedback and try again.',
+          st3O: 'Output: Simulation and feedback notes.',
+          st3E: 'The buyer asks for a discount. The seller explores the cost of a delay before offering options.',
           st4T: 'Apply',
-          st4D: 'Back in live customer meetings, participants document the business impact confirmed by the buyer while their manager coaches them using the shared checklist.',
-          st4E: 'Completed field assignments and manager coaching notes.',
+          st4D: 'Participants take a task back to work. Their manager observes and coaches.',
+          st4O: 'Output: Field assignment and coaching guide.',
+          st4E: 'At the next customer meeting, the team records the business consequences the buyer confirms.',
           st5T: 'Review',
-          st5D: 'Audit a fresh sample of post-training proposals against the exact same baseline criteria, identifying which habits held and what needs reinforcement next.',
-          st5E: 'Progress review summary and next-step actions.',
-          msEye: 'Disciplined Measurement',
-          msTitle: 'How we evaluate progress without inflating claims.',
-          ms1T: 'Example Observable Indicator',
-          ms1D: 'Share of reviewed proposals that explicitly document buyer-validated business impact — comparing matched periods, segments, and sample criteria. We stay rigorous: improving this indicator tracks behavioural adoption, not an automatic margin guarantee.',
-          ms2T: 'Built for Real Organisational Accountability',
-          ms2D: 'When sponsors want deeper verification, reviews pair participant work samples with manager observation logs so L&D and business directors see concrete operational shifts.',
-          ctaH: 'Want to map this 5-stage journey to your team?',
-          ctaP: 'Bring one real proposal, delegation bottleneck, or team handover — we will outline the diagnostic step first.',
-          ctaBtn: 'Start a diagnostic conversation'
+          st5D: 'Compare what happened with the starting point and agree on the next step.',
+          st5O: 'Output: Progress review and follow-up.',
+          st5E: 'Review a sample of proposals with the manager. Do they reflect the value the customer described?',
+          simBtn: 'Try a scenario',
+          ctaH: 'What needs to change in your team?',
+          ctaP: 'Bring one example from work. We’ll discuss what to practise and how to tell whether it’s working.',
+          ctaBtn: 'Discuss your priorities'
         },
         id: {
-          eyebrow: 'EKSELENSI Performance Journey',
-          heroH1: 'Manajer <em>belajar lebih dulu.</em>',
-          heroLead: 'Ikuti satu masalah penjualan nyata dari tahap diagnosis hingga tinjauan di tempat kerja — agar Anda melihat dengan jelas apa yang terjadi sebelum, selama, dan sesudah lokakarya.',
-          prEye: 'Mengapa Perubahan Bertahan',
-          prTitle: 'Pelatihan memudar bila manajer tidak dilibatkan sejak awal.',
-          prLead: 'Dalam program terpadu EKSELENSI, manajer mempelajari kasus dan alat coaching lebih dulu sebelum tim masuk ruangan. Saat tim kembali bekerja hari Senin, atasannya sudah tahu percakapan mana yang harus diamati dan cara menilai kemajuannya.',
-          prCardK: 'PRINSIP UTAMA',
-          prQuote: '“Kami mulai dari satu keputusan yang memengaruhi hasil bisnis Anda. Tim berlatih dengan kasus yang mereka hadapi. Manajer mendampingi penerapannya di tempat kerja.”',
-          prCardP: 'Berlaku untuk akademi multi-bulan dan program pengembangan peran terpadu.',
-          wkEye: 'Alur Kasus Ujung-ke-Ujung',
-          wkTitle: 'Satu masalah penjualan melewati lima tahap.',
-          wkTag: 'CONTOH RANCANGAN KASUS',
-          wkCaseT: 'Tim sering mengajukan harga sebelum mengetahui dampak masalah bagi pembeli.',
-          wkCaseP: 'Manajer mendapat panduan observasi sebelum tim berlatih — menyatukan standar dari sampel proposal awal hingga tinjauan proposal lanjutan.',
-          wkSimBtn: 'Uji kasus diskon 10%',
-          lblEv: 'Bukti:',
+          eyebrow: 'Pendekatan',
+          heroH1: 'Perubahan terlihat saat tim kembali bekerja.',
+          heroLead: 'Dalam program terpadu, manajer belajar lebih dulu. Mereka memakai alat yang sama untuk memandu latihan, mengamati pekerjaan, dan membahas kemajuan bersama tim.',
+          wkEye: 'EKSELENSI Performance Journey',
+          wkTitle: 'Lima tahap, satu contoh penjualan.',
+          wkLead: 'Contoh berikut memperlihatkan rancangan untuk tim yang terlalu cepat membahas harga.',
           st1T: 'Diagnosis',
-          st1D: 'Manajer dan EKSELENSI meninjau sampel proposal awal bersama. Apakah biaya masalah operasional sudah dibahas bersama pelanggan sebelum harga diajukan?',
-          st1E: 'Kondisi awal dan ringkasan kebutuhan.',
+          st1D: 'Tentukan hasil bisnis yang perlu berubah dan amati keputusan yang memengaruhinya.',
+          st1O: 'Hasil kerja: Ringkasan kebutuhan dan kondisi awal.',
+          st1E: 'Manajer meninjau penawaran terakhir. Kapan tim mulai membicarakan harga?',
           st2T: 'Desain',
-          st2D: 'Susun kasus latihan langsung dari penawaran yang relevan. Sepakati sejak awal perilaku konkret apa yang akan diamati atasan.',
-          st2E: 'Rencana belajar per peran dan kriteria observasi.',
+          st2D: 'Sepakati perilaku sasaran, kasus, dan cara menilai kemajuan dengan pemilik program.',
+          st2O: 'Hasil kerja: Rencana belajar sesuai peran.',
+          st2E: 'Pilih penawaran yang relevan. Susun simulasi dan kriteria pengamatan bersama manajer.',
           st3T: 'Latihan',
-          st3D: 'Simulasikan permintaan diskon. Peserta menggali biaya operasi yang terhenti, menerima masukan langsung fasilitator, lalu langsung mencoba putaran ulang.',
-          st3E: 'Catatan simulasi dan umpan balik terstruktur.',
+          st3D: 'Peserta mencoba percakapan, menerima umpan balik, lalu mencoba lagi.',
+          st3O: 'Hasil kerja: Simulasi dan catatan umpan balik.',
+          st3E: 'Pembeli meminta diskon. Peserta berlatih menggali biaya akibat keterlambatan sebelum mengajukan opsi.',
           st4T: 'Penerapan',
-          st4D: 'Di pertemuan klien nyata, peserta mencatat dampak bisnis yang dikonfirmasi pembeli sembari didampingi coaching oleh manajer.',
-          st4E: 'Tugas lapangan dan catatan coaching atasan.',
+          st4D: 'Peserta menjalankan tugas lapangan. Manajer mengamati dan memberikan coaching.',
+          st4O: 'Hasil kerja: Tugas lapangan dan panduan coaching.',
+          st4E: 'Dalam pertemuan berikutnya, tim mencatat konsekuensi bisnis yang dikonfirmasi pelanggan.',
           st5T: 'Evaluasi',
-          st5D: 'Tinjau sampel proposal baru dengan kriteria yang sama persis terhadap kondisi awal, lalu pilih perilaku mana yang perlu diperkuat berikutnya.',
-          st5E: 'Tinjauan kemajuan dan rencana tindak lanjut.',
-          msEye: 'Pengukuran yang Disiplin',
-          msTitle: 'Cara kami mengevaluasi hasil tanpa melebih-lebihkan klaim.',
-          ms1T: 'Contoh Indikator untuk Dibahas',
-          ms1D: 'Jumlah proposal yang memuat dampak bisnis terkonfirmasi dibagi jumlah proposal yang ditinjau — dengan periode, segmen, dan kriteria sampel yang setara. Kenaikan indikator ini menunjukkan penerapan perilaku, bukan klaim kenaikan margin otomatis.',
-          ms2T: 'Akuntabilitas Organisasi yang Nyata',
-          ms2D: 'Saat sponsor menginginkan tinjauan lebih dalam, evaluasi memadukan sampel hasil kerja peserta dengan catatan observasi manajer.',
-          ctaH: 'Ingin memetakan 5 tahap ini untuk tim Anda?',
-          ctaP: 'Bawa satu sampel proposal, hambatan delegasi, atau serah terima tim — kita mulai dari tahap diagnosis.',
-          ctaBtn: 'Mulai diskusi diagnosis'
+          st5D: 'Bandingkan hasil praktik dengan kondisi awal dan tentukan dukungan berikutnya.',
+          st5O: 'Hasil kerja: Tinjauan kemajuan dan tindak lanjut.',
+          st5E: 'Tinjau sampel proposal bersama manajer. Apakah nilai yang dinyatakan pelanggan sudah muncul?',
+          simBtn: 'Coba simulasi',
+          ctaH: 'Apa yang perlu berubah di tim Anda?',
+          ctaP: 'Bawa satu contoh dari pekerjaan sehari-hari. Kita bahas apa yang perlu dilatih dan bagaimana menilai hasilnya.',
+          ctaBtn: 'Diskusikan kebutuhan tim'
         }
       }
     });
